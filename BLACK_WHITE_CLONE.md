@@ -1,5 +1,7 @@
 # 黑色牌组白注：轨迹老师
 
+**目前已达标的是迁移老师（不是下面的 v2）：370/512 = 72.27%，全量重放通过。** 策略入口 `bw60_transfer.py`，验收和轨迹见 `runs/black-white-goal60/certified-transfer-02/`；复验方法及两次中断说明见 `runs/black-white-goal60/progress.md`。该老师使用上游 namecallfilter/antezero v0.2.0 的公开权重；上游源码与 MIT 许可证位于 `.runtime/antezero/antezero-0.2.0/`。
+
 ## v2：商店应急采购与弃牌比较
 
 `black_white_teacher_v2.py` 评估阵容、现金和成长，并在眼下的 Boss 目标超出阵容估分时更重视立即加分；`black_white_round_v2.py` 使用公开余牌独立采样，比较弃牌与出牌。`black_white_collect.py` 新增 `--teacher v2`，默认仍是 v1；两版共用候选、终局裁判和逐步重放格式。

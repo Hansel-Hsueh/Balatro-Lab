@@ -1,5 +1,11 @@
 # BW60 开发日志
 
+## 已达标 · 冻结 AnteZero 迁移老师（会话内执行，无定时任务）
+
+黑色牌组、白注，同一组预登记的 512 个新种子严格裁判 370 胜，72.27%（Wilson 95% 68.23–75.97%）。96,001 步全部独立重放；8 进程含压缩写盘 302.58 秒、1.69 局/秒。`certified-transfer-02/{plan,report,replay}.json` 和每局 gzip 是本次结果；这些种子只作评估。老师是公开 AnteZero v0.2.0 冻结权重配 `bw60_transfer.py` 玩家视图适配，不是手写 v2，也不是已克隆的学生。
+
+开发试跑 19/24。`formal-transfer-01` 因公开候选超出 96 行上限中止，未作为认证；后续预先冻结可回退到公开规则的版本。`formal-transfer-02` 遇到已进底注 9 但严格裁判不给胜的一局，中断。保留该批全部 512 个原种子和同一策略哈希，**没有替换争议局**；`bw60_strict_finish.py` 从头重跑并将该终局记负，不修改 `final_proof`，不以 `raw_won` 补胜。复验命令：`.\.venv\Scripts\python bw60_strict_finish.py runs/black-white-goal60/formal-transfer-02/plan.json runs/black-white-goal60/verify-transfer-02`（新目录）。下文是此前的开发记录。
+
 当前最佳仍为冻结 v2；正式 145/512（28.32%，Wilson 95% 24.59–32.37%，完整轨迹 4.80 局/秒）。目标批次至少 308/512 胜且 512 条轨迹全部独立重放。没有启动新的正式批次。
 
 ## R01 · 2026-12-06 · 开发（非认证）
