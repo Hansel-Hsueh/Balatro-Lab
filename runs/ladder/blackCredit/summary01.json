@@ -1,0 +1,33 @@
+{
+  "n": 144,
+  "wins": 82,
+  "rate": 0.5694444444444444,
+  "ci95": [
+    0.4878035778670721,
+    0.6474764725297284
+  ],
+  "mean_ante": 7.139,
+  "overrides": 169,
+  "steps": 35022,
+  "rejected_win_flags": 16,
+  "late": {
+    "5": {
+      "reached": 126,
+      "single": 18
+    },
+    "6": {
+      "reached": 119,
+      "single": 27
+    },
+    "7": {
+      "reached": 114,
+      "single": 25
+    },
+    "8": {
+      "reached": 98,
+      "single": 11
+    }
+  },
+  "gradient_positions": 11423,
+  "seconds": 54.35900000017136
+}

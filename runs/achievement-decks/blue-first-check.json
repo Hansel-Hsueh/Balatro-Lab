@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-04T15:24:30.054615+08:00",
+  "verified_replay": {
+    "deck": "b_abandoned",
+    "stake": 5,
+    "games": 40,
+    "wins": 29,
+    "actions": 9955,
+    "native_score": 472756,
+    "target": 200000,
+    "attempt": 2,
+    "exact_counts": [
+      0,
+      1
+    ]
+  },
+  "blue_done": 10,
+  "purple_done": 1,
+  "remaining_first_wins": 7,
+  "decks": {
+    "b_anaglyph": {
+      "next_stake": 5,
+      "best_formal": 20,
+      "attempts": 1
+    },
+    "b_black": {
+      "next_stake": 3,
+      "best_formal": 22,
+      "attempts": 5
+    },
+    "b_erratic": {
+      "next_stake": 5,
+      "best_formal": 16,
+      "attempts": 1
+    },
+    "b_nebula": {
+      "next_stake": 5,
+      "best_formal": 22,
+      "attempts": 7
+    },
+    "b_painted": {
+      "next_stake": 5,
+      "best_formal": 23,
+      "attempts": 3
+    }
+  }
+}

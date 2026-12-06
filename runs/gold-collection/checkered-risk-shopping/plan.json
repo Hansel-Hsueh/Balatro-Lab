@@ -1,0 +1,48 @@
+{
+  "source": "ee65af676ec95705260e79af41a382f45f0c89faafa8358250f14b6a22e0d79f",
+  "parent": "9b51fbf94bf7dcc63b30cf45d2611d434b14060f54a3eecee7183ed73b470157",
+  "risk": "ba081ca1ab04ff8e5fe118ec9b224ed5bf052e05c6dec73ba39deb1ee00ffcd2",
+  "settings": [
+    [
+      0.18,
+      5,
+      4,
+      0.14
+    ],
+    [
+      0.27,
+      7,
+      4,
+      0.2
+    ],
+    [
+      0.38,
+      8,
+      3,
+      0.22
+    ],
+    [
+      0.18,
+      13,
+      3,
+      0.22
+    ],
+    [
+      0.28,
+      14,
+      2,
+      0.32
+    ],
+    [
+      0.4,
+      17,
+      2,
+      0.38
+    ]
+  ],
+  "training_panels": [
+    64,
+    96
+  ],
+  "validation_rule": "more paired wins on both fixed independent full-game development cohorts"
+}

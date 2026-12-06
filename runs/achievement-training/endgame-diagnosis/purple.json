@@ -1,0 +1,33 @@
+{
+  "source": "runs/ladder-copy60/stake-6-cross-deck/train-0-parent.json",
+  "source_sha256": "54b5e6d2aa7022aedc0f28a391f5b0f83040d8fce89bacc8f4db4ffa99e4a52e",
+  "total": 72,
+  "losses": 57,
+  "with_usable_consumables": 4,
+  "lost_with_25_dollars": 23,
+  "lost_with_50_dollars": 14,
+  "last_ante": {
+    "1": 2,
+    "2": 1,
+    "4": 12,
+    "3": 2,
+    "5": 16,
+    "6": 13,
+    "7": 5,
+    "8": 6
+  },
+  "last_joker_slots": {
+    "1": 4,
+    "5": 34,
+    "3": 2,
+    "4": 10,
+    "6": 5,
+    "7": 2
+  },
+  "held_on_loss": {
+    "c_mars": 1,
+    "c_neptune": 1,
+    "c_jupiter": 2,
+    "c_death": 1
+  }
+}

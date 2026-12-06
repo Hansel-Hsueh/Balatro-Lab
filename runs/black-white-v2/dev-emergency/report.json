@@ -1,0 +1,3067 @@
+{
+  "n": 160,
+  "wins": 46,
+  "rate": 0.2875,
+  "wilson95": [
+    0.22300009339328952,
+    0.36196489718297425
+  ],
+  "workers": 8,
+  "seconds": 22.50560350017622,
+  "games_s": 7.109340569282987,
+  "steps": 25989,
+  "steps_s": 1154.7790753443471,
+  "loss_antes": {
+    "1": 12,
+    "5": 25,
+    "8": 7,
+    "4": 23,
+    "2": 9,
+    "6": 11,
+    "7": 15,
+    "3": 12
+  },
+  "compressed_bytes": 18345150,
+  "results": [
+    {
+      "seed": "4DF0996F",
+      "win": false,
+      "ante": 1,
+      "steps": 7,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 1,
+        "blind": null,
+        "target": null,
+        "after_ante": 1,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 112,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "BCD9ACC7",
+      "win": false,
+      "ante": 5,
+      "steps": 116,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 21528,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "53E011AC",
+      "win": false,
+      "ante": 8,
+      "steps": 232,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 8,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 75100,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "43C18DF5",
+      "win": true,
+      "ante": 8,
+      "steps": 221,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 120749,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "C1403FA7",
+      "win": false,
+      "ante": 4,
+      "steps": 84,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 10000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 4642,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "13F5FE5F",
+      "win": false,
+      "ante": 8,
+      "steps": 254,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 8,
+        "blind": null,
+        "target": 300000,
+        "after_ante": 8,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 110178,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "E19A3EE6",
+      "win": true,
+      "ante": 8,
+      "steps": 282,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 243970,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "81090726",
+      "win": true,
+      "ante": 8,
+      "steps": 233,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 134010,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "86EEFD10",
+      "win": true,
+      "ante": 8,
+      "steps": 220,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 300000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 343659,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "4FC2BFC8",
+      "win": false,
+      "ante": 1,
+      "steps": 7,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 1,
+        "blind": null,
+        "target": null,
+        "after_ante": 1,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 260,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "F374831F",
+      "win": true,
+      "ante": 8,
+      "steps": 278,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 234037,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "838DDAF8",
+      "win": true,
+      "ante": 8,
+      "steps": 314,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 241054,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "067A4B43",
+      "win": true,
+      "ante": 8,
+      "steps": 306,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 207540,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "3290B678",
+      "win": false,
+      "ante": 2,
+      "steps": 35,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 2,
+        "blind": null,
+        "target": 1600,
+        "after_ante": 2,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 1497,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "10BBACBF",
+      "win": true,
+      "ante": 8,
+      "steps": 290,
+      "rejected": 2,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 104750,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "15D40377",
+      "win": false,
+      "ante": 4,
+      "steps": 73,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": null,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 3306,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "B450E759",
+      "win": true,
+      "ante": 8,
+      "steps": 246,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 300000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 300496,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "F466553E",
+      "win": false,
+      "ante": 4,
+      "steps": 122,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 10000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 7068,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "060B5729",
+      "win": true,
+      "ante": 8,
+      "steps": 243,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 169777,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "5431F7FC",
+      "win": false,
+      "ante": 6,
+      "steps": 175,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 6,
+        "blind": null,
+        "target": null,
+        "after_ante": 6,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 28110,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "F4F8B4BA",
+      "win": true,
+      "ante": 8,
+      "steps": 273,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 178715,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "B764A4EB",
+      "win": false,
+      "ante": 4,
+      "steps": 109,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 10000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 4022,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "4E383D9B",
+      "win": false,
+      "ante": 7,
+      "steps": 229,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 7,
+        "blind": null,
+        "target": 70000,
+        "after_ante": 7,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 32868,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "3D3DC9D2",
+      "win": false,
+      "ante": 7,
+      "steps": 223,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 7,
+        "blind": null,
+        "target": null,
+        "after_ante": 7,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 23552,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "2B0F71C7",
+      "win": true,
+      "ante": 8,
+      "steps": 292,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 223800,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "EA21B9F9",
+      "win": false,
+      "ante": 5,
+      "steps": 184,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 3056,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "1F845749",
+      "win": false,
+      "ante": 6,
+      "steps": 177,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 6,
+        "blind": null,
+        "target": 40000,
+        "after_ante": 6,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 6340,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "BEA1F8E3",
+      "win": false,
+      "ante": 2,
+      "steps": 45,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 2,
+        "blind": null,
+        "target": 1600,
+        "after_ante": 2,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 1130,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "0A8AA03F",
+      "win": true,
+      "ante": 8,
+      "steps": 278,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 1283652,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "3307B17F",
+      "win": true,
+      "ante": 8,
+      "steps": 257,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 163088,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "C64642C1",
+      "win": false,
+      "ante": 4,
+      "steps": 99,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": null,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 4468,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "36E163C3",
+      "win": false,
+      "ante": 6,
+      "steps": 217,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 6,
+        "blind": null,
+        "target": null,
+        "after_ante": 6,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 26932,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "4B5F76E0",
+      "win": false,
+      "ante": 8,
+      "steps": 287,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 8,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 88125,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "87BF4D95",
+      "win": false,
+      "ante": 3,
+      "steps": 67,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 3,
+        "blind": null,
+        "target": null,
+        "after_ante": 3,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 1700,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "D9F54EEC",
+      "win": true,
+      "ante": 8,
+      "steps": 262,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 101897,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "984095A3",
+      "win": false,
+      "ante": 4,
+      "steps": 92,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 20000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 12315,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "89369344",
+      "win": false,
+      "ante": 1,
+      "steps": 8,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 1,
+        "blind": null,
+        "target": null,
+        "after_ante": 1,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 404,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "49F3803C",
+      "win": false,
+      "ante": 5,
+      "steps": 118,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": null,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 13530,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "10B453C9",
+      "win": true,
+      "ante": 8,
+      "steps": 224,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 108088,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "693F2159",
+      "win": false,
+      "ante": 8,
+      "steps": 197,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 8,
+        "blind": null,
+        "target": 300000,
+        "after_ante": 8,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 244465,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "20ADD616",
+      "win": false,
+      "ante": 8,
+      "steps": 185,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 8,
+        "blind": null,
+        "target": null,
+        "after_ante": 8,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 53923,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "27AC7AB4",
+      "win": false,
+      "ante": 3,
+      "steps": 83,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 3,
+        "blind": null,
+        "target": 4000,
+        "after_ante": 3,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 2421,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "7C7AA060",
+      "win": false,
+      "ante": 5,
+      "steps": 123,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 11322,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "FB811C29",
+      "win": false,
+      "ante": 4,
+      "steps": 96,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 10000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 9910,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "FD8C8F56",
+      "win": false,
+      "ante": 2,
+      "steps": 42,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 2,
+        "blind": null,
+        "target": 1600,
+        "after_ante": 2,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 1188,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "33B21457",
+      "win": true,
+      "ante": 8,
+      "steps": 297,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 241680,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "76F95814",
+      "win": false,
+      "ante": 4,
+      "steps": 92,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 20000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 19202,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "6033BD3C",
+      "win": true,
+      "ante": 8,
+      "steps": 279,
+      "rejected": 1,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 118851,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "E916B0A7",
+      "win": false,
+      "ante": 3,
+      "steps": 64,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 3,
+        "blind": null,
+        "target": 4000,
+        "after_ante": 3,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 2055,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "B451600E",
+      "win": false,
+      "ante": 5,
+      "steps": 113,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 6036,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "60271A5E",
+      "win": false,
+      "ante": 5,
+      "steps": 107,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 17066,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "67981562",
+      "win": false,
+      "ante": 4,
+      "steps": 93,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 5000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 3871,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "7F439E9B",
+      "win": true,
+      "ante": 8,
+      "steps": 285,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 482538,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "C12A514F",
+      "win": false,
+      "ante": 5,
+      "steps": 141,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 21806,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "3AA58CFC",
+      "win": true,
+      "ante": 8,
+      "steps": 281,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 222702,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "01A77221",
+      "win": false,
+      "ante": 2,
+      "steps": 48,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 2,
+        "blind": null,
+        "target": 1600,
+        "after_ante": 2,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 876,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "FF1219A1",
+      "win": false,
+      "ante": 5,
+      "steps": 117,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 18297,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "33FB59D9",
+      "win": false,
+      "ante": 6,
+      "steps": 189,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 6,
+        "blind": null,
+        "target": 40000,
+        "after_ante": 6,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 32548,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "2A38780D",
+      "win": false,
+      "ante": 5,
+      "steps": 119,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": null,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 7110,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "02A101B3",
+      "win": true,
+      "ante": 8,
+      "steps": 298,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 100991,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "235DBC0E",
+      "win": false,
+      "ante": 7,
+      "steps": 217,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 7,
+        "blind": null,
+        "target": 70000,
+        "after_ante": 7,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 67224,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "DB1D32B7",
+      "win": false,
+      "ante": 6,
+      "steps": 220,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 6,
+        "blind": null,
+        "target": 40000,
+        "after_ante": 6,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 30950,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "54542995",
+      "win": false,
+      "ante": 1,
+      "steps": 7,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 1,
+        "blind": null,
+        "target": null,
+        "after_ante": 1,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 148,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "8E21AD10",
+      "win": false,
+      "ante": 7,
+      "steps": 201,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 7,
+        "blind": null,
+        "target": 70000,
+        "after_ante": 7,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 69614,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "8069BA38",
+      "win": false,
+      "ante": 4,
+      "steps": 95,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": null,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 6694,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "E8876143",
+      "win": false,
+      "ante": 1,
+      "steps": 7,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 1,
+        "blind": null,
+        "target": null,
+        "after_ante": 1,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 296,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "978CDFC5",
+      "win": true,
+      "ante": 8,
+      "steps": 286,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 731380,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "204EF040",
+      "win": true,
+      "ante": 8,
+      "steps": 333,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 114270,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "B549734D",
+      "win": false,
+      "ante": 3,
+      "steps": 74,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 3,
+        "blind": null,
+        "target": 4000,
+        "after_ante": 3,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 1061,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "9E4E7E4B",
+      "win": false,
+      "ante": 5,
+      "steps": 121,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 16817,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "68E97781",
+      "win": false,
+      "ante": 4,
+      "steps": 74,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 10000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 2168,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "0B37FDD7",
+      "win": false,
+      "ante": 8,
+      "steps": 278,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 8,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 69984,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "02E87362",
+      "win": true,
+      "ante": 8,
+      "steps": 247,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 166752,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "78498624",
+      "win": false,
+      "ante": 5,
+      "steps": 111,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": null,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 13256,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "B3DD813F",
+      "win": true,
+      "ante": 8,
+      "steps": 317,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 300000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 358353,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "5758A946",
+      "win": false,
+      "ante": 6,
+      "steps": 151,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 6,
+        "blind": null,
+        "target": 40000,
+        "after_ante": 6,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 32546,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "9554F7E6",
+      "win": false,
+      "ante": 5,
+      "steps": 146,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 15432,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "F5B423B4",
+      "win": false,
+      "ante": 2,
+      "steps": 48,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 2,
+        "blind": null,
+        "target": 3200,
+        "after_ante": 2,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 3011,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "616CAA6C",
+      "win": false,
+      "ante": 7,
+      "steps": 204,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 7,
+        "blind": null,
+        "target": 70000,
+        "after_ante": 7,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 67153,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "98D3F0DD",
+      "win": false,
+      "ante": 7,
+      "steps": 218,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 7,
+        "blind": null,
+        "target": 140000,
+        "after_ante": 7,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 67896,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "D8C94D14",
+      "win": false,
+      "ante": 5,
+      "steps": 152,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 9428,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "B277610F",
+      "win": false,
+      "ante": 1,
+      "steps": 7,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 1,
+        "blind": null,
+        "target": null,
+        "after_ante": 1,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 224,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "45131120",
+      "win": true,
+      "ante": 8,
+      "steps": 237,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 103880,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "562FCBEA",
+      "win": false,
+      "ante": 5,
+      "steps": 154,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 20610,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "76C6D8EE",
+      "win": true,
+      "ante": 8,
+      "steps": 276,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 110596,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "2991D1E0",
+      "win": false,
+      "ante": 4,
+      "steps": 111,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 5000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 4712,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "7410C80E",
+      "win": false,
+      "ante": 5,
+      "steps": 124,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 11801,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "41D28295",
+      "win": false,
+      "ante": 3,
+      "steps": 87,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 3,
+        "blind": null,
+        "target": 4000,
+        "after_ante": 3,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 3270,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "C4398328",
+      "win": true,
+      "ante": 8,
+      "steps": 255,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 300000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 387600,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "647E13C0",
+      "win": false,
+      "ante": 5,
+      "steps": 181,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 13621,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "51763869",
+      "win": true,
+      "ante": 8,
+      "steps": 302,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 300000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 413438,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "4D9EF582",
+      "win": false,
+      "ante": 1,
+      "steps": 14,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 1,
+        "blind": null,
+        "target": null,
+        "after_ante": 1,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 219,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "F22B17B2",
+      "win": false,
+      "ante": 1,
+      "steps": 8,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 1,
+        "blind": null,
+        "target": null,
+        "after_ante": 1,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 444,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "AE318116",
+      "win": false,
+      "ante": 7,
+      "steps": 219,
+      "rejected": 2,
+      "proof": {
+        "clear": false,
+        "before_ante": 7,
+        "blind": null,
+        "target": null,
+        "after_ante": 7,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 22868,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "575676A4",
+      "win": false,
+      "ante": 4,
+      "steps": 93,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 10000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 3862,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "D3C986D3",
+      "win": true,
+      "ante": 8,
+      "steps": 272,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 373704,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "0831D2F6",
+      "win": false,
+      "ante": 1,
+      "steps": 7,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 1,
+        "blind": null,
+        "target": null,
+        "after_ante": 1,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 233,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "4F9F97CF",
+      "win": true,
+      "ante": 8,
+      "steps": 286,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 111228,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "36F2D33B",
+      "win": true,
+      "ante": 8,
+      "steps": 267,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 116491,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "1DAD4037",
+      "win": false,
+      "ante": 4,
+      "steps": 100,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 10000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 4968,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "4F58A0AC",
+      "win": true,
+      "ante": 8,
+      "steps": 299,
+      "rejected": 1,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 109569,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "466F8954",
+      "win": false,
+      "ante": 4,
+      "steps": 110,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 10000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 6550,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "35EDEB19",
+      "win": false,
+      "ante": 3,
+      "steps": 65,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 3,
+        "blind": null,
+        "target": 4000,
+        "after_ante": 3,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 1462,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "112BE97F",
+      "win": false,
+      "ante": 7,
+      "steps": 175,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 7,
+        "blind": null,
+        "target": null,
+        "after_ante": 7,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 39662,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "A7956E87",
+      "win": false,
+      "ante": 5,
+      "steps": 108,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": null,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 10772,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "46F8574C",
+      "win": false,
+      "ante": 4,
+      "steps": 111,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 20000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 7860,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "3D7F9DDC",
+      "win": false,
+      "ante": 7,
+      "steps": 197,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 7,
+        "blind": null,
+        "target": 70000,
+        "after_ante": 7,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 62140,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "CA164020",
+      "win": false,
+      "ante": 6,
+      "steps": 148,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 6,
+        "blind": null,
+        "target": 40000,
+        "after_ante": 6,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 30066,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "0D9A3BCE",
+      "win": false,
+      "ante": 7,
+      "steps": 185,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 7,
+        "blind": null,
+        "target": 70000,
+        "after_ante": 7,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 37411,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "DDE2A737",
+      "win": false,
+      "ante": 7,
+      "steps": 224,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 7,
+        "blind": null,
+        "target": 70000,
+        "after_ante": 7,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 55166,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "8B7D7309",
+      "win": true,
+      "ante": 8,
+      "steps": 286,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 174227,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "687D29EA",
+      "win": false,
+      "ante": 5,
+      "steps": 136,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 15226,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "BC406141",
+      "win": false,
+      "ante": 3,
+      "steps": 50,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 3,
+        "blind": null,
+        "target": 4000,
+        "after_ante": 3,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 3680,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "4EF39436",
+      "win": false,
+      "ante": 4,
+      "steps": 96,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 10000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 9054,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "6C096229",
+      "win": false,
+      "ante": 2,
+      "steps": 37,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 2,
+        "blind": null,
+        "target": 1600,
+        "after_ante": 2,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 1024,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "42B429D2",
+      "win": false,
+      "ante": 7,
+      "steps": 188,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 7,
+        "blind": null,
+        "target": 70000,
+        "after_ante": 7,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 52255,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "60849404",
+      "win": false,
+      "ante": 6,
+      "steps": 172,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 6,
+        "blind": null,
+        "target": null,
+        "after_ante": 6,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 24440,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "3F5A0B6E",
+      "win": false,
+      "ante": 3,
+      "steps": 60,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 3,
+        "blind": null,
+        "target": null,
+        "after_ante": 3,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 1962,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "ECCCDA57",
+      "win": false,
+      "ante": 4,
+      "steps": 104,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 10000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 6566,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "1F35AC41",
+      "win": false,
+      "ante": 5,
+      "steps": 168,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 19426,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "C07951F2",
+      "win": false,
+      "ante": 5,
+      "steps": 172,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 17551,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "3E668A8D",
+      "win": false,
+      "ante": 2,
+      "steps": 33,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 2,
+        "blind": null,
+        "target": null,
+        "after_ante": 2,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 673,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "2FB06CDD",
+      "win": false,
+      "ante": 1,
+      "steps": 15,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 1,
+        "blind": null,
+        "target": null,
+        "after_ante": 1,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 274,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "2B7FBD5E",
+      "win": false,
+      "ante": 5,
+      "steps": 101,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": null,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 13132,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "9C59DC04",
+      "win": false,
+      "ante": 8,
+      "steps": 215,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 8,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 88641,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "0DDAD288",
+      "win": false,
+      "ante": 4,
+      "steps": 91,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 10000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 2507,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "9E3F6C8C",
+      "win": false,
+      "ante": 6,
+      "steps": 141,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 6,
+        "blind": null,
+        "target": null,
+        "after_ante": 6,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 16384,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "57122141",
+      "win": true,
+      "ante": 8,
+      "steps": 223,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 102977,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "D55B3685",
+      "win": false,
+      "ante": 5,
+      "steps": 142,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 21130,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "2FFFA80E",
+      "win": false,
+      "ante": 5,
+      "steps": 135,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": null,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 6808,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "794EE924",
+      "win": false,
+      "ante": 7,
+      "steps": 199,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 7,
+        "blind": null,
+        "target": 70000,
+        "after_ante": 7,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 24102,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "73D8F576",
+      "win": false,
+      "ante": 7,
+      "steps": 217,
+      "rejected": 2,
+      "proof": {
+        "clear": false,
+        "before_ante": 7,
+        "blind": null,
+        "target": 70000,
+        "after_ante": 7,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 49035,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "B53DD5B3",
+      "win": false,
+      "ante": 5,
+      "steps": 113,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": null,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 16214,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "F82CCFA5",
+      "win": false,
+      "ante": 6,
+      "steps": 133,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 6,
+        "blind": null,
+        "target": null,
+        "after_ante": 6,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 29647,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "F69755F0",
+      "win": false,
+      "ante": 4,
+      "steps": 109,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 20000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 19812,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "E507BA58",
+      "win": false,
+      "ante": 3,
+      "steps": 70,
+      "rejected": 1,
+      "proof": {
+        "clear": false,
+        "before_ante": 3,
+        "blind": null,
+        "target": 4000,
+        "after_ante": 3,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 3618,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "7453188D",
+      "win": true,
+      "ante": 8,
+      "steps": 258,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 378047,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "8F4B60BC",
+      "win": false,
+      "ante": 5,
+      "steps": 135,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 5,
+        "blind": null,
+        "target": 22000,
+        "after_ante": 5,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 16702,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "ACE6E498",
+      "win": false,
+      "ante": 6,
+      "steps": 152,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 6,
+        "blind": null,
+        "target": null,
+        "after_ante": 6,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 7221,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "A2AAE9B2",
+      "win": false,
+      "ante": 4,
+      "steps": 88,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 10000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 9543,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "2EBB05A3",
+      "win": true,
+      "ante": 8,
+      "steps": 220,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 107532,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "2578B2EC",
+      "win": true,
+      "ante": 8,
+      "steps": 273,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 152617,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "288C1451",
+      "win": true,
+      "ante": 8,
+      "steps": 299,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 112902,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "02224096",
+      "win": false,
+      "ante": 3,
+      "steps": 53,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 3,
+        "blind": null,
+        "target": 4000,
+        "after_ante": 3,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 2290,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "09A90AFC",
+      "win": false,
+      "ante": 2,
+      "steps": 38,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 2,
+        "blind": null,
+        "target": 1600,
+        "after_ante": 2,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 1206,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "520B3F63",
+      "win": true,
+      "ante": 8,
+      "steps": 282,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 159840,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "96ADDD89",
+      "win": false,
+      "ante": 7,
+      "steps": 242,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 7,
+        "blind": null,
+        "target": 140000,
+        "after_ante": 7,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 65712,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "A42CDD52",
+      "win": false,
+      "ante": 1,
+      "steps": 18,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 1,
+        "blind": null,
+        "target": 600,
+        "after_ante": 1,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 591,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "B21EC1F9",
+      "win": true,
+      "ante": 8,
+      "steps": 271,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 159850,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "75AF0172",
+      "win": false,
+      "ante": 4,
+      "steps": 75,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 10000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 1019,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "538E3962",
+      "win": false,
+      "ante": 3,
+      "steps": 69,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 3,
+        "blind": null,
+        "target": null,
+        "after_ante": 3,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 1953,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "6BDA78D7",
+      "win": false,
+      "ante": 4,
+      "steps": 110,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 4,
+        "blind": null,
+        "target": 10000,
+        "after_ante": 4,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 7727,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "51597753",
+      "win": true,
+      "ante": 8,
+      "steps": 272,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 152488,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "8852FEAB",
+      "win": true,
+      "ante": 8,
+      "steps": 249,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 300000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 432036,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "39EA165C",
+      "win": false,
+      "ante": 1,
+      "steps": 16,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 1,
+        "blind": null,
+        "target": null,
+        "after_ante": 1,
+        "state": "GAME_OVER",
+        "boss_status": "UPCOMING",
+        "score": 392,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "D487E588",
+      "win": false,
+      "ante": 2,
+      "steps": 49,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 2,
+        "blind": null,
+        "target": 3200,
+        "after_ante": 2,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 1695,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "C2DA41DC",
+      "win": true,
+      "ante": 8,
+      "steps": 306,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 112700,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "262BCBA7",
+      "win": true,
+      "ante": 8,
+      "steps": 281,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 300000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 314077,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    },
+    {
+      "seed": "84D28839",
+      "win": true,
+      "ante": 8,
+      "steps": 210,
+      "rejected": 0,
+      "proof": {
+        "clear": true,
+        "before_ante": 8,
+        "blind": null,
+        "target": 100000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 63403,
+        "raw_won": true,
+        "mr_bones": true
+      }
+    },
+    {
+      "seed": "059C3B36",
+      "win": false,
+      "ante": 3,
+      "steps": 60,
+      "rejected": 0,
+      "proof": {
+        "clear": false,
+        "before_ante": 3,
+        "blind": null,
+        "target": 4000,
+        "after_ante": 3,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 2860,
+        "raw_won": false,
+        "mr_bones": false
+      }
+    }
+  ]
+}

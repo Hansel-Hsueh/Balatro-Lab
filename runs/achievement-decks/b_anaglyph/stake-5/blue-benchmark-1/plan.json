@@ -1,0 +1,36 @@
+{
+  "back": "b_anaglyph",
+  "stake": 5,
+  "implementation": "3fb88ada9bd6fefc33af203c0c42b07f88fdde36431e7c7d0d6b3b7b01e5b859",
+  "candidates": [
+    {
+      "file": "runs/achievement-decks/b_anaglyph/stake-5/blue-draw-1/candidate01.json",
+      "sha": "15c628bd8278e38303c6ca9f1670df14f88022ea7a98671df4c91781013a9b40",
+      "behavior": "80273e0f26cf71966a3d65e009d034da7f49977e56ddaf484ab8ba303dec9d3f"
+    },
+    {
+      "file": "runs/achievement-decks/b_anaglyph/stake-5/blue-build-1/candidate04.json",
+      "sha": "e7bdff12c456664c5afb61b019cba581f899590b432567c99ac1baf17e6de3a4",
+      "behavior": "ea2d34e6f99975229b963a62fe7e3f78e8e89979068b156747eb51184e4dbc78"
+    },
+    {
+      "file": "runs/achievement-decks/b_anaglyph/stake-5/econ-transfer-backbone/candidate10.json",
+      "sha": "c7d42ef4d3519e667948aa869300c74e43aede3ce1007d00bf78f75e299de067",
+      "behavior": "616d3513948620209e432a8fcff3970347cfaca99d65eff385ed940c3b1cdedd"
+    },
+    {
+      "file": "runs/achievement-decks/b_anaglyph/stake-5/blue-relay-1/candidate01.json",
+      "sha": "6bdab190504ab045bf9b381ad7251efe3e82b74729365b0d36e70aa90d0ad736",
+      "behavior": "3d617aa6a203d87d78074527fb63b45727d23fbcef12c7c58756964b317ab00b"
+    }
+  ],
+  "reference": "runs/achievement-decks/b_anaglyph/stake-5/candidate.json",
+  "reference_hash": "7872349e12ce176c84c225793ad8cf44bb47853bc7ba009fbe4b472a666cf4e2",
+  "selection": 48,
+  "validations": [
+    64,
+    80
+  ],
+  "limit": 4,
+  "rule": "one unexamined selected policy; fresh A and B must each exceed the reference or each achieve 60%"
+}

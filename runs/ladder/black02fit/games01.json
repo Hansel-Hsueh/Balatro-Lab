@@ -1,0 +1,4235 @@
+[
+  {
+    "seed": "YRQUHZIA",
+    "win": 0,
+    "seen": [
+      1,
+      2
+    ],
+    "single": [
+      1
+    ],
+    "ret": [
+      0.0,
+      0.04,
+      0.010000000000000002,
+      0.0025140464930149195
+    ],
+    "interventions": 1,
+    "ante": 2,
+    "steps": 52,
+    "proof": {
+      "before_ante": 2,
+      "after_ante": 2,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 3600.0,
+      "score": 2978.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 5,
+      "cleared_after": 5,
+      "bones": false
+    }
+  },
+  {
+    "seed": "2Z4HEXJ8",
+    "win": 0,
+    "seen": [
+      1,
+      2
+    ],
+    "single": [],
+    "ret": [
+      0.0,
+      0.04,
+      0.01,
+      0.0017287928649658724
+    ],
+    "interventions": 1,
+    "ante": 2,
+    "steps": 76,
+    "proof": {
+      "before_ante": 2,
+      "after_ante": 2,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 3600.0,
+      "score": 2277.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 5,
+      "cleared_after": 5,
+      "bones": false
+    }
+  },
+  {
+    "seed": "V51BXHN3",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3
+    ],
+    "single": [
+      1,
+      2
+    ],
+    "ret": [
+      0.0,
+      0.08,
+      0.015000000000000001,
+      0.002237546590850753
+    ],
+    "interventions": 0,
+    "ante": 3,
+    "steps": 89,
+    "proof": {
+      "before_ante": 3,
+      "after_ante": 3,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 10400.0,
+      "score": 7394.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 8,
+      "cleared_after": 8,
+      "bones": false
+    }
+  },
+  {
+    "seed": "PB9F852W",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3
+    ],
+    "single": [],
+    "ret": [
+      0.0,
+      0.12,
+      0.019583125000000003,
+      0.0009411063109464317
+    ],
+    "interventions": 2,
+    "ante": 4,
+    "steps": 137,
+    "proof": {
+      "before_ante": 4,
+      "after_ante": 4,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": false,
+      "played": true,
+      "target": 16000.0,
+      "score": 14666.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 9,
+      "cleared_after": 9,
+      "bones": false
+    }
+  },
+  {
+    "seed": "Z69UG6JV",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "single": [
+      3
+    ],
+    "ret": [
+      0.0,
+      0.16,
+      0.024767124999999994,
+      0.0020367287407516473
+    ],
+    "interventions": 1,
+    "ante": 5,
+    "steps": 146,
+    "proof": {
+      "before_ante": 5,
+      "after_ante": 5,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": false,
+      "played": true,
+      "target": 40000.0,
+      "score": 38137.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 12,
+      "cleared_after": 12,
+      "bones": false
+    }
+  },
+  {
+    "seed": "QKL6DAA5",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      3
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.005055624897411375
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 162,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 520200.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "BM1QMU5I",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      3
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.039999999999999994,
+      0.003388367826158042
+    ],
+    "interventions": 1,
+    "ante": 8,
+    "steps": 165,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 516128.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "3XSHBHDC",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "single": [
+      1,
+      3
+    ],
+    "ret": [
+      0.0,
+      0.12,
+      0.02,
+      0.002187480701608623
+    ],
+    "interventions": 3,
+    "ante": 4,
+    "steps": 172,
+    "proof": {
+      "before_ante": 4,
+      "after_ante": 4,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 64000.0,
+      "score": 27418.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 11,
+      "cleared_after": 11,
+      "bones": false
+    }
+  },
+  {
+    "seed": "83AHS34E",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      3,
+      4,
+      7
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.004468746452514934
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 173,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 600437.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 26,
+      "cleared_after": 27,
+      "bones": false
+    }
+  },
+  {
+    "seed": "QNSFVS4P",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.006145807040174364
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 175,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 408470.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "B7LDD4NV",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.003812201266800735
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 177,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 459841.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "5FJEHSJ8",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "single": [
+      1,
+      2
+    ],
+    "ret": [
+      0.0,
+      0.16,
+      0.025,
+      0.0012471852579502237
+    ],
+    "interventions": 2,
+    "ante": 5,
+    "steps": 177,
+    "proof": {
+      "before_ante": 5,
+      "after_ante": 5,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": false,
+      "played": true,
+      "target": 60000.0,
+      "score": 59451.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 13,
+      "cleared_after": 13,
+      "bones": false
+    }
+  },
+  {
+    "seed": "AZHSTTEJ",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "single": [
+      1,
+      2,
+      3
+    ],
+    "ret": [
+      0.0,
+      0.2,
+      0.03,
+      0.0011912501290515733
+    ],
+    "interventions": 3,
+    "ante": 6,
+    "steps": 193,
+    "proof": {
+      "before_ante": 6,
+      "after_ante": 6,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 144000.0,
+      "score": 125251.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 17,
+      "cleared_after": 17,
+      "bones": false
+    }
+  },
+  {
+    "seed": "SS9XC1AZ",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "single": [
+      2
+    ],
+    "ret": [
+      0.0,
+      0.16,
+      0.025000000000000005,
+      0.0028046825084387943
+    ],
+    "interventions": 1,
+    "ante": 5,
+    "steps": 194,
+    "proof": {
+      "before_ante": 5,
+      "after_ante": 5,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 80000.0,
+      "score": 37826.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 14,
+      "cleared_after": 14,
+      "bones": false
+    }
+  },
+  {
+    "seed": "43PBT3NP",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "single": [],
+    "ret": [
+      0.0,
+      0.16,
+      0.025,
+      0.0014862853187402865
+    ],
+    "interventions": 2,
+    "ante": 5,
+    "steps": 197,
+    "proof": {
+      "before_ante": 5,
+      "after_ante": 5,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 40000.0,
+      "score": 18769.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 14,
+      "cleared_after": 14,
+      "bones": false
+    }
+  },
+  {
+    "seed": "72BVQZ5M",
+    "win": 0,
+    "seen": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "single": [
+      1,
+      2
+    ],
+    "ret": [
+      0.0,
+      0.2,
+      0.025,
+      0.004168149517778759
+    ],
+    "interventions": 2,
+    "ante": 5,
+    "steps": 201,
+    "proof": {
+      "before_ante": 5,
+      "after_ante": 5,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": false,
+      "played": true,
+      "target": 60000.0,
+      "score": 49605.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 19,
+      "cleared_after": 19,
+      "bones": false
+    }
+  },
+  {
+    "seed": "STCBT45N",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      8
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.009753710884646327
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 203,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 826281.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "M39T8UJM",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "single": [
+      1
+    ],
+    "ret": [
+      0.0,
+      0.16,
+      0.025000000000000005,
+      0.001415037499278844
+    ],
+    "interventions": 2,
+    "ante": 5,
+    "steps": 208,
+    "proof": {
+      "before_ante": 5,
+      "after_ante": 5,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": false,
+      "played": true,
+      "target": 60000.0,
+      "score": 46710.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 13,
+      "cleared_after": 13,
+      "bones": false
+    }
+  },
+  {
+    "seed": "9YRKQ8FK",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.004440947749588836
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 209,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 605385.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "EY3GW7B2",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      3,
+      4
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.039999999999999994,
+      0.0032526558291804727
+    ],
+    "interventions": 1,
+    "ante": 8,
+    "steps": 210,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 439200.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "76WXYM11",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "single": [
+      1,
+      2
+    ],
+    "ret": [
+      0.0,
+      0.2,
+      0.03,
+      0.0024325953237770777
+    ],
+    "interventions": 1,
+    "ante": 6,
+    "steps": 212,
+    "proof": {
+      "before_ante": 6,
+      "after_ante": 6,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 144000.0,
+      "score": 117471.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 17,
+      "cleared_after": 17,
+      "bones": false
+    }
+  },
+  {
+    "seed": "X968LE89",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04000000000000001,
+      0.001479234462098149
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 212,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 512656.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "IM5E2E5W",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "single": [
+      1,
+      3
+    ],
+    "ret": [
+      0.0,
+      0.16,
+      0.024999999999999998,
+      0.0006102639390840158
+    ],
+    "interventions": 3,
+    "ante": 5,
+    "steps": 213,
+    "proof": {
+      "before_ante": 5,
+      "after_ante": 5,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 80000.0,
+      "score": 71329.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 14,
+      "cleared_after": 14,
+      "bones": false
+    }
+  },
+  {
+    "seed": "PYCJBE45",
+    "win": 0,
+    "seen": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "single": [
+      1,
+      2,
+      3
+    ],
+    "ret": [
+      0.0,
+      0.16,
+      0.025,
+      0.0056330734656285155
+    ],
+    "interventions": 2,
+    "ante": 5,
+    "steps": 216,
+    "proof": {
+      "before_ante": 5,
+      "after_ante": 5,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 80000.0,
+      "score": 70014.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 20,
+      "cleared_after": 20,
+      "bones": false
+    }
+  },
+  {
+    "seed": "JTNIQW9I",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      3
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04000000000000001,
+      0.005512599128460759
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 217,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 565421.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 26,
+      "cleared_after": 27,
+      "bones": false
+    }
+  },
+  {
+    "seed": "MDTCXN87",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "single": [
+      1
+    ],
+    "ret": [
+      0.0,
+      0.16,
+      0.024999999999999998,
+      0.0017824780244082108
+    ],
+    "interventions": 6,
+    "ante": 5,
+    "steps": 219,
+    "proof": {
+      "before_ante": 5,
+      "after_ante": 5,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": false,
+      "played": true,
+      "target": 60000.0,
+      "score": 40354.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 13,
+      "cleared_after": 13,
+      "bones": false
+    }
+  },
+  {
+    "seed": "KU41ZUUZ",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.039999999999999994,
+      0.006599435261205985
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 221,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 586765.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "UN8SEXBA",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      3
+    ],
+    "ret": [
+      0.0,
+      0.28,
+      0.04,
+      0.0028244548854588223
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 222,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 8,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 1200000.0,
+      "score": 995608.0,
+      "raw_won": true,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 23,
+      "cleared_after": 23,
+      "bones": false
+    }
+  },
+  {
+    "seed": "REH3EQD5",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "single": [
+      3
+    ],
+    "ret": [
+      0.0,
+      0.2,
+      0.030000000000000002,
+      0.0016557040920841832
+    ],
+    "interventions": 0,
+    "ante": 6,
+    "steps": 224,
+    "proof": {
+      "before_ante": 6,
+      "after_ante": 6,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": false,
+      "played": true,
+      "target": 108000.0,
+      "score": 104021.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 16,
+      "cleared_after": 16,
+      "bones": false
+    }
+  },
+  {
+    "seed": "1X8FCH9E",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.011083929027533383
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 225,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 1200000.0,
+      "score": 1555352.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 29,
+      "cleared_after": 30,
+      "bones": false
+    }
+  },
+  {
+    "seed": "YJ8EXNQE",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "single": [
+      1,
+      2
+    ],
+    "ret": [
+      0.0,
+      0.2,
+      0.029999999999999995,
+      0.0038060300710229303
+    ],
+    "interventions": 7,
+    "ante": 6,
+    "steps": 228,
+    "proof": {
+      "before_ante": 6,
+      "after_ante": 6,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 72000.0,
+      "score": 26244.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 17,
+      "cleared_after": 17,
+      "bones": false
+    }
+  },
+  {
+    "seed": "BU65ZHDW",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      4,
+      6,
+      7,
+      8
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.007954664409606814
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 233,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 617796.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 26,
+      "cleared_after": 27,
+      "bones": false
+    }
+  },
+  {
+    "seed": "Z9SXKY6W",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "single": [
+      1
+    ],
+    "ret": [
+      0.0,
+      0.2,
+      0.030000000000000006,
+      0.001597830319950868
+    ],
+    "interventions": 2,
+    "ante": 6,
+    "steps": 234,
+    "proof": {
+      "before_ante": 6,
+      "after_ante": 6,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 144000.0,
+      "score": 88717.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 17,
+      "cleared_after": 17,
+      "bones": false
+    }
+  },
+  {
+    "seed": "2UQ3D4FL",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "single": [
+      1,
+      2,
+      3
+    ],
+    "ret": [
+      0.0,
+      0.2,
+      0.030000000000000006,
+      0.004577068667327674
+    ],
+    "interventions": 1,
+    "ante": 6,
+    "steps": 240,
+    "proof": {
+      "before_ante": 6,
+      "after_ante": 6,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 144000.0,
+      "score": 101029.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 17,
+      "cleared_after": 17,
+      "bones": false
+    }
+  },
+  {
+    "seed": "8TC4GF67",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.002170005602075916
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 242,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 405520.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "IUI751MH",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      6,
+      8
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.039999999999999994,
+      0.005935377554296518
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 246,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 1635209.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "XHGXRBXT",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "single": [
+      1,
+      2
+    ],
+    "ret": [
+      0.0,
+      0.2,
+      0.030000000000000002,
+      0.0021350679488252567
+    ],
+    "interventions": 7,
+    "ante": 6,
+    "steps": 248,
+    "proof": {
+      "before_ante": 6,
+      "after_ante": 6,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 144000.0,
+      "score": 110913.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 20,
+      "cleared_after": 20,
+      "bones": false
+    }
+  },
+  {
+    "seed": "2WDPN125",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      3
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.0030703416666429595
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 254,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 524850.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "W9P25SYT",
+    "win": 0,
+    "seen": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "single": [
+      1,
+      2,
+      3
+    ],
+    "ret": [
+      0.0,
+      0.2,
+      0.024999999999999998,
+      0.005792937084422894
+    ],
+    "interventions": 3,
+    "ante": 5,
+    "steps": 256,
+    "proof": {
+      "before_ante": 5,
+      "after_ante": 5,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 80000.0,
+      "score": 76176.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 20,
+      "cleared_after": 20,
+      "bones": false
+    }
+  },
+  {
+    "seed": "BNJ82CQG",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04000000000000001,
+      0.0016369032408004526
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 260,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 460321.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "5BT489DS",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      2
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.001227559877083041
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 261,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 484998.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "ZTN7FMPD",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      8
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.008786255945871702
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 261,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 456976.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 29,
+      "cleared_after": 30,
+      "bones": false
+    }
+  },
+  {
+    "seed": "YHDLC1HP",
+    "win": 0,
+    "seen": [
+      1,
+      2
+    ],
+    "single": [
+      1
+    ],
+    "ret": [
+      0.0,
+      0.04,
+      0.009975,
+      0.0008183052216181449
+    ],
+    "interventions": 1,
+    "ante": 2,
+    "steps": 53,
+    "proof": {
+      "before_ante": 2,
+      "after_ante": 2,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 3600.0,
+      "score": 3582.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 5,
+      "cleared_after": 5,
+      "bones": false
+    }
+  },
+  {
+    "seed": "PLXMHPAS",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      3
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.004420647378126447
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 267,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 523479.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 26,
+      "cleared_after": 27,
+      "bones": false
+    }
+  },
+  {
+    "seed": "FIFF57N6",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      2,
+      3,
+      5
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.039999999999999994,
+      0.0037105456227400652
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 269,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 499994.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 26,
+      "cleared_after": 27,
+      "bones": false
+    }
+  },
+  {
+    "seed": "RBK1AMRZ",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "single": [
+      1,
+      2,
+      3
+    ],
+    "ret": [
+      0.0,
+      0.28,
+      0.04000000000000001,
+      0.004220022423972021
+    ],
+    "interventions": 2,
+    "ante": 8,
+    "steps": 272,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 8,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": false,
+      "played": true,
+      "target": 300000.0,
+      "score": 230095.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 22,
+      "cleared_after": 22,
+      "bones": false
+    }
+  },
+  {
+    "seed": "IEZV7T9Y",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      5,
+      7,
+      8
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.00809587436162606
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 274,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 1671849.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 29,
+      "cleared_after": 30,
+      "bones": false
+    }
+  },
+  {
+    "seed": "JFEM2Q8V",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      7
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.039999999999999994,
+      0.0038156503510656382
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 278,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 778880.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "JN9VHJCZ",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "single": [
+      1,
+      2,
+      4
+    ],
+    "ret": [
+      0.0,
+      0.24000000000000002,
+      0.034999999999999996,
+      0.0066800220108806825
+    ],
+    "interventions": 2,
+    "ante": 7,
+    "steps": 279,
+    "proof": {
+      "before_ante": 7,
+      "after_ante": 7,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 240000.0,
+      "score": 219517.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 23,
+      "cleared_after": 23,
+      "bones": false
+    }
+  },
+  {
+    "seed": "ME7QGAWC",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      3
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.039999999999999994,
+      0.004916553076587393
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 283,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 400555.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "17UZIT4D",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "single": [
+      1,
+      2,
+      4
+    ],
+    "ret": [
+      0.0,
+      0.24000000000000002,
+      0.034999999999999996,
+      0.002102448847168897
+    ],
+    "interventions": 0,
+    "ante": 7,
+    "steps": 287,
+    "proof": {
+      "before_ante": 7,
+      "after_ante": 7,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 120000.0,
+      "score": 59536.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 20,
+      "cleared_after": 20,
+      "bones": false
+    }
+  },
+  {
+    "seed": "SDNNCCFF",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.00675105594663821
+    ],
+    "interventions": 1,
+    "ante": 8,
+    "steps": 287,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 434314.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 26,
+      "cleared_after": 27,
+      "bones": false
+    }
+  },
+  {
+    "seed": "4AFNHXM4",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      7
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.004422036552386668
+    ],
+    "interventions": 1,
+    "ante": 8,
+    "steps": 289,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 448638.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "TLD3I1KB",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.039999999999999994,
+      0.0020152652888296104
+    ],
+    "interventions": 3,
+    "ante": 8,
+    "steps": 292,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 435503.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "B6S1AE5J",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      2,
+      3,
+      4,
+      6,
+      7,
+      8
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.007963996007401452
+    ],
+    "interventions": 3,
+    "ante": 8,
+    "steps": 303,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 676250.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 26,
+      "cleared_after": 27,
+      "bones": false
+    }
+  },
+  {
+    "seed": "LXHZGFWT",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      2,
+      3
+    ],
+    "ret": [
+      0.0,
+      0.28,
+      0.039999999999999994,
+      0.0019762823270694837
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 312,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 8,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 1200000.0,
+      "score": 595465.0,
+      "raw_won": true,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 23,
+      "cleared_after": 23,
+      "bones": false
+    }
+  },
+  {
+    "seed": "HTQVY4RX",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2
+    ],
+    "ret": [
+      0.0,
+      0.28,
+      0.04,
+      0.0044437426457294635
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 315,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 8,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 288277.0,
+      "raw_won": true,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 23,
+      "cleared_after": 23,
+      "bones": false
+    }
+  },
+  {
+    "seed": "1CNH7ZW9",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      3,
+      6
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.0038981578557977592
+    ],
+    "interventions": 2,
+    "ante": 8,
+    "steps": 320,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 1200000.0,
+      "score": 472913.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": true
+    }
+  },
+  {
+    "seed": "TZ6GGDH5",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "single": [
+      1
+    ],
+    "ret": [
+      0.0,
+      0.12,
+      0.019999999999999997,
+      0.003236401085588012
+    ],
+    "interventions": 2,
+    "ante": 4,
+    "steps": 149,
+    "proof": {
+      "before_ante": 4,
+      "after_ante": 4,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 32000.0,
+      "score": 30996.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 11,
+      "cleared_after": 11,
+      "bones": false
+    }
+  },
+  {
+    "seed": "5WEM759J",
+    "win": 0,
+    "seen": [
+      1,
+      2
+    ],
+    "single": [],
+    "ret": [
+      0.0,
+      0.08,
+      0.015,
+      0.0004871432997592633
+    ],
+    "interventions": 0,
+    "ante": 3,
+    "steps": 115,
+    "proof": {
+      "before_ante": 3,
+      "after_ante": 3,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": false,
+      "played": true,
+      "target": 7800.0,
+      "score": 5849.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 7,
+      "cleared_after": 7,
+      "bones": false
+    }
+  },
+  {
+    "seed": "9H9SYCGL",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      8
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.004358550735521609
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 156,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 802669.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "1YJXX2S3",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "single": [
+      1
+    ],
+    "ret": [
+      0.0,
+      0.12,
+      0.02,
+      0.00353051471669878
+    ],
+    "interventions": 0,
+    "ante": 4,
+    "steps": 107,
+    "proof": {
+      "before_ante": 4,
+      "after_ante": 4,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 32000.0,
+      "score": 19207.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 11,
+      "cleared_after": 11,
+      "bones": false
+    }
+  },
+  {
+    "seed": "3TBZJ1ZT",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      6
+    ],
+    "ret": [
+      0.0,
+      0.28,
+      0.04000000000000001,
+      0.005335039314142037
+    ],
+    "interventions": 2,
+    "ante": 8,
+    "steps": 345,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 8,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 1200000.0,
+      "score": 759618.0,
+      "raw_won": true,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 26,
+      "cleared_after": 26,
+      "bones": false
+    }
+  },
+  {
+    "seed": "IIAP76TN",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      4
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04000000000000001,
+      0.004668886704053248
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 346,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 432334.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 26,
+      "cleared_after": 27,
+      "bones": false
+    }
+  },
+  {
+    "seed": "PCYEKQG5",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2
+    ],
+    "ret": [
+      0.0,
+      0.28,
+      0.039999999999999994,
+      0.002452286340940651
+    ],
+    "interventions": 2,
+    "ante": 8,
+    "steps": 358,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 8,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 1200000.0,
+      "score": 488803.0,
+      "raw_won": true,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 23,
+      "cleared_after": 23,
+      "bones": false
+    }
+  },
+  {
+    "seed": "SY34HWJW",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "single": [
+      1,
+      2,
+      4
+    ],
+    "ret": [
+      0.0,
+      0.16,
+      0.024999999999999998,
+      0.003940428310411536
+    ],
+    "interventions": 4,
+    "ante": 5,
+    "steps": 185,
+    "proof": {
+      "before_ante": 5,
+      "after_ante": 5,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 80000.0,
+      "score": 61131.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 17,
+      "cleared_after": 17,
+      "bones": false
+    }
+  },
+  {
+    "seed": "DC1J6RR2",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "single": [
+      1,
+      2
+    ],
+    "ret": [
+      0.0,
+      0.12,
+      0.02,
+      0.002508233601488379
+    ],
+    "interventions": 0,
+    "ante": 4,
+    "steps": 152,
+    "proof": {
+      "before_ante": 4,
+      "after_ante": 4,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 32000.0,
+      "score": 29853.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 11,
+      "cleared_after": 11,
+      "bones": false
+    }
+  },
+  {
+    "seed": "K479HQTA",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "single": [
+      4
+    ],
+    "ret": [
+      0.0,
+      0.2,
+      0.030000000000000002,
+      0.0017014871371808166
+    ],
+    "interventions": 1,
+    "ante": 6,
+    "steps": 374,
+    "proof": {
+      "before_ante": 6,
+      "after_ante": 6,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 144000.0,
+      "score": 129401.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 20,
+      "cleared_after": 20,
+      "bones": false
+    }
+  },
+  {
+    "seed": "1SZ8EC6W",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "single": [
+      1,
+      2,
+      3
+    ],
+    "ret": [
+      0.0,
+      0.16,
+      0.025000000000000005,
+      0.004514079313345717
+    ],
+    "interventions": 0,
+    "ante": 5,
+    "steps": 150,
+    "proof": {
+      "before_ante": 5,
+      "after_ante": 5,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": false,
+      "played": true,
+      "target": 60000.0,
+      "score": 53737.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 13,
+      "cleared_after": 13,
+      "bones": false
+    }
+  },
+  {
+    "seed": "P298FVCP",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.011213325502807745
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 170,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 760509.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 29,
+      "cleared_after": 30,
+      "bones": false
+    }
+  },
+  {
+    "seed": "486PL3MW",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "single": [
+      1,
+      2
+    ],
+    "ret": [
+      0.0,
+      0.16,
+      0.025,
+      0.004152089791263104
+    ],
+    "interventions": 1,
+    "ante": 5,
+    "steps": 126,
+    "proof": {
+      "before_ante": 5,
+      "after_ante": 5,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 80000.0,
+      "score": 56199.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 14,
+      "cleared_after": 14,
+      "bones": false
+    }
+  },
+  {
+    "seed": "GS44SVMH",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      2,
+      3
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.0030924273443608923
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 388,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 417887.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 26,
+      "cleared_after": 27,
+      "bones": false
+    }
+  },
+  {
+    "seed": "NC54BSTM",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "single": [
+      1,
+      3
+    ],
+    "ret": [
+      0.0,
+      0.16,
+      0.025,
+      0.0016131702509534248
+    ],
+    "interventions": 1,
+    "ante": 5,
+    "steps": 179,
+    "proof": {
+      "before_ante": 5,
+      "after_ante": 5,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": false,
+      "played": true,
+      "target": 60000.0,
+      "score": 58965.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 13,
+      "cleared_after": 13,
+      "bones": false
+    }
+  },
+  {
+    "seed": "VPMWXZRA",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "single": [
+      1,
+      4
+    ],
+    "ret": [
+      0.0,
+      0.2,
+      0.03,
+      0.0010997153784490638
+    ],
+    "interventions": 3,
+    "ante": 6,
+    "steps": 215,
+    "proof": {
+      "before_ante": 6,
+      "after_ante": 6,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 144000.0,
+      "score": 133160.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 17,
+      "cleared_after": 17,
+      "bones": false
+    }
+  },
+  {
+    "seed": "QF5XK2W1",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      5
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.03720436250000001,
+      0.004211229266937502
+    ],
+    "interventions": 3,
+    "ante": 8,
+    "steps": 220,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 176349.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": true
+    }
+  },
+  {
+    "seed": "EC8826Y8",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "single": [
+      1,
+      3
+    ],
+    "ret": [
+      0.0,
+      0.16,
+      0.024999999999999998,
+      0.004019850514553821
+    ],
+    "interventions": 5,
+    "ante": 5,
+    "steps": 180,
+    "proof": {
+      "before_ante": 5,
+      "after_ante": 5,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 80000.0,
+      "score": 50298.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 14,
+      "cleared_after": 14,
+      "bones": false
+    }
+  },
+  {
+    "seed": "IX3DJMW1",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      6,
+      8
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04000000000000001,
+      0.0029388243375171163
+    ],
+    "interventions": 12,
+    "ante": 8,
+    "steps": 414,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 667326.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "4M56DKFX",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      5,
+      7,
+      8
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04000000000000001,
+      0.0056662309692577
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 240,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 634554.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "H4KUZZGM",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      8
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.039999999999999994,
+      0.00639547907083847
+    ],
+    "interventions": 1,
+    "ante": 8,
+    "steps": 211,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 528529.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "PZ98A8Z6",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2
+    ],
+    "ret": [
+      0.0,
+      0.28,
+      0.040000000000000015,
+      0.0037574535922121045
+    ],
+    "interventions": 4,
+    "ante": 8,
+    "steps": 422,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 8,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 1200000.0,
+      "score": 1165791.0,
+      "raw_won": true,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 29,
+      "cleared_after": 29,
+      "bones": false
+    }
+  },
+  {
+    "seed": "7S924TGP",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04000000000000001,
+      0.004269878797383765
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 250,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 441981.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "TKRLB42J",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.039999999999999994,
+      0.0066582595549581625
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 174,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 439465.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "U333YDQJ",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04000000000000001,
+      0.0026859495616276376
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 211,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 405714.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "1PXKBGVH",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "single": [
+      1
+    ],
+    "ret": [
+      0.0,
+      0.24000000000000002,
+      0.03499999999999999,
+      0.0024705537484427677
+    ],
+    "interventions": 2,
+    "ante": 7,
+    "steps": 213,
+    "proof": {
+      "before_ante": 7,
+      "after_ante": 7,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 240000.0,
+      "score": 186995.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 20,
+      "cleared_after": 20,
+      "bones": false
+    }
+  },
+  {
+    "seed": "2QPSDHPD",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      7
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.039999999999999994,
+      0.004289370869760197
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 236,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 617811.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "DZ1WDX1I",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.039999999999999994,
+      0.0037969120894467876
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 283,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 1200000.0,
+      "score": 457654.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": true
+    }
+  },
+  {
+    "seed": "DL4PWRFD",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      7
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.039999999999999994,
+      0.0027042177725850334
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 295,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 536409.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "M2CBG8DD",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04000000000000001,
+      0.005840048499457565
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 247,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 476002.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "5U56BCKH",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "single": [
+      1
+    ],
+    "ret": [
+      0.0,
+      0.2,
+      0.03,
+      0.0005205010340781995
+    ],
+    "interventions": 1,
+    "ante": 6,
+    "steps": 271,
+    "proof": {
+      "before_ante": 6,
+      "after_ante": 6,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 288000.0,
+      "score": 254823.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 17,
+      "cleared_after": 17,
+      "bones": false
+    }
+  },
+  {
+    "seed": "GWKDL618",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "single": [
+      1
+    ],
+    "ret": [
+      0.0,
+      0.28,
+      0.03986417500000001,
+      0.0008920345454009409
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 226,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 8,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": false,
+      "played": true,
+      "target": 200000.0,
+      "score": 194567.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 21,
+      "cleared_after": 21,
+      "bones": false
+    }
+  },
+  {
+    "seed": "GW1NBQS5",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      3
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.0038233661802747673
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 266,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 489357.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "36ZWGX4K",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      3
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.0035097976773860095
+    ],
+    "interventions": 9,
+    "ante": 8,
+    "steps": 324,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 559042.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "TGIKUG5X",
+    "win": 0,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "single": [
+      1
+    ],
+    "ret": [
+      0.0,
+      0.2,
+      0.03,
+      0.0010149780281313023
+    ],
+    "interventions": 2,
+    "ante": 6,
+    "steps": 258,
+    "proof": {
+      "before_ante": 6,
+      "after_ante": 6,
+      "phase0": 1,
+      "phase1": 5,
+      "boss": true,
+      "played": true,
+      "target": 288000.0,
+      "score": 171391.0,
+      "raw_won": false,
+      "run_won": false,
+      "boss_defeated": false,
+      "cleared_before": 17,
+      "cleared_after": 17,
+      "bones": false
+    }
+  },
+  {
+    "seed": "HIQ93RD6",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04000000000000001,
+      0.008872078535464272
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 259,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 664374.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 26,
+      "cleared_after": 27,
+      "bones": false
+    }
+  },
+  {
+    "seed": "5D9943XS",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      4
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.00428501239590142
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 303,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 533690.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 26,
+      "cleared_after": 27,
+      "bones": false
+    }
+  },
+  {
+    "seed": "RJD6RG3R",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.0021699250014423125
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 313,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 462089.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "HZ5J8MBF",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      6,
+      7,
+      8
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.006409734812757523
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 340,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 597320.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "6P1ZC2E1",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.039999999999999994,
+      0.005075291419540778
+    ],
+    "interventions": 0,
+    "ante": 8,
+    "steps": 331,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 462722.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 29,
+      "cleared_after": 30,
+      "bones": false
+    }
+  },
+  {
+    "seed": "7ISQJV7N",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.04,
+      0.004968690699922569
+    ],
+    "interventions": 1,
+    "ante": 8,
+    "steps": 297,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 400000.0,
+      "score": 408307.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 23,
+      "cleared_after": 24,
+      "bones": false
+    }
+  },
+  {
+    "seed": "Y7D8ZFKG",
+    "win": 1,
+    "seen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "single": [
+      1,
+      2,
+      6,
+      8
+    ],
+    "ret": [
+      1.0,
+      0.28,
+      0.039999999999999994,
+      0.007268648167147068
+    ],
+    "interventions": 3,
+    "ante": 8,
+    "steps": 371,
+    "proof": {
+      "before_ante": 8,
+      "after_ante": 9,
+      "phase0": 1,
+      "phase1": 4,
+      "boss": true,
+      "played": true,
+      "target": 1200000.0,
+      "score": 2009529.0,
+      "raw_won": true,
+      "run_won": true,
+      "boss_defeated": true,
+      "cleared_before": 26,
+      "cleared_after": 27,
+      "bones": false
+    }
+  }
+]

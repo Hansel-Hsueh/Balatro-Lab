@@ -1,0 +1,32 @@
+{
+  "source": "runs/gold-collection/checkered-shop-pairs/train-1.json",
+  "source_sha256": "25038515dbaa611964b0bfc77c8da516585e4e3f4a64097d9e801bc6a7262742",
+  "total": 120,
+  "losses": 108,
+  "with_usable_consumables": 1,
+  "lost_with_25_dollars": 47,
+  "lost_with_50_dollars": 17,
+  "last_ante": {
+    "3": 14,
+    "4": 19,
+    "1": 4,
+    "5": 36,
+    "2": 11,
+    "6": 14,
+    "7": 9,
+    "8": 1
+  },
+  "last_joker_slots": {
+    "4": 21,
+    "5": 48,
+    "0": 4,
+    "2": 10,
+    "6": 4,
+    "3": 13,
+    "1": 8
+  },
+  "held_on_loss": {
+    "c_judgement": 2,
+    "c_lovers": 1
+  }
+}

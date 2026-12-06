@@ -1,0 +1,91 @@
+{
+  "source": "222e2d27d0a39891426687705957033ced0f4c5beab5e65c20e570ce17d02d5e",
+  "sources": [
+    {
+      "path": "runs/achievement-decks/b_yellow/stake-6/vote-1/candidate.json",
+      "hash": "295dc840f5c4338ae2740d8dd287809b7b05579cc9968573e1dbff6468291ad1"
+    },
+    {
+      "path": "runs/achievement-decks/b_red/stake-6/purple-recovery-001/candidate12.json",
+      "hash": "5b91299b48e7aee1fbc1809f89799914755824a41ba6d7df09899b078b6b7dd3"
+    },
+    {
+      "path": "runs/achievement-decks/b_ghost/stake-6/purple-recovery-001/candidate12.json",
+      "hash": "68d4dfe93368d944c03103f2871c61cd87d5d0498b1a682b89acf67f68f1ed70"
+    },
+    {
+      "path": "runs/achievement-decks/b_magic/stake-6/purple-recovery-001/candidate12.json",
+      "hash": "da71fa4fb8ac23ebbf6b38802b8e233c26ee62fd025c5b1d3b97a41621ef58d5"
+    },
+    {
+      "path": "runs/achievement-decks/b_green/stake-6/purple-recovery-001/candidate12.json",
+      "hash": "63043bcbc8ee68f3657cc6080982dfbd2b16d9d70c6fe11816b7ad6127bd336b"
+    },
+    {
+      "path": "runs/achievement-decks/b_nebula/stake-5/blue-recovery-3/candidate60.json",
+      "hash": "211dcb7abe0ffab275fade4ba0c808960d80bf00ae8d02e9e4444c35cd958b98"
+    },
+    {
+      "path": "runs/achievement-decks/b_abandoned/stake-5/blue-recovery-1/candidate24.json",
+      "hash": "db038312e2bde5d6035f89c211e78db303d0947dff91658211c6c0dd4b7ad53d"
+    }
+  ],
+  "tag": "PURPLE-COMMITTEE-b_yellow-6-1",
+  "rules": [
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+    ]
+  ],
+  "panels": [
+    32,
+    40,
+    64,
+    80
+  ],
+  "rule": "two paired gains or 60% on both held panels, at least eight different trajectories, one formal sheet per behavior"
+}

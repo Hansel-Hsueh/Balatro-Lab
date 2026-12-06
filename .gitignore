@@ -1,0 +1,9 @@
+.runtime/
+.venv/
+__pycache__/
+*.pyc
+*.jkr
+runs/*.npz
+.agents/cron/
+runs/interactive-lab/server.lock
+runs/interactive-lab/worker.lock

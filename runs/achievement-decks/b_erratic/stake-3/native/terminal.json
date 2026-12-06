@@ -1,0 +1,512 @@
+{
+  "ante": 9,
+  "banana_extinct": false,
+  "bank": 0,
+  "base_discards": 3,
+  "base_hands": 5,
+  "blind": 200000,
+  "blinds": [
+    {
+      "key": "bl_small",
+      "on_deck": false,
+      "reward": 0,
+      "status": "Defeated",
+      "tag": "tag_garbage",
+      "target": 100000
+    },
+    {
+      "key": "bl_big",
+      "on_deck": false,
+      "reward": 4,
+      "status": "Defeated",
+      "tag": "tag_investment",
+      "target": 150000
+    },
+    {
+      "key": "bl_final_acorn",
+      "on_deck": true,
+      "reward": 8,
+      "status": "Defeated",
+      "target": 200000
+    }
+  ],
+  "boss": true,
+  "cash_limit": 25,
+  "cashout": 11,
+  "chips": 70713,
+  "cons_limit": 2,
+  "consumables": [],
+  "current": "bl_final_acorn",
+  "current_reroll_price": 5,
+  "deck": "b_erratic",
+  "deck_catalog": [
+    {
+      "key": "c_base",
+      "n": 2,
+      "perma_bonus": 0,
+      "rank": "10",
+      "suit": "Clubs",
+      "unplayed": 2
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "3",
+      "suit": "Clubs",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "4",
+      "suit": "Clubs",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 2,
+      "perma_bonus": 0,
+      "rank": "6",
+      "suit": "Clubs",
+      "unplayed": 2
+    },
+    {
+      "key": "c_base",
+      "n": 3,
+      "perma_bonus": 0,
+      "rank": "7",
+      "suit": "Clubs",
+      "unplayed": 3
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "Ace",
+      "suit": "Clubs",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "King",
+      "suit": "Clubs",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "2",
+      "suit": "Diamonds",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 3,
+      "perma_bonus": 0,
+      "rank": "3",
+      "suit": "Diamonds",
+      "unplayed": 3
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "4",
+      "suit": "Diamonds",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "5",
+      "suit": "Diamonds",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "8",
+      "suit": "Diamonds",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "King",
+      "suit": "Diamonds",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "Queen",
+      "suit": "Diamonds",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "10",
+      "suit": "Hearts",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 3,
+      "perma_bonus": 0,
+      "rank": "4",
+      "suit": "Hearts",
+      "unplayed": 3
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "6",
+      "suit": "Hearts",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 2,
+      "perma_bonus": 0,
+      "rank": "7",
+      "suit": "Hearts",
+      "unplayed": 2
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "Jack",
+      "suit": "Hearts",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "Queen",
+      "suit": "Hearts",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "10",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "10",
+      "seal": "Red",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "2",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "3",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 2,
+      "perma_bonus": 0,
+      "rank": "4",
+      "suit": "Spades",
+      "unplayed": 2
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "5",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "6",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "7",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "8",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "9",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "Ace",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "King",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "King",
+      "seal": "Red",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "c_base",
+      "n": 2,
+      "perma_bonus": 0,
+      "rank": "Queen",
+      "suit": "Spades",
+      "unplayed": 2
+    },
+    {
+      "key": "m_bonus",
+      "n": 2,
+      "perma_bonus": 0,
+      "rank": "Jack",
+      "suit": "Clubs",
+      "unplayed": 2
+    },
+    {
+      "key": "m_glass",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "Jack",
+      "suit": "Clubs",
+      "unplayed": 1
+    },
+    {
+      "key": "m_gold",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "7",
+      "suit": "Hearts",
+      "unplayed": 1
+    },
+    {
+      "key": "m_lucky",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "5",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "m_lucky",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "7",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "m_lucky",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "Queen",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "m_mult",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "7",
+      "suit": "Clubs",
+      "unplayed": 1
+    },
+    {
+      "key": "m_mult",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "7",
+      "suit": "Spades",
+      "unplayed": 1
+    },
+    {
+      "key": "m_wild",
+      "n": 1,
+      "perma_bonus": 0,
+      "rank": "9",
+      "suit": "Clubs",
+      "unplayed": 1
+    }
+  ],
+  "disabled": false,
+  "discards": 0,
+  "discards_used": 3,
+  "discount_percent": 0,
+  "draw_n": 55,
+  "ecto_hand_cost": 1,
+  "faced_blind": "bl_final_acorn",
+  "free_rerolls": 0,
+  "hand": [],
+  "hand_limit": 9,
+  "hands": 0,
+  "hands_played": 5,
+  "interest_amount": 1,
+  "interest_cap": 25,
+  "joker_limit": 5,
+  "jokers": [
+    {
+      "hidden": true
+    },
+    {
+      "hidden": true
+    },
+    {
+      "hidden": true
+    },
+    {
+      "hidden": true
+    }
+  ],
+  "last_poker_hand": "Pair",
+  "last_tarot_planet": "c_mercury",
+  "legal": [],
+  "levels": {
+    "Flush": {
+      "chips": 35,
+      "level": 1,
+      "mult": 4,
+      "played": 3
+    },
+    "Four of a Kind": {
+      "chips": 60,
+      "level": 1,
+      "mult": 7,
+      "played": 1
+    },
+    "Full House": {
+      "chips": 40,
+      "level": 1,
+      "mult": 4,
+      "played": 2
+    },
+    "High Card": {
+      "chips": 15,
+      "level": 2,
+      "mult": 2,
+      "played": 6
+    },
+    "Pair": {
+      "chips": 220,
+      "level": 15,
+      "mult": 16,
+      "played": 30
+    },
+    "Straight": {
+      "chips": 90,
+      "level": 3,
+      "mult": 10,
+      "played": 1
+    },
+    "Straight Flush": {
+      "chips": 100,
+      "level": 1,
+      "mult": 8,
+      "played": 0
+    },
+    "Three of a Kind": {
+      "chips": 50,
+      "level": 2,
+      "mult": 5,
+      "played": 2
+    },
+    "Two Pair": {
+      "chips": 60,
+      "level": 3,
+      "mult": 4,
+      "played": 9
+    }
+  },
+  "money": 83,
+  "pchance": 1,
+  "planet_usage": 20,
+  "played_hands": {
+    "Flush": 0,
+    "Four of a Kind": 0,
+    "Full House": 0,
+    "High Card": 4,
+    "Pair": 1,
+    "Straight": 0,
+    "Straight Flush": 0,
+    "Three of a Kind": 0,
+    "Two Pair": 0
+  },
+  "round": 24,
+  "run_hands_played": 54,
+  "run_unused_discards": 63,
+  "schema": 1,
+  "serial": 374,
+  "shop_slots": 4,
+  "skips": 0,
+  "spectral_usage": 3,
+  "stake": 3,
+  "state": "ROUND_EVAL",
+  "tags": [],
+  "tarot_usage": 12,
+  "terminal": "won",
+  "total_n": 55,
+  "used": {
+    "v_grabber": true,
+    "v_overstock_norm": true,
+    "v_overstock_plus": true,
+    "v_paint_brush": true
+  }
+}

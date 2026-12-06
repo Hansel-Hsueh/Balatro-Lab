@@ -1,0 +1,12 @@
+{
+  "source": "2c55691edd25d425735b70ac4fd5a1ba5de3903c2d998a770729073f11393e26",
+  "training_manifest": "12eb9aa9fab2f5ade662bb37ece8e1b281ecc3b488262d873e6e5d619bb16ff9",
+  "model": "ea28506dc6a7016b73e0f921c5fe2f1b25caab34b9e13e49d9aced9d89ffaef8",
+  "folds": [
+    1,
+    3
+  ],
+  "limit_per_fold": 160,
+  "worlds": 4,
+  "rule": "more than 53% on both grouped folds and more than 55% pooled"
+}

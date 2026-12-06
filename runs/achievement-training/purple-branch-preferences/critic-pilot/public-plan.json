@@ -1,0 +1,11 @@
+{
+  "source": "f3b52284a7573a38eba067af2bda51616da2086f1cc5506325ad7d0358d52fd4",
+  "engine": "31a9885c9e84fdcd0b3316bfb4046d958a62a19373bdee22ccddb39c684c7faa",
+  "view": "69622df8a55f5ff5ad852b160dee3eec3cd1ac4400bd58601335353b0e1992a1",
+  "search": "894e263eeb63097e5b14a81ae841db4c7b4211ca53707d0a1a1b9684b78b66cd",
+  "comparison": "a098b1534243127baa60c641747fd13a23baec4f93e3f20aa5426b4d9cbc38ab",
+  "fidelity": 320,
+  "fresh": 44,
+  "threshold": 0.05,
+  "rule": "coverage>=80%; >=97% matched legal moves; >=99% public core counters; high-margin fidelity>=80%; separate high-margin outcomes>55% on >=15 cases"
+}

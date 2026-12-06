@@ -1,0 +1,32 @@
+{
+  "best": 12,
+  "confirmed": false,
+  "results": {
+    "A": {
+      "12": {
+        "wins": 9,
+        "baseline": 10,
+        "improved": 3,
+        "lost": 4,
+        "n": 80,
+        "potential_carries": 40
+      },
+      "24": {
+        "wins": 5,
+        "baseline": 10,
+        "improved": 1,
+        "lost": 6,
+        "n": 80,
+        "potential_carries": 19
+      },
+      "36": {
+        "wins": 7,
+        "baseline": 10,
+        "improved": 3,
+        "lost": 6,
+        "n": 80,
+        "potential_carries": 30
+      }
+    }
+  }
+}

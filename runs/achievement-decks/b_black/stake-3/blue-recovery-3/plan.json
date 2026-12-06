@@ -1,0 +1,32 @@
+{
+  "source": "41db22039b7b840ac623af759e22e4d1e63c54d6cce13d4a42703401049d3e83",
+  "continuation": "d0c5977a9e0e45cedd694b5c717fa662090c7da9735b7b0f8fb20a884c5ae92e",
+  "generation": 3,
+  "reference": "runs/achievement-decks/b_black/stake-3/shared-1/candidate.json",
+  "reference_hash": "2606443a1ccbda657b618965dacf3579027bd76141607f4b8ae7b1e0b3e78444",
+  "initial": "1850324a34d036809c5b324bfb75725e7d9d560ed16ef24edaf6b65f894d6308",
+  "tapes": {
+    "runs/achievement-decks/b_black/stake-3/blue-hands-1/train-1.json": "df0ad9e5a6029dea46ca397ee769b0f03acc2f31684071447f53062499ece648",
+    "runs/achievement-decks/b_black/stake-3/teacher-shop-16/train-1.json": "817615699eecede76e0f7cfad973cf65502345d63ad3003751e2c59e0d30f3bd",
+    "runs/achievement-decks/b_black/stake-3/teacher-shop-32/train-1.json": "05c090591075d4f81c38c29c54a69295e98037104129ebcf4220183bae6d1e48",
+    "runs/achievement-decks/b_black/stake-3/blue-draw-1/train-1.json": "8100daf970d63db54d18a1572c5b96e42f1b1660f9934a3001a0ac01d1a901d6",
+    "runs/achievement-decks/b_black/stake-3/blue-opening-1/train-1.json": "29c87acfb62089b45ac32291ae8c112cf6114cfcdb7f7f8ed693ab905130a04f",
+    "runs/achievement-decks/b_black/stake-3/blue-benchmark-1/train-1.json": "2e09ab806708762627d154a1c280daef9707ecf9e7568e5febc80cd370cdd712",
+    "runs/achievement-decks/b_black/stake-3/blue-trade-1/train-1.json": "6f4b67e6c9be112a04ceb88d0b1912b7ed2b68debd438271559b4d5a8a2cb1a9"
+  },
+  "fresh": 18,
+  "per_stratum": 5,
+  "start_model": "runs/achievement-decks/b_black/stake-3/blue-recovery-2/candidate36.json",
+  "start_hash": "3efe018e08739f523f411710006388be578292f071b3e4066a5bd81cada337e1",
+  "start_optimizer": "runs/achievement-decks/b_black/stake-3/blue-recovery-2/optimizer36.pt",
+  "optimizer_hash": "e8e5c3f4d64033de44a8f9322b4e013687323b5269ba379cc5fd3c6d038cd7d0",
+  "rounds": 72,
+  "checks": [
+    60,
+    72
+  ],
+  "panels": [
+    80,
+    96
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "nll": 1.5051323671111536,
+      "accuracy": 0.4574742268041237,
+      "confident_n": 55,
+      "confident_accuracy": 0.9636363636363636
+    },
+    {
+      "epoch": 2,
+      "nll": 1.3591050872278376,
+      "accuracy": 0.49269759450171824,
+      "confident_n": 263,
+      "confident_accuracy": 0.8022813688212928
+    },
+    {
+      "epoch": 3,
+      "nll": 1.2433237357647557,
+      "accuracy": 0.5631443298969072,
+      "confident_n": 584,
+      "confident_accuracy": 0.7825342465753424
+    },
+    {
+      "epoch": 4,
+      "nll": 1.1784653155664397,
+      "accuracy": 0.5975085910652921,
+      "confident_n": 800,
+      "confident_accuracy": 0.78125
+    },
+    {
+      "epoch": 5,
+      "nll": 1.1524205617478622,
+      "accuracy": 0.604381443298969,
+      "confident_n": 991,
+      "confident_accuracy": 0.7679112008072654
+    },
+    {
+      "epoch": 6,
+      "nll": 1.1862901903919338,
+      "accuracy": 0.5987972508591065,
+      "confident_n": 1143,
+      "confident_accuracy": 0.7445319335083115
+    },
+    {
+      "epoch": 7,
+      "nll": 1.2034134094657767,
+      "accuracy": 0.5962199312714777,
+      "confident_n": 1159,
+      "confident_accuracy": 0.7385677308024159
+    },
+    {
+      "epoch": 8,
+      "nll": 1.2278089949355502,
+      "accuracy": 0.602233676975945,
+      "confident_n": 1258,
+      "confident_accuracy": 0.7297297297297297
+    },
+    {
+      "epoch": 9,
+      "nll": 1.2066095948628954,
+      "accuracy": 0.615979381443299,
+      "confident_n": 1285,
+      "confident_accuracy": 0.7470817120622568
+    },
+    {
+      "epoch": 10,
+      "nll": 1.3047854629988522,
+      "accuracy": 0.6069587628865979,
+      "confident_n": 1423,
+      "confident_accuracy": 0.7280393534785664
+    }
+  ],
+  "training_rows": 14882,
+  "held_rows": 2328,
+  "training_games": 215,
+  "held_games": 37,
+  "policy": "c937f943ff33366f2cb69f79fce0bdb5012307f8ed85fecc2a16a4a7589f0779"
+}

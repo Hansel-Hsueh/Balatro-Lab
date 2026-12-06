@@ -1,0 +1,21 @@
+{
+  "source": "41db22039b7b840ac623af759e22e4d1e63c54d6cce13d4a42703401049d3e83",
+  "reference": "runs/achievement-decks/b_anaglyph/stake-5/candidate.json",
+  "reference_hash": "7872349e12ce176c84c225793ad8cf44bb47853bc7ba009fbe4b472a666cf4e2",
+  "initial": "31238b618aec6d6189420c2d9da2f6e851bb8d5854f42272ed02c012040c49af",
+  "tapes": {
+    "runs/achievement-decks/b_anaglyph/stake-5/blue-hands-1/train-1.json": "4cef810cfa22988e5601cb5a1da15da8fb58938cb71b0d84b3fbe895df8aeac9"
+  },
+  "fresh": 12,
+  "per_stratum": 6,
+  "rounds": 24,
+  "checks": [
+    12,
+    24
+  ],
+  "panels": [
+    64,
+    80
+  ],
+  "selection": "independent total wins against deployed reference"
+}

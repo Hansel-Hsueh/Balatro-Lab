@@ -1,0 +1,261 @@
+{
+  "config": {
+    "episodes": 12,
+    "eval": 8,
+    "batch": 4,
+    "name": "smoke",
+    "reward": "both"
+  },
+  "algorithm": "REINFORCE, phase baseline, gamma=1, Adam; policy=visible candidate prior + trainable linear ranker",
+  "seconds": 0.6,
+  "training": {
+    "n": 12,
+    "wins": 0,
+    "mean_ante": 2.917,
+    "max_ante": 4,
+    "mean_boss_clears": 1.917,
+    "steps": 689,
+    "rejected_proposals": 0
+  },
+  "updates": 3,
+  "before": {
+    "n": 8,
+    "wins": 0,
+    "mean_ante": 3.25,
+    "max_ante": 5,
+    "mean_boss_clears": 2.25,
+    "steps": 539,
+    "rejected_proposals": 0
+  },
+  "after": {
+    "n": 8,
+    "wins": 0,
+    "mean_ante": 3.625,
+    "max_ante": 6,
+    "mean_boss_clears": 2.625,
+    "steps": 531,
+    "rejected_proposals": 0
+  },
+  "weight_change_l2": 0.7635689476340229,
+  "batches": [
+    {
+      "batch": 1,
+      "aux": 1.0,
+      "n": 4,
+      "wins": 0,
+      "mean_ante": 3.25,
+      "max_ante": 4,
+      "mean_boss_clears": 2.25,
+      "steps": 250,
+      "rejected_proposals": 0
+    },
+    {
+      "batch": 2,
+      "aux": 1.0,
+      "n": 4,
+      "wins": 0,
+      "mean_ante": 2.75,
+      "max_ante": 3,
+      "mean_boss_clears": 1.75,
+      "steps": 194,
+      "rejected_proposals": 0
+    },
+    {
+      "batch": 3,
+      "aux": 1.0,
+      "n": 4,
+      "wins": 0,
+      "mean_ante": 2.75,
+      "max_ante": 4,
+      "mean_boss_clears": 1.75,
+      "steps": 245,
+      "rejected_proposals": 0
+    }
+  ],
+  "paired": [
+    {
+      "seed": "EXEKP5N1",
+      "baseline": {
+        "win": 0,
+        "ante": 2,
+        "boss": 1,
+        "steps": 43,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.04,
+        "score_signal": 0.029926388888888888
+      },
+      "trained": {
+        "win": 0,
+        "ante": 3,
+        "boss": 2,
+        "steps": 50,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.08,
+        "score_signal": 0.03316346153846154
+      }
+    },
+    {
+      "seed": "ESNRCML1",
+      "baseline": {
+        "win": 0,
+        "ante": 2,
+        "boss": 1,
+        "steps": 42,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.04,
+        "score_signal": 0.029680555555555557
+      },
+      "trained": {
+        "win": 0,
+        "ante": 2,
+        "boss": 1,
+        "steps": 42,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.04,
+        "score_signal": 0.029680555555555557
+      }
+    },
+    {
+      "seed": "EGWLHS8U",
+      "baseline": {
+        "win": 0,
+        "ante": 3,
+        "boss": 2,
+        "steps": 60,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.08,
+        "score_signal": 0.03720384615384616
+      },
+      "trained": {
+        "win": 0,
+        "ante": 3,
+        "boss": 2,
+        "steps": 58,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.08,
+        "score_signal": 0.03720384615384616
+      }
+    },
+    {
+      "seed": "ERBNM84Q",
+      "baseline": {
+        "win": 0,
+        "ante": 5,
+        "boss": 4,
+        "steps": 102,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.16,
+        "score_signal": 0.06742058333333333
+      },
+      "trained": {
+        "win": 0,
+        "ante": 4,
+        "boss": 3,
+        "steps": 70,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.12,
+        "score_signal": 0.054856875
+      }
+    },
+    {
+      "seed": "E58FPXV8",
+      "baseline": {
+        "win": 0,
+        "ante": 4,
+        "boss": 3,
+        "steps": 82,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.12,
+        "score_signal": 0.04642187500000001
+      },
+      "trained": {
+        "win": 0,
+        "ante": 6,
+        "boss": 5,
+        "steps": 99,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.2,
+        "score_signal": 0.08459328703703704
+      }
+    },
+    {
+      "seed": "EWBXY7N8",
+      "baseline": {
+        "win": 0,
+        "ante": 5,
+        "boss": 4,
+        "steps": 99,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.16,
+        "score_signal": 0.06848099999999999
+      },
+      "trained": {
+        "win": 0,
+        "ante": 6,
+        "boss": 5,
+        "steps": 108,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.2,
+        "score_signal": 0.08936024305555554
+      }
+    },
+    {
+      "seed": "E88ZRA4R",
+      "baseline": {
+        "win": 0,
+        "ante": 3,
+        "boss": 2,
+        "steps": 71,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.08,
+        "score_signal": 0.04245336538461539
+      },
+      "trained": {
+        "win": 0,
+        "ante": 3,
+        "boss": 2,
+        "steps": 68,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.08,
+        "score_signal": 0.04245336538461539
+      }
+    },
+    {
+      "seed": "EV2KRHUA",
+      "baseline": {
+        "win": 0,
+        "ante": 2,
+        "boss": 1,
+        "steps": 40,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.04,
+        "score_signal": 0.0278125
+      },
+      "trained": {
+        "win": 0,
+        "ante": 2,
+        "boss": 1,
+        "steps": 36,
+        "reject": 0,
+        "win_signal": 0.0,
+        "boss_signal": 0.04,
+        "score_signal": 0.0278125
+      }
+    }
+  ]
+}

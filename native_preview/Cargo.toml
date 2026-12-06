@@ -1,0 +1,13 @@
+[package]
+name = "balatro-visible-preview"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "balatro_visible_preview"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["abi3-py310"] }
+sim = { path = "../.runtime/copyfast/sim" }

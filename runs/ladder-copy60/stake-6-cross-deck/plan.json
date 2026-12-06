@@ -1,0 +1,59 @@
+{
+  "parent": "4887a9622984c030fe88f4c1021a88cf2e85b33488a536a890733f8aa370a97c",
+  "source": "1845ff0233d24ae0174748cd07103ccbe4e1b3e089f544a79e91c1bad3afae02",
+  "teachers": [
+    "a2d3d77cf4acd3137d916606d6fc2149f24a073a21eb1a21d6253bd4ffd8caca",
+    "eb804e8d7bd9d46a57078d3e6b69ac5bc22c14a0651b7616be2abb7eec0d2662"
+  ],
+  "schedule": [
+    [
+      16,
+      0.15,
+      0.15
+    ],
+    [
+      16,
+      0.4,
+      0.2
+    ],
+    [
+      16,
+      0.55,
+      0.5
+    ],
+    [
+      16,
+      0.22,
+      0.65
+    ],
+    [
+      32,
+      0.15,
+      0.12
+    ],
+    [
+      32,
+      0.42,
+      0.25
+    ],
+    [
+      32,
+      0.65,
+      0.5
+    ],
+    [
+      32,
+      0.25,
+      0.75
+    ]
+  ],
+  "train_panels": [
+    72,
+    112
+  ],
+  "checks": [
+    64,
+    80
+  ],
+  "rule": "Add changes learned across eleven decks to the specialist, select on new training seeds."
+}

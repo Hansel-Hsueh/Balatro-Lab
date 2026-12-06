@@ -1,0 +1,39 @@
+{
+  "n": 64,
+  "wins": 15,
+  "rate": 0.234375,
+  "ci95": [
+    0.1474989559392433,
+    0.351332575825683
+  ],
+  "mean_ante": 6.016,
+  "overrides": 147,
+  "steps": 13765,
+  "rejected_win_flags": 8,
+  "late": {
+    "5": {
+      "reached": 40,
+      "single": 7
+    },
+    "6": {
+      "reached": 33,
+      "single": 8
+    },
+    "7": {
+      "reached": 27,
+      "single": 6
+    },
+    "8": {
+      "reached": 23,
+      "single": 4
+    }
+  },
+  "search": {
+    "screen_branches": 7428,
+    "root_decisions": 731,
+    "confirmation_branches": 1620,
+    "chose_end_shop": 4,
+    "chose_select": 3,
+    "chose_skip": 5
+  }
+}

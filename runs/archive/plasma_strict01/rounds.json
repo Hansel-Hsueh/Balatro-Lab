@@ -1,0 +1,4856 @@
+[
+  {
+    "round": 1,
+    "train_episodes": 1152,
+    "unique_train_seeds": 64,
+    "aux_weight": 1.0,
+    "training_policies": [
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.296875,
+        "mean_reward": [
+          0.015625,
+          0.13187500000000005,
+          0.02131854553952992,
+          0.003573531769353387
+        ],
+        "steps": 6819,
+        "late_boss": {
+          "5": {
+            "reached": 20,
+            "single": 3
+          },
+          "6": {
+            "reached": 12,
+            "single": 0
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.203125,
+        "mean_reward": [
+          0.015625,
+          0.12812500000000007,
+          0.02091006167367789,
+          0.002728286829844395
+        ],
+        "steps": 6868,
+        "late_boss": {
+          "5": {
+            "reached": 17,
+            "single": 1
+          },
+          "6": {
+            "reached": 12,
+            "single": 0
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 3.875,
+        "mean_reward": [
+          0.015625,
+          0.11500000000000007,
+          0.01913379141292735,
+          0.002773605003411932
+        ],
+        "steps": 6419,
+        "late_boss": {
+          "5": {
+            "reached": 15,
+            "single": 3
+          },
+          "6": {
+            "reached": 9,
+            "single": 0
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.265625,
+        "mean_reward": [
+          0.0,
+          0.13062500000000005,
+          0.02096846514423078,
+          0.0035202689372625324
+        ],
+        "steps": 6753,
+        "late_boss": {
+          "5": {
+            "reached": 20,
+            "single": 5
+          },
+          "6": {
+            "reached": 15,
+            "single": 2
+          },
+          "7": {
+            "reached": 9,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.265625,
+        "mean_reward": [
+          0.015625,
+          0.13062500000000005,
+          0.021195160909121262,
+          0.003540799944408443
+        ],
+        "steps": 6686,
+        "late_boss": {
+          "5": {
+            "reached": 20,
+            "single": 2
+          },
+          "6": {
+            "reached": 13,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 3.953125,
+        "mean_reward": [
+          0.0,
+          0.11812500000000008,
+          0.019462653253539002,
+          0.0031632420691544466
+        ],
+        "steps": 6268,
+        "late_boss": {
+          "5": {
+            "reached": 13,
+            "single": 1
+          },
+          "6": {
+            "reached": 10,
+            "single": 0
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 4,
+            "single": 0
+          }
+        },
+        "false_win_flags": 4,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 3.75,
+        "mean_reward": [
+          0.0,
+          0.11000000000000007,
+          0.018605718224158664,
+          0.0029838880171429412
+        ],
+        "steps": 5809,
+        "late_boss": {
+          "5": {
+            "reached": 11,
+            "single": 2
+          },
+          "6": {
+            "reached": 7,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.03125,
+        "mean_reward": [
+          0.0,
+          0.12125000000000008,
+          0.019964149539262822,
+          0.003398514312063377
+        ],
+        "steps": 6509,
+        "late_boss": {
+          "5": {
+            "reached": 14,
+            "single": 2
+          },
+          "6": {
+            "reached": 8,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 0,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 3.65625,
+        "mean_reward": [
+          0.0,
+          0.10625000000000007,
+          0.01796056817574787,
+          0.002570325704692532
+        ],
+        "steps": 5751,
+        "late_boss": {
+          "5": {
+            "reached": 12,
+            "single": 3
+          },
+          "6": {
+            "reached": 8,
+            "single": 0
+          },
+          "7": {
+            "reached": 6,
+            "single": 1
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.109375,
+        "mean_reward": [
+          0.015625,
+          0.12437500000000008,
+          0.020360303059895838,
+          0.0027369175459883936
+        ],
+        "steps": 6588,
+        "late_boss": {
+          "5": {
+            "reached": 13,
+            "single": 0
+          },
+          "6": {
+            "reached": 8,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.046875,
+        "mean_reward": [
+          0.0,
+          0.12187500000000008,
+          0.02000670441038997,
+          0.0038865545514916553
+        ],
+        "steps": 6412,
+        "late_boss": {
+          "5": {
+            "reached": 16,
+            "single": 3
+          },
+          "6": {
+            "reached": 11,
+            "single": 0
+          },
+          "7": {
+            "reached": 4,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.390625,
+        "mean_reward": [
+          0.015625,
+          0.13562500000000008,
+          0.021739916366185896,
+          0.003573430708645002
+        ],
+        "steps": 6933,
+        "late_boss": {
+          "5": {
+            "reached": 23,
+            "single": 3
+          },
+          "6": {
+            "reached": 12,
+            "single": 0
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.078125,
+        "mean_reward": [
+          0.015625,
+          0.12312500000000007,
+          0.020246893028846157,
+          0.00341844901506955
+        ],
+        "steps": 6460,
+        "late_boss": {
+          "5": {
+            "reached": 19,
+            "single": 1
+          },
+          "6": {
+            "reached": 9,
+            "single": 1
+          },
+          "7": {
+            "reached": 3,
+            "single": 0
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.21875,
+        "mean_reward": [
+          0.015625,
+          0.12875000000000006,
+          0.02086908503605769,
+          0.003304000522378693
+        ],
+        "steps": 6849,
+        "late_boss": {
+          "5": {
+            "reached": 21,
+            "single": 2
+          },
+          "6": {
+            "reached": 11,
+            "single": 0
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.4375,
+        "mean_reward": [
+          0.015625,
+          0.13750000000000007,
+          0.02203119200721154,
+          0.00359895874975988
+        ],
+        "steps": 7185,
+        "late_boss": {
+          "5": {
+            "reached": 22,
+            "single": 4
+          },
+          "6": {
+            "reached": 11,
+            "single": 1
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.765625,
+        "mean_reward": [
+          0.03125,
+          0.15062500000000004,
+          0.0236887451171875,
+          0.0035583444485359876
+        ],
+        "steps": 8182,
+        "late_boss": {
+          "5": {
+            "reached": 32,
+            "single": 2
+          },
+          "6": {
+            "reached": 20,
+            "single": 0
+          },
+          "7": {
+            "reached": 9,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.234375,
+        "mean_reward": [
+          0.015625,
+          0.12937500000000005,
+          0.02105240347055289,
+          0.003367376136161015
+        ],
+        "steps": 6346,
+        "late_boss": {
+          "5": {
+            "reached": 19,
+            "single": 2
+          },
+          "6": {
+            "reached": 8,
+            "single": 0
+          },
+          "7": {
+            "reached": 4,
+            "single": 0
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.578125,
+        "mean_reward": [
+          0.015625,
+          0.14312500000000006,
+          0.02263802551582532,
+          0.0037296087738693104
+        ],
+        "steps": 7220,
+        "late_boss": {
+          "5": {
+            "reached": 23,
+            "single": 2
+          },
+          "6": {
+            "reached": 12,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      }
+    ],
+    "validation": [
+      {
+        "n": 192,
+        "wins": 6,
+        "rate": 0.03125,
+        "ci95": [
+          0.014399282241477959,
+          0.06648991719610302
+        ],
+        "mean_ante": 4.760416666666667,
+        "mean_reward": [
+          0.03125,
+          0.1504166666666665,
+          0.023619425664396353,
+          0.0038663487420245064
+        ],
+        "steps": 23526,
+        "late_boss": {
+          "5": {
+            "reached": 88,
+            "single": 12
+          },
+          "6": {
+            "reached": 40,
+            "single": 4
+          },
+          "7": {
+            "reached": 20,
+            "single": 1
+          },
+          "8": {
+            "reached": 11,
+            "single": 0
+          }
+        },
+        "false_win_flags": 5,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 192,
+        "wins": 5,
+        "rate": 0.026041666666666668,
+        "ci95": [
+          0.01117360901615765,
+          0.059503248192952024
+        ],
+        "mean_ante": 4.697916666666667,
+        "mean_reward": [
+          0.026041666666666668,
+          0.1479166666666665,
+          0.0233220523804754,
+          0.0037316936600203326
+        ],
+        "steps": 23660,
+        "late_boss": {
+          "5": {
+            "reached": 79,
+            "single": 12
+          },
+          "6": {
+            "reached": 41,
+            "single": 4
+          },
+          "7": {
+            "reached": 22,
+            "single": 1
+          },
+          "8": {
+            "reached": 8,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      }
+    ],
+    "best_round": 0,
+    "best": {
+      "n": 192,
+      "wins": 7,
+      "rate": 0.036458333333333336,
+      "ci95": [
+        0.017770646576573065,
+        0.07333089508947925
+      ],
+      "mean_ante": 4.713541666666667,
+      "mean_reward": [
+        0.036458333333333336,
+        0.14854166666666652,
+        0.02334328824452456,
+        0.0037144158554303624
+      ],
+      "steps": 23614,
+      "late_boss": {
+        "5": {
+          "reached": 90,
+          "single": 11
+        },
+        "6": {
+          "reached": 42,
+          "single": 6
+        },
+        "7": {
+          "reached": 24,
+          "single": 1
+        },
+        "8": {
+          "reached": 14,
+          "single": 0
+        }
+      },
+      "false_win_flags": 7,
+      "errors": 0,
+      "first_error": null
+    }
+  },
+  {
+    "round": 2,
+    "train_episodes": 1152,
+    "unique_train_seeds": 64,
+    "aux_weight": 1.0,
+    "training_policies": [
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.6875,
+        "mean_reward": [
+          0.03125,
+          0.14750000000000002,
+          0.023388908486912396,
+          0.0038374061584833677
+        ],
+        "steps": 7834,
+        "late_boss": {
+          "5": {
+            "reached": 33,
+            "single": 4
+          },
+          "6": {
+            "reached": 14,
+            "single": 2
+          },
+          "7": {
+            "reached": 8,
+            "single": 0
+          },
+          "8": {
+            "reached": 6,
+            "single": 0
+          }
+        },
+        "false_win_flags": 4,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 3,
+        "rate": 0.046875,
+        "ci95": [
+          0.01606901678629341,
+          0.12899653740093375
+        ],
+        "mean_ante": 4.78125,
+        "mean_reward": [
+          0.046875,
+          0.15125000000000002,
+          0.02378036022636218,
+          0.003722862908447741
+        ],
+        "steps": 8381,
+        "late_boss": {
+          "5": {
+            "reached": 29,
+            "single": 2
+          },
+          "6": {
+            "reached": 17,
+            "single": 4
+          },
+          "7": {
+            "reached": 13,
+            "single": 2
+          },
+          "8": {
+            "reached": 8,
+            "single": 0
+          }
+        },
+        "false_win_flags": 5,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 3.953125,
+        "mean_reward": [
+          0.03125,
+          0.11812500000000008,
+          0.019457753947983443,
+          0.003129315445685837
+        ],
+        "steps": 6500,
+        "late_boss": {
+          "5": {
+            "reached": 17,
+            "single": 5
+          },
+          "6": {
+            "reached": 13,
+            "single": 1
+          },
+          "7": {
+            "reached": 8,
+            "single": 1
+          },
+          "8": {
+            "reached": 5,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 3,
+        "rate": 0.046875,
+        "ci95": [
+          0.01606901678629341,
+          0.12899653740093375
+        ],
+        "mean_ante": 4.453125,
+        "mean_reward": [
+          0.046875,
+          0.13812500000000005,
+          0.02210196450431802,
+          0.0038038299669566154
+        ],
+        "steps": 7672,
+        "late_boss": {
+          "5": {
+            "reached": 24,
+            "single": 3
+          },
+          "6": {
+            "reached": 11,
+            "single": 1
+          },
+          "7": {
+            "reached": 8,
+            "single": 0
+          },
+          "8": {
+            "reached": 4,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 3,
+        "rate": 0.046875,
+        "ci95": [
+          0.01606901678629341,
+          0.12899653740093375
+        ],
+        "mean_ante": 4.703125,
+        "mean_reward": [
+          0.046875,
+          0.148125,
+          0.02338534703303063,
+          0.003949988477354536
+        ],
+        "steps": 7865,
+        "late_boss": {
+          "5": {
+            "reached": 26,
+            "single": 4
+          },
+          "6": {
+            "reached": 15,
+            "single": 2
+          },
+          "7": {
+            "reached": 13,
+            "single": 1
+          },
+          "8": {
+            "reached": 10,
+            "single": 0
+          }
+        },
+        "false_win_flags": 7,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.515625,
+        "mean_reward": [
+          0.015625,
+          0.14062500000000006,
+          0.02250010220519498,
+          0.0036319399458103227
+        ],
+        "steps": 7253,
+        "late_boss": {
+          "5": {
+            "reached": 29,
+            "single": 0
+          },
+          "6": {
+            "reached": 17,
+            "single": 1
+          },
+          "7": {
+            "reached": 8,
+            "single": 0
+          },
+          "8": {
+            "reached": 4,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.609375,
+        "mean_reward": [
+          0.03125,
+          0.144375,
+          0.022792103006477035,
+          0.0035244702939711313
+        ],
+        "steps": 8052,
+        "late_boss": {
+          "5": {
+            "reached": 26,
+            "single": 2
+          },
+          "6": {
+            "reached": 14,
+            "single": 3
+          },
+          "7": {
+            "reached": 9,
+            "single": 1
+          },
+          "8": {
+            "reached": 7,
+            "single": 0
+          }
+        },
+        "false_win_flags": 5,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.453125,
+        "mean_reward": [
+          0.03125,
+          0.13812500000000005,
+          0.022008965937166135,
+          0.003215336410396995
+        ],
+        "steps": 7430,
+        "late_boss": {
+          "5": {
+            "reached": 24,
+            "single": 0
+          },
+          "6": {
+            "reached": 14,
+            "single": 1
+          },
+          "7": {
+            "reached": 8,
+            "single": 0
+          },
+          "8": {
+            "reached": 6,
+            "single": 0
+          }
+        },
+        "false_win_flags": 4,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.40625,
+        "mean_reward": [
+          0.03125,
+          0.13625000000000004,
+          0.021951730018028845,
+          0.00358276640843773
+        ],
+        "steps": 7014,
+        "late_boss": {
+          "5": {
+            "reached": 26,
+            "single": 2
+          },
+          "6": {
+            "reached": 13,
+            "single": 1
+          },
+          "7": {
+            "reached": 9,
+            "single": 0
+          },
+          "8": {
+            "reached": 6,
+            "single": 0
+          }
+        },
+        "false_win_flags": 4,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 3,
+        "rate": 0.046875,
+        "ci95": [
+          0.01606901678629341,
+          0.12899653740093375
+        ],
+        "mean_ante": 4.125,
+        "mean_reward": [
+          0.046875,
+          0.12500000000000006,
+          0.020447353273571046,
+          0.0033058009124849693
+        ],
+        "steps": 7194,
+        "late_boss": {
+          "5": {
+            "reached": 15,
+            "single": 2
+          },
+          "6": {
+            "reached": 12,
+            "single": 0
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 5,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.609375,
+        "mean_reward": [
+          0.03125,
+          0.14437500000000006,
+          0.023006232471955126,
+          0.0038315469251319727
+        ],
+        "steps": 7503,
+        "late_boss": {
+          "5": {
+            "reached": 29,
+            "single": 1
+          },
+          "6": {
+            "reached": 15,
+            "single": 1
+          },
+          "7": {
+            "reached": 8,
+            "single": 0
+          },
+          "8": {
+            "reached": 6,
+            "single": 0
+          }
+        },
+        "false_win_flags": 4,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.828125,
+        "mean_reward": [
+          0.0,
+          0.153125,
+          0.024033239583333334,
+          0.0038451537228922166
+        ],
+        "steps": 7993,
+        "late_boss": {
+          "5": {
+            "reached": 32,
+            "single": 0
+          },
+          "6": {
+            "reached": 17,
+            "single": 1
+          },
+          "7": {
+            "reached": 9,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.453125,
+        "mean_reward": [
+          0.03125,
+          0.13812500000000005,
+          0.022216233306623936,
+          0.00358345335746466
+        ],
+        "steps": 6957,
+        "late_boss": {
+          "5": {
+            "reached": 26,
+            "single": 2
+          },
+          "6": {
+            "reached": 17,
+            "single": 1
+          },
+          "7": {
+            "reached": 12,
+            "single": 0
+          },
+          "8": {
+            "reached": 6,
+            "single": 0
+          }
+        },
+        "false_win_flags": 4,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.90625,
+        "mean_reward": [
+          0.015625,
+          0.15625000000000003,
+          0.024422908128004815,
+          0.003897318203046283
+        ],
+        "steps": 8227,
+        "late_boss": {
+          "5": {
+            "reached": 30,
+            "single": 4
+          },
+          "6": {
+            "reached": 17,
+            "single": 3
+          },
+          "7": {
+            "reached": 12,
+            "single": 0
+          },
+          "8": {
+            "reached": 6,
+            "single": 0
+          }
+        },
+        "false_win_flags": 5,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.640625,
+        "mean_reward": [
+          0.03125,
+          0.145625,
+          0.0231400866386218,
+          0.0037340428694900042
+        ],
+        "steps": 8014,
+        "late_boss": {
+          "5": {
+            "reached": 26,
+            "single": 1
+          },
+          "6": {
+            "reached": 15,
+            "single": 1
+          },
+          "7": {
+            "reached": 9,
+            "single": 0
+          },
+          "8": {
+            "reached": 6,
+            "single": 0
+          }
+        },
+        "false_win_flags": 4,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.5625,
+        "mean_reward": [
+          0.015625,
+          0.14250000000000007,
+          0.02267699515613871,
+          0.0037959794160271816
+        ],
+        "steps": 7457,
+        "late_boss": {
+          "5": {
+            "reached": 31,
+            "single": 3
+          },
+          "6": {
+            "reached": 15,
+            "single": 3
+          },
+          "7": {
+            "reached": 9,
+            "single": 0
+          },
+          "8": {
+            "reached": 5,
+            "single": 0
+          }
+        },
+        "false_win_flags": 4,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.671875,
+        "mean_reward": [
+          0.015625,
+          0.14687500000000006,
+          0.023214987797142095,
+          0.004131582501973028
+        ],
+        "steps": 7937,
+        "late_boss": {
+          "5": {
+            "reached": 27,
+            "single": 1
+          },
+          "6": {
+            "reached": 11,
+            "single": 1
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.40625,
+        "mean_reward": [
+          0.015625,
+          0.13625000000000004,
+          0.021863204443776714,
+          0.0038414387705637595
+        ],
+        "steps": 7556,
+        "late_boss": {
+          "5": {
+            "reached": 22,
+            "single": 1
+          },
+          "6": {
+            "reached": 12,
+            "single": 2
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 4,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      }
+    ],
+    "validation": [
+      {
+        "n": 192,
+        "wins": 4,
+        "rate": 0.020833333333333332,
+        "ci95": [
+          0.008130783932175562,
+          0.05233373104846278
+        ],
+        "mean_ante": 4.697916666666667,
+        "mean_reward": [
+          0.020833333333333332,
+          0.1479166666666665,
+          0.023269737783230927,
+          0.0037477687221447657
+        ],
+        "steps": 23404,
+        "late_boss": {
+          "5": {
+            "reached": 80,
+            "single": 8
+          },
+          "6": {
+            "reached": 39,
+            "single": 3
+          },
+          "7": {
+            "reached": 23,
+            "single": 0
+          },
+          "8": {
+            "reached": 11,
+            "single": 0
+          }
+        },
+        "false_win_flags": 7,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 192,
+        "wins": 7,
+        "rate": 0.036458333333333336,
+        "ci95": [
+          0.017770646576573065,
+          0.07333089508947925
+        ],
+        "mean_ante": 4.682291666666667,
+        "mean_reward": [
+          0.036458333333333336,
+          0.1472916666666666,
+          0.02325709995715365,
+          0.003759998729641703
+        ],
+        "steps": 24059,
+        "late_boss": {
+          "5": {
+            "reached": 85,
+            "single": 11
+          },
+          "6": {
+            "reached": 45,
+            "single": 4
+          },
+          "7": {
+            "reached": 29,
+            "single": 3
+          },
+          "8": {
+            "reached": 18,
+            "single": 0
+          }
+        },
+        "false_win_flags": 11,
+        "errors": 0,
+        "first_error": null
+      }
+    ],
+    "best_round": 0,
+    "best": {
+      "n": 192,
+      "wins": 7,
+      "rate": 0.036458333333333336,
+      "ci95": [
+        0.017770646576573065,
+        0.07333089508947925
+      ],
+      "mean_ante": 4.713541666666667,
+      "mean_reward": [
+        0.036458333333333336,
+        0.14854166666666652,
+        0.02334328824452456,
+        0.0037144158554303624
+      ],
+      "steps": 23614,
+      "late_boss": {
+        "5": {
+          "reached": 90,
+          "single": 11
+        },
+        "6": {
+          "reached": 42,
+          "single": 6
+        },
+        "7": {
+          "reached": 24,
+          "single": 1
+        },
+        "8": {
+          "reached": 14,
+          "single": 0
+        }
+      },
+      "false_win_flags": 7,
+      "errors": 0,
+      "first_error": null
+    }
+  },
+  {
+    "round": 3,
+    "train_episodes": 1152,
+    "unique_train_seeds": 64,
+    "aux_weight": 0.75,
+    "training_policies": [
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 5.046875,
+        "mean_reward": [
+          0.015625,
+          0.16187500000000002,
+          0.025036503038194442,
+          0.003770300256509511
+        ],
+        "steps": 8419,
+        "late_boss": {
+          "5": {
+            "reached": 35,
+            "single": 3
+          },
+          "6": {
+            "reached": 20,
+            "single": 2
+          },
+          "7": {
+            "reached": 9,
+            "single": 1
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.546875,
+        "mean_reward": [
+          0.015625,
+          0.14187500000000006,
+          0.02262075130208333,
+          0.003499164467933373
+        ],
+        "steps": 7757,
+        "late_boss": {
+          "5": {
+            "reached": 27,
+            "single": 0
+          },
+          "6": {
+            "reached": 9,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.546875,
+        "mean_reward": [
+          0.015625,
+          0.14187500000000003,
+          0.022574630258413463,
+          0.00294333974169613
+        ],
+        "steps": 7698,
+        "late_boss": {
+          "5": {
+            "reached": 25,
+            "single": 0
+          },
+          "6": {
+            "reached": 12,
+            "single": 0
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 3,
+        "rate": 0.046875,
+        "ci95": [
+          0.01606901678629341,
+          0.12899653740093375
+        ],
+        "mean_ante": 5.03125,
+        "mean_reward": [
+          0.046875,
+          0.16125000000000003,
+          0.024983724909855766,
+          0.0038532545687653117
+        ],
+        "steps": 8543,
+        "late_boss": {
+          "5": {
+            "reached": 33,
+            "single": 1
+          },
+          "6": {
+            "reached": 20,
+            "single": 2
+          },
+          "7": {
+            "reached": 11,
+            "single": 0
+          },
+          "8": {
+            "reached": 5,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.578125,
+        "mean_reward": [
+          0.0,
+          0.14312500000000009,
+          0.022773899263822107,
+          0.0036558635353704134
+        ],
+        "steps": 7510,
+        "late_boss": {
+          "5": {
+            "reached": 25,
+            "single": 0
+          },
+          "6": {
+            "reached": 14,
+            "single": 0
+          },
+          "7": {
+            "reached": 4,
+            "single": 0
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.9375,
+        "mean_reward": [
+          0.015625,
+          0.15750000000000003,
+          0.024442482638888884,
+          0.004061306172993816
+        ],
+        "steps": 8080,
+        "late_boss": {
+          "5": {
+            "reached": 30,
+            "single": 2
+          },
+          "6": {
+            "reached": 15,
+            "single": 0
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.765625,
+        "mean_reward": [
+          0.015625,
+          0.15062500000000006,
+          0.02351211672008547,
+          0.0036736499823270563
+        ],
+        "steps": 7730,
+        "late_boss": {
+          "5": {
+            "reached": 28,
+            "single": 1
+          },
+          "6": {
+            "reached": 12,
+            "single": 1
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.921875,
+        "mean_reward": [
+          0.0,
+          0.15687500000000004,
+          0.02439159431757478,
+          0.00421524035493608
+        ],
+        "steps": 8000,
+        "late_boss": {
+          "5": {
+            "reached": 33,
+            "single": 2
+          },
+          "6": {
+            "reached": 14,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 0,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.734375,
+        "mean_reward": [
+          0.03125,
+          0.14937500000000004,
+          0.023559749565972222,
+          0.004024208570704969
+        ],
+        "steps": 7632,
+        "late_boss": {
+          "5": {
+            "reached": 29,
+            "single": 2
+          },
+          "6": {
+            "reached": 11,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.5625,
+        "mean_reward": [
+          0.0,
+          0.14250000000000004,
+          0.02252142062299679,
+          0.003638181615189045
+        ],
+        "steps": 7965,
+        "late_boss": {
+          "5": {
+            "reached": 24,
+            "single": 3
+          },
+          "6": {
+            "reached": 11,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.796875,
+        "mean_reward": [
+          0.015625,
+          0.15187500000000004,
+          0.023779343374399027,
+          0.004220984098917645
+        ],
+        "steps": 7823,
+        "late_boss": {
+          "5": {
+            "reached": 27,
+            "single": 2
+          },
+          "6": {
+            "reached": 13,
+            "single": 0
+          },
+          "7": {
+            "reached": 9,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.96875,
+        "mean_reward": [
+          0.015625,
+          0.15875000000000003,
+          0.024702154989650102,
+          0.00417327314839195
+        ],
+        "steps": 8262,
+        "late_boss": {
+          "5": {
+            "reached": 33,
+            "single": 0
+          },
+          "6": {
+            "reached": 13,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.84375,
+        "mean_reward": [
+          0.015625,
+          0.15375000000000005,
+          0.024037214493189095,
+          0.0037933964755255904
+        ],
+        "steps": 8151,
+        "late_boss": {
+          "5": {
+            "reached": 24,
+            "single": 1
+          },
+          "6": {
+            "reached": 12,
+            "single": 0
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.59375,
+        "mean_reward": [
+          0.015625,
+          0.14375000000000004,
+          0.02275532093015491,
+          0.003539691704010095
+        ],
+        "steps": 7332,
+        "late_boss": {
+          "5": {
+            "reached": 18,
+            "single": 0
+          },
+          "6": {
+            "reached": 9,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.578125,
+        "mean_reward": [
+          0.015625,
+          0.14312500000000003,
+          0.022731205603966343,
+          0.0035652947802130614
+        ],
+        "steps": 7528,
+        "late_boss": {
+          "5": {
+            "reached": 26,
+            "single": 4
+          },
+          "6": {
+            "reached": 14,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 5.0,
+        "mean_reward": [
+          0.015625,
+          0.16000000000000003,
+          0.024876697716346152,
+          0.004114401222299633
+        ],
+        "steps": 8504,
+        "late_boss": {
+          "5": {
+            "reached": 32,
+            "single": 2
+          },
+          "6": {
+            "reached": 19,
+            "single": 0
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.59375,
+        "mean_reward": [
+          0.03125,
+          0.14375000000000004,
+          0.02289891710069444,
+          0.003329957999090445
+        ],
+        "steps": 7969,
+        "late_boss": {
+          "5": {
+            "reached": 30,
+            "single": 1
+          },
+          "6": {
+            "reached": 14,
+            "single": 0
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.5625,
+        "mean_reward": [
+          0.03125,
+          0.14250000000000002,
+          0.022625481921073717,
+          0.0032100954660265967
+        ],
+        "steps": 7764,
+        "late_boss": {
+          "5": {
+            "reached": 24,
+            "single": 1
+          },
+          "6": {
+            "reached": 14,
+            "single": 0
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 4,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      }
+    ],
+    "validation": [
+      {
+        "n": 192,
+        "wins": 4,
+        "rate": 0.020833333333333332,
+        "ci95": [
+          0.008130783932175562,
+          0.05233373104846278
+        ],
+        "mean_ante": 4.807291666666667,
+        "mean_reward": [
+          0.020833333333333332,
+          0.15229166666666646,
+          0.02384442886117787,
+          0.0037440676321328025
+        ],
+        "steps": 24003,
+        "late_boss": {
+          "5": {
+            "reached": 88,
+            "single": 9
+          },
+          "6": {
+            "reached": 46,
+            "single": 5
+          },
+          "7": {
+            "reached": 25,
+            "single": 0
+          },
+          "8": {
+            "reached": 9,
+            "single": 0
+          }
+        },
+        "false_win_flags": 5,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 192,
+        "wins": 11,
+        "rate": 0.057291666666666664,
+        "ci95": [
+          0.032288527363822046,
+          0.09966238321611556
+        ],
+        "mean_ante": 4.661458333333333,
+        "mean_reward": [
+          0.057291666666666664,
+          0.14645833333333325,
+          0.023099170026486805,
+          0.003437634455303371
+        ],
+        "steps": 23406,
+        "late_boss": {
+          "5": {
+            "reached": 81,
+            "single": 7
+          },
+          "6": {
+            "reached": 43,
+            "single": 5
+          },
+          "7": {
+            "reached": 31,
+            "single": 1
+          },
+          "8": {
+            "reached": 23,
+            "single": 0
+          }
+        },
+        "false_win_flags": 12,
+        "errors": 0,
+        "first_error": null
+      }
+    ],
+    "best_round": 3,
+    "best": {
+      "n": 192,
+      "wins": 11,
+      "rate": 0.057291666666666664,
+      "ci95": [
+        0.032288527363822046,
+        0.09966238321611556
+      ],
+      "mean_ante": 4.661458333333333,
+      "mean_reward": [
+        0.057291666666666664,
+        0.14645833333333325,
+        0.023099170026486805,
+        0.003437634455303371
+      ],
+      "steps": 23406,
+      "late_boss": {
+        "5": {
+          "reached": 81,
+          "single": 7
+        },
+        "6": {
+          "reached": 43,
+          "single": 5
+        },
+        "7": {
+          "reached": 31,
+          "single": 1
+        },
+        "8": {
+          "reached": 23,
+          "single": 0
+        }
+      },
+      "false_win_flags": 12,
+      "errors": 0,
+      "first_error": null
+    }
+  },
+  {
+    "round": 4,
+    "train_episodes": 1152,
+    "unique_train_seeds": 64,
+    "aux_weight": 0.5,
+    "training_policies": [
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.90625,
+        "mean_reward": [
+          0.03125,
+          0.15625000000000003,
+          0.02432561944444444,
+          0.0039261283853941975
+        ],
+        "steps": 8215,
+        "late_boss": {
+          "5": {
+            "reached": 30,
+            "single": 2
+          },
+          "6": {
+            "reached": 16,
+            "single": 0
+          },
+          "7": {
+            "reached": 9,
+            "single": 0
+          },
+          "8": {
+            "reached": 5,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 5.0,
+        "mean_reward": [
+          0.03125,
+          0.16,
+          0.02489079565972222,
+          0.003859237118207349
+        ],
+        "steps": 8471,
+        "late_boss": {
+          "5": {
+            "reached": 32,
+            "single": 4
+          },
+          "6": {
+            "reached": 18,
+            "single": 0
+          },
+          "7": {
+            "reached": 12,
+            "single": 0
+          },
+          "8": {
+            "reached": 5,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.4375,
+        "mean_reward": [
+          0.0,
+          0.13750000000000004,
+          0.021999827721020302,
+          0.00418938105208081
+        ],
+        "steps": 7105,
+        "late_boss": {
+          "5": {
+            "reached": 21,
+            "single": 3
+          },
+          "6": {
+            "reached": 11,
+            "single": 0
+          },
+          "7": {
+            "reached": 4,
+            "single": 0
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.78125,
+        "mean_reward": [
+          0.03125,
+          0.15125000000000002,
+          0.023817051215277774,
+          0.003928545929480883
+        ],
+        "steps": 7855,
+        "late_boss": {
+          "5": {
+            "reached": 23,
+            "single": 3
+          },
+          "6": {
+            "reached": 13,
+            "single": 0
+          },
+          "7": {
+            "reached": 10,
+            "single": 0
+          },
+          "8": {
+            "reached": 6,
+            "single": 0
+          }
+        },
+        "false_win_flags": 4,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.703125,
+        "mean_reward": [
+          0.015625,
+          0.148125,
+          0.023374807241586536,
+          0.004235151251671184
+        ],
+        "steps": 7586,
+        "late_boss": {
+          "5": {
+            "reached": 29,
+            "single": 7
+          },
+          "6": {
+            "reached": 10,
+            "single": 1
+          },
+          "7": {
+            "reached": 9,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.234375,
+        "mean_reward": [
+          0.0,
+          0.12937500000000007,
+          0.02101387424045139,
+          0.003439454890068783
+        ],
+        "steps": 7257,
+        "late_boss": {
+          "5": {
+            "reached": 18,
+            "single": 1
+          },
+          "6": {
+            "reached": 8,
+            "single": 0
+          },
+          "7": {
+            "reached": 4,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.6875,
+        "mean_reward": [
+          0.0,
+          0.14750000000000002,
+          0.023248719835069452,
+          0.0038664458737172553
+        ],
+        "steps": 7634,
+        "late_boss": {
+          "5": {
+            "reached": 25,
+            "single": 2
+          },
+          "6": {
+            "reached": 16,
+            "single": 2
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.578125,
+        "mean_reward": [
+          0.0,
+          0.14312500000000009,
+          0.022705916549813025,
+          0.0035330496844540476
+        ],
+        "steps": 7878,
+        "late_boss": {
+          "5": {
+            "reached": 25,
+            "single": 1
+          },
+          "6": {
+            "reached": 13,
+            "single": 0
+          },
+          "7": {
+            "reached": 8,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.453125,
+        "mean_reward": [
+          0.015625,
+          0.13812500000000005,
+          0.02215163566706731,
+          0.00401492373073086
+        ],
+        "steps": 7465,
+        "late_boss": {
+          "5": {
+            "reached": 20,
+            "single": 3
+          },
+          "6": {
+            "reached": 12,
+            "single": 1
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.859375,
+        "mean_reward": [
+          0.0,
+          0.15437500000000007,
+          0.024136339977297003,
+          0.003994261294239343
+        ],
+        "steps": 8413,
+        "late_boss": {
+          "5": {
+            "reached": 35,
+            "single": 3
+          },
+          "6": {
+            "reached": 13,
+            "single": 0
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.71875,
+        "mean_reward": [
+          0.0,
+          0.14875000000000005,
+          0.023421601562499995,
+          0.0037850627221241396
+        ],
+        "steps": 7802,
+        "late_boss": {
+          "5": {
+            "reached": 25,
+            "single": 1
+          },
+          "6": {
+            "reached": 10,
+            "single": 0
+          },
+          "7": {
+            "reached": 4,
+            "single": 0
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.65625,
+        "mean_reward": [
+          0.03125,
+          0.14625000000000005,
+          0.023192501953124996,
+          0.003338266728774032
+        ],
+        "steps": 7983,
+        "late_boss": {
+          "5": {
+            "reached": 26,
+            "single": 3
+          },
+          "6": {
+            "reached": 14,
+            "single": 0
+          },
+          "7": {
+            "reached": 8,
+            "single": 0
+          },
+          "8": {
+            "reached": 4,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.5,
+        "mean_reward": [
+          0.0,
+          0.14000000000000004,
+          0.022323053819444445,
+          0.0035561880268748835
+        ],
+        "steps": 7480,
+        "late_boss": {
+          "5": {
+            "reached": 25,
+            "single": 3
+          },
+          "6": {
+            "reached": 11,
+            "single": 0
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.296875,
+        "mean_reward": [
+          0.0,
+          0.13187500000000005,
+          0.021340112997462607,
+          0.0032519534780978106
+        ],
+        "steps": 7091,
+        "late_boss": {
+          "5": {
+            "reached": 22,
+            "single": 1
+          },
+          "6": {
+            "reached": 8,
+            "single": 0
+          },
+          "7": {
+            "reached": 2,
+            "single": 0
+          },
+          "8": {
+            "reached": 0,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.921875,
+        "mean_reward": [
+          0.0,
+          0.15687500000000001,
+          0.02454481302584134,
+          0.003970750030709406
+        ],
+        "steps": 8065,
+        "late_boss": {
+          "5": {
+            "reached": 34,
+            "single": 3
+          },
+          "6": {
+            "reached": 15,
+            "single": 0
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.703125,
+        "mean_reward": [
+          0.015625,
+          0.148125,
+          0.023443012369791665,
+          0.0038842627379873803
+        ],
+        "steps": 8126,
+        "late_boss": {
+          "5": {
+            "reached": 29,
+            "single": 3
+          },
+          "6": {
+            "reached": 13,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.90625,
+        "mean_reward": [
+          0.0,
+          0.15625,
+          0.02435095861545139,
+          0.004052202785556998
+        ],
+        "steps": 7644,
+        "late_boss": {
+          "5": {
+            "reached": 29,
+            "single": 2
+          },
+          "6": {
+            "reached": 14,
+            "single": 0
+          },
+          "7": {
+            "reached": 8,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.671875,
+        "mean_reward": [
+          0.0,
+          0.146875,
+          0.023264878038194443,
+          0.003641626507865053
+        ],
+        "steps": 7785,
+        "late_boss": {
+          "5": {
+            "reached": 29,
+            "single": 1
+          },
+          "6": {
+            "reached": 12,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      }
+    ],
+    "validation": [
+      {
+        "n": 192,
+        "wins": 9,
+        "rate": 0.046875,
+        "ci95": [
+          0.024854233439434485,
+          0.08667199268356046
+        ],
+        "mean_ante": 4.78125,
+        "mean_reward": [
+          0.046875,
+          0.1512499999999998,
+          0.02370230473758012,
+          0.0037523114628236435
+        ],
+        "steps": 23978,
+        "late_boss": {
+          "5": {
+            "reached": 91,
+            "single": 10
+          },
+          "6": {
+            "reached": 45,
+            "single": 3
+          },
+          "7": {
+            "reached": 26,
+            "single": 2
+          },
+          "8": {
+            "reached": 12,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 192,
+        "wins": 7,
+        "rate": 0.036458333333333336,
+        "ci95": [
+          0.017770646576573065,
+          0.07333089508947925
+        ],
+        "mean_ante": 4.947916666666667,
+        "mean_reward": [
+          0.036458333333333336,
+          0.15791666666666657,
+          0.024528378341457425,
+          0.0038490675000432254
+        ],
+        "steps": 25355,
+        "late_boss": {
+          "5": {
+            "reached": 95,
+            "single": 16
+          },
+          "6": {
+            "reached": 54,
+            "single": 4
+          },
+          "7": {
+            "reached": 29,
+            "single": 3
+          },
+          "8": {
+            "reached": 19,
+            "single": 0
+          }
+        },
+        "false_win_flags": 12,
+        "errors": 0,
+        "first_error": null
+      }
+    ],
+    "best_round": 3,
+    "best": {
+      "n": 192,
+      "wins": 11,
+      "rate": 0.057291666666666664,
+      "ci95": [
+        0.032288527363822046,
+        0.09966238321611556
+      ],
+      "mean_ante": 4.661458333333333,
+      "mean_reward": [
+        0.057291666666666664,
+        0.14645833333333325,
+        0.023099170026486805,
+        0.003437634455303371
+      ],
+      "steps": 23406,
+      "late_boss": {
+        "5": {
+          "reached": 81,
+          "single": 7
+        },
+        "6": {
+          "reached": 43,
+          "single": 5
+        },
+        "7": {
+          "reached": 31,
+          "single": 1
+        },
+        "8": {
+          "reached": 23,
+          "single": 0
+        }
+      },
+      "false_win_flags": 12,
+      "errors": 0,
+      "first_error": null
+    }
+  },
+  {
+    "round": 5,
+    "train_episodes": 1152,
+    "unique_train_seeds": 64,
+    "aux_weight": 0.25,
+    "training_policies": [
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.953125,
+        "mean_reward": [
+          0.015625,
+          0.15812500000000004,
+          0.024631971404246784,
+          0.0037270628206959753
+        ],
+        "steps": 8462,
+        "late_boss": {
+          "5": {
+            "reached": 32,
+            "single": 0
+          },
+          "6": {
+            "reached": 16,
+            "single": 0
+          },
+          "7": {
+            "reached": 10,
+            "single": 0
+          },
+          "8": {
+            "reached": 5,
+            "single": 0
+          }
+        },
+        "false_win_flags": 4,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.703125,
+        "mean_reward": [
+          0.03125,
+          0.148125,
+          0.023364523654513882,
+          0.003171553225483329
+        ],
+        "steps": 7915,
+        "late_boss": {
+          "5": {
+            "reached": 26,
+            "single": 0
+          },
+          "6": {
+            "reached": 12,
+            "single": 0
+          },
+          "7": {
+            "reached": 8,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.625,
+        "mean_reward": [
+          0.03125,
+          0.14500000000000002,
+          0.02296853455528846,
+          0.0032657920519965377
+        ],
+        "steps": 7726,
+        "late_boss": {
+          "5": {
+            "reached": 25,
+            "single": 1
+          },
+          "6": {
+            "reached": 14,
+            "single": 0
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.375,
+        "mean_reward": [
+          0.0,
+          0.13500000000000006,
+          0.021642108615451384,
+          0.003124457117275355
+        ],
+        "steps": 7078,
+        "late_boss": {
+          "5": {
+            "reached": 23,
+            "single": 0
+          },
+          "6": {
+            "reached": 7,
+            "single": 0
+          },
+          "7": {
+            "reached": 4,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.3125,
+        "mean_reward": [
+          0.03125,
+          0.13250000000000003,
+          0.02131830978732639,
+          0.00350428610150796
+        ],
+        "steps": 7053,
+        "late_boss": {
+          "5": {
+            "reached": 23,
+            "single": 0
+          },
+          "6": {
+            "reached": 7,
+            "single": 0
+          },
+          "7": {
+            "reached": 4,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.671875,
+        "mean_reward": [
+          0.015625,
+          0.14687500000000003,
+          0.02317264080528846,
+          0.0036600970420707403
+        ],
+        "steps": 7745,
+        "late_boss": {
+          "5": {
+            "reached": 26,
+            "single": 1
+          },
+          "6": {
+            "reached": 16,
+            "single": 1
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.359375,
+        "mean_reward": [
+          0.03125,
+          0.13437500000000008,
+          0.021697887244591343,
+          0.0034660301097293464
+        ],
+        "steps": 7013,
+        "late_boss": {
+          "5": {
+            "reached": 19,
+            "single": 0
+          },
+          "6": {
+            "reached": 10,
+            "single": 0
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.6875,
+        "mean_reward": [
+          0.03125,
+          0.14750000000000002,
+          0.02330385872395833,
+          0.0035645540547989975
+        ],
+        "steps": 7860,
+        "late_boss": {
+          "5": {
+            "reached": 28,
+            "single": 2
+          },
+          "6": {
+            "reached": 14,
+            "single": 1
+          },
+          "7": {
+            "reached": 8,
+            "single": 0
+          },
+          "8": {
+            "reached": 4,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.5625,
+        "mean_reward": [
+          0.015625,
+          0.14250000000000004,
+          0.022464323926615914,
+          0.003531665938842833
+        ],
+        "steps": 7296,
+        "late_boss": {
+          "5": {
+            "reached": 25,
+            "single": 1
+          },
+          "6": {
+            "reached": 9,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.984375,
+        "mean_reward": [
+          0.03125,
+          0.15937500000000007,
+          0.02479848442508012,
+          0.0036925854124129623
+        ],
+        "steps": 8261,
+        "late_boss": {
+          "5": {
+            "reached": 32,
+            "single": 2
+          },
+          "6": {
+            "reached": 15,
+            "single": 0
+          },
+          "7": {
+            "reached": 8,
+            "single": 0
+          },
+          "8": {
+            "reached": 4,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.71875,
+        "mean_reward": [
+          0.015625,
+          0.14875000000000002,
+          0.02329752705161592,
+          0.0036083622339732543
+        ],
+        "steps": 7762,
+        "late_boss": {
+          "5": {
+            "reached": 26,
+            "single": 4
+          },
+          "6": {
+            "reached": 13,
+            "single": 0
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 5,
+            "single": 0
+          }
+        },
+        "false_win_flags": 4,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.05662405979280239
+        ],
+        "mean_ante": 4.734375,
+        "mean_reward": [
+          0.0,
+          0.149375,
+          0.023490610632567657,
+          0.0036375243130549427
+        ],
+        "steps": 7697,
+        "late_boss": {
+          "5": {
+            "reached": 28,
+            "single": 2
+          },
+          "6": {
+            "reached": 14,
+            "single": 0
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.734375,
+        "mean_reward": [
+          0.03125,
+          0.14937500000000004,
+          0.02360865559895833,
+          0.003750910418421767
+        ],
+        "steps": 7834,
+        "late_boss": {
+          "5": {
+            "reached": 28,
+            "single": 2
+          },
+          "6": {
+            "reached": 14,
+            "single": 1
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 4,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.859375,
+        "mean_reward": [
+          0.03125,
+          0.154375,
+          0.024194298733529202,
+          0.003444105347547349
+        ],
+        "steps": 7950,
+        "late_boss": {
+          "5": {
+            "reached": 29,
+            "single": 2
+          },
+          "6": {
+            "reached": 15,
+            "single": 0
+          },
+          "7": {
+            "reached": 11,
+            "single": 0
+          },
+          "8": {
+            "reached": 5,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.515625,
+        "mean_reward": [
+          0.015625,
+          0.14062500000000008,
+          0.022539740234374994,
+          0.0032936691181027927
+        ],
+        "steps": 7471,
+        "late_boss": {
+          "5": {
+            "reached": 27,
+            "single": 0
+          },
+          "6": {
+            "reached": 10,
+            "single": 0
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 3,
+        "rate": 0.046875,
+        "ci95": [
+          0.01606901678629341,
+          0.12899653740093375
+        ],
+        "mean_ante": 5.0,
+        "mean_reward": [
+          0.046875,
+          0.16000000000000003,
+          0.024835684136284716,
+          0.0037337058267803602
+        ],
+        "steps": 8277,
+        "late_boss": {
+          "5": {
+            "reached": 32,
+            "single": 2
+          },
+          "6": {
+            "reached": 18,
+            "single": 1
+          },
+          "7": {
+            "reached": 10,
+            "single": 0
+          },
+          "8": {
+            "reached": 5,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.796875,
+        "mean_reward": [
+          0.015625,
+          0.15187499999999998,
+          0.023741455403645837,
+          0.0036798199956591653
+        ],
+        "steps": 7878,
+        "late_boss": {
+          "5": {
+            "reached": 29,
+            "single": 2
+          },
+          "6": {
+            "reached": 11,
+            "single": 1
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.59375,
+        "mean_reward": [
+          0.015625,
+          0.14375000000000002,
+          0.022733800500801274,
+          0.00337165636475963
+        ],
+        "steps": 7665,
+        "late_boss": {
+          "5": {
+            "reached": 25,
+            "single": 2
+          },
+          "6": {
+            "reached": 10,
+            "single": 1
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 1,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      }
+    ],
+    "validation": [
+      {
+        "n": 192,
+        "wins": 6,
+        "rate": 0.03125,
+        "ci95": [
+          0.014399282241477959,
+          0.06648991719610302
+        ],
+        "mean_ante": 4.817708333333333,
+        "mean_reward": [
+          0.03125,
+          0.15270833333333317,
+          0.023919199199274377,
+          0.003845378269623171
+        ],
+        "steps": 23984,
+        "late_boss": {
+          "5": {
+            "reached": 91,
+            "single": 13
+          },
+          "6": {
+            "reached": 47,
+            "single": 5
+          },
+          "7": {
+            "reached": 30,
+            "single": 2
+          },
+          "8": {
+            "reached": 13,
+            "single": 0
+          }
+        },
+        "false_win_flags": 7,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 192,
+        "wins": 6,
+        "rate": 0.03125,
+        "ci95": [
+          0.014399282241477959,
+          0.06648991719610302
+        ],
+        "mean_ante": 4.901041666666667,
+        "mean_reward": [
+          0.03125,
+          0.15604166666666655,
+          0.02434205942508011,
+          0.003917840360111289
+        ],
+        "steps": 24594,
+        "late_boss": {
+          "5": {
+            "reached": 101,
+            "single": 15
+          },
+          "6": {
+            "reached": 46,
+            "single": 3
+          },
+          "7": {
+            "reached": 24,
+            "single": 0
+          },
+          "8": {
+            "reached": 16,
+            "single": 0
+          }
+        },
+        "false_win_flags": 10,
+        "errors": 0,
+        "first_error": null
+      }
+    ],
+    "best_round": 3,
+    "best": {
+      "n": 192,
+      "wins": 11,
+      "rate": 0.057291666666666664,
+      "ci95": [
+        0.032288527363822046,
+        0.09966238321611556
+      ],
+      "mean_ante": 4.661458333333333,
+      "mean_reward": [
+        0.057291666666666664,
+        0.14645833333333325,
+        0.023099170026486805,
+        0.003437634455303371
+      ],
+      "steps": 23406,
+      "late_boss": {
+        "5": {
+          "reached": 81,
+          "single": 7
+        },
+        "6": {
+          "reached": 43,
+          "single": 5
+        },
+        "7": {
+          "reached": 31,
+          "single": 1
+        },
+        "8": {
+          "reached": 23,
+          "single": 0
+        }
+      },
+      "false_win_flags": 12,
+      "errors": 0,
+      "first_error": null
+    }
+  },
+  {
+    "round": 6,
+    "train_episodes": 1152,
+    "unique_train_seeds": 64,
+    "aux_weight": 0.0,
+    "training_policies": [
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.796875,
+        "mean_reward": [
+          0.015625,
+          0.151875,
+          0.02380910206886574,
+          0.00399139896099407
+        ],
+        "steps": 8004,
+        "late_boss": {
+          "5": {
+            "reached": 33,
+            "single": 2
+          },
+          "6": {
+            "reached": 15,
+            "single": 2
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 4,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.75,
+        "mean_reward": [
+          0.03125,
+          0.15000000000000002,
+          0.02365127115885417,
+          0.004016566526254348
+        ],
+        "steps": 8041,
+        "late_boss": {
+          "5": {
+            "reached": 29,
+            "single": 2
+          },
+          "6": {
+            "reached": 11,
+            "single": 1
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 5,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.359375,
+        "mean_reward": [
+          0.03125,
+          0.13437500000000005,
+          0.021696469726562504,
+          0.003310475922848448
+        ],
+        "steps": 7411,
+        "late_boss": {
+          "5": {
+            "reached": 22,
+            "single": 2
+          },
+          "6": {
+            "reached": 13,
+            "single": 1
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.421875,
+        "mean_reward": [
+          0.03125,
+          0.13687500000000002,
+          0.021910506243322646,
+          0.003530750459648886
+        ],
+        "steps": 7040,
+        "late_boss": {
+          "5": {
+            "reached": 26,
+            "single": 1
+          },
+          "6": {
+            "reached": 12,
+            "single": 2
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 4,
+        "rate": 0.0625,
+        "ci95": [
+          0.024571201396618614,
+          0.14997485092208349
+        ],
+        "mean_ante": 4.421875,
+        "mean_reward": [
+          0.0625,
+          0.13687500000000005,
+          0.021973231119791665,
+          0.003356378009763632
+        ],
+        "steps": 7476,
+        "late_boss": {
+          "5": {
+            "reached": 22,
+            "single": 2
+          },
+          "6": {
+            "reached": 14,
+            "single": 1
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 5,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.75,
+        "mean_reward": [
+          0.03125,
+          0.15,
+          0.02356850284622062,
+          0.004135278238770711
+        ],
+        "steps": 7775,
+        "late_boss": {
+          "5": {
+            "reached": 30,
+            "single": 2
+          },
+          "6": {
+            "reached": 14,
+            "single": 0
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.53125,
+        "mean_reward": [
+          0.015625,
+          0.14125,
+          0.022376689344618065,
+          0.0037214035488885577
+        ],
+        "steps": 7505,
+        "late_boss": {
+          "5": {
+            "reached": 26,
+            "single": 2
+          },
+          "6": {
+            "reached": 13,
+            "single": 0
+          },
+          "7": {
+            "reached": 3,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 1
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 3,
+        "rate": 0.046875,
+        "ci95": [
+          0.01606901678629341,
+          0.12899653740093375
+        ],
+        "mean_ante": 4.828125,
+        "mean_reward": [
+          0.046875,
+          0.15312499999999996,
+          0.023967643462873934,
+          0.0038217896037061163
+        ],
+        "steps": 8175,
+        "late_boss": {
+          "5": {
+            "reached": 26,
+            "single": 4
+          },
+          "6": {
+            "reached": 16,
+            "single": 0
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 5,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.796875,
+        "mean_reward": [
+          0.015625,
+          0.15187499999999998,
+          0.023725420122195515,
+          0.004135344129090973
+        ],
+        "steps": 7986,
+        "late_boss": {
+          "5": {
+            "reached": 30,
+            "single": 2
+          },
+          "6": {
+            "reached": 14,
+            "single": 1
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 4,
+            "single": 0
+          }
+        },
+        "false_win_flags": 3,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.453125,
+        "mean_reward": [
+          0.03125,
+          0.138125,
+          0.022127828088831018,
+          0.0037331171092081466
+        ],
+        "steps": 7263,
+        "late_boss": {
+          "5": {
+            "reached": 25,
+            "single": 1
+          },
+          "6": {
+            "reached": 13,
+            "single": 0
+          },
+          "7": {
+            "reached": 4,
+            "single": 0
+          },
+          "8": {
+            "reached": 4,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 3,
+        "rate": 0.046875,
+        "ci95": [
+          0.01606901678629341,
+          0.12899653740093375
+        ],
+        "mean_ante": 4.828125,
+        "mean_reward": [
+          0.046875,
+          0.15312499999999996,
+          0.02410341388888889,
+          0.004182524545904511
+        ],
+        "steps": 7948,
+        "late_boss": {
+          "5": {
+            "reached": 33,
+            "single": 3
+          },
+          "6": {
+            "reached": 13,
+            "single": 1
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 4,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.640625,
+        "mean_reward": [
+          0.03125,
+          0.14562499999999998,
+          0.023102977138421476,
+          0.004054642154647212
+        ],
+        "steps": 7487,
+        "late_boss": {
+          "5": {
+            "reached": 29,
+            "single": 2
+          },
+          "6": {
+            "reached": 12,
+            "single": 1
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.65625,
+        "mean_reward": [
+          0.03125,
+          0.14625,
+          0.023167228515625,
+          0.003981033644070615
+        ],
+        "steps": 7717,
+        "late_boss": {
+          "5": {
+            "reached": 27,
+            "single": 3
+          },
+          "6": {
+            "reached": 11,
+            "single": 1
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 4,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.71875,
+        "mean_reward": [
+          0.03125,
+          0.14875,
+          0.023420699667245373,
+          0.00403829485212108
+        ],
+        "steps": 7403,
+        "late_boss": {
+          "5": {
+            "reached": 25,
+            "single": 2
+          },
+          "6": {
+            "reached": 15,
+            "single": 1
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 2,
+        "rate": 0.03125,
+        "ci95": [
+          0.008612138346172138,
+          0.1069729177095801
+        ],
+        "mean_ante": 4.71875,
+        "mean_reward": [
+          0.03125,
+          0.14875000000000005,
+          0.023278395399305558,
+          0.003844042766092365
+        ],
+        "steps": 7797,
+        "late_boss": {
+          "5": {
+            "reached": 26,
+            "single": 1
+          },
+          "6": {
+            "reached": 12,
+            "single": 0
+          },
+          "7": {
+            "reached": 7,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 3,
+        "rate": 0.046875,
+        "ci95": [
+          0.01606901678629341,
+          0.12899653740093375
+        ],
+        "mean_ante": 4.8125,
+        "mean_reward": [
+          0.046875,
+          0.1525,
+          0.023926367404513885,
+          0.004041403121889508
+        ],
+        "steps": 7845,
+        "late_boss": {
+          "5": {
+            "reached": 33,
+            "single": 2
+          },
+          "6": {
+            "reached": 12,
+            "single": 0
+          },
+          "7": {
+            "reached": 6,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 0,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.578125,
+        "mean_reward": [
+          0.015625,
+          0.14312500000000003,
+          0.022809304687500004,
+          0.0038829500026674414
+        ],
+        "steps": 7317,
+        "late_boss": {
+          "5": {
+            "reached": 23,
+            "single": 0
+          },
+          "6": {
+            "reached": 9,
+            "single": 1
+          },
+          "7": {
+            "reached": 4,
+            "single": 0
+          },
+          "8": {
+            "reached": 3,
+            "single": 0
+          }
+        },
+        "false_win_flags": 2,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 64,
+        "wins": 1,
+        "rate": 0.015625,
+        "ci95": [
+          0.002763541923337609,
+          0.08334101600093971
+        ],
+        "mean_ante": 4.578125,
+        "mean_reward": [
+          0.015625,
+          0.143125,
+          0.022756222135416667,
+          0.00375651140520878
+        ],
+        "steps": 7324,
+        "late_boss": {
+          "5": {
+            "reached": 30,
+            "single": 0
+          },
+          "6": {
+            "reached": 11,
+            "single": 0
+          },
+          "7": {
+            "reached": 5,
+            "single": 0
+          },
+          "8": {
+            "reached": 2,
+            "single": 0
+          }
+        },
+        "false_win_flags": 1,
+        "errors": 0,
+        "first_error": null
+      }
+    ],
+    "validation": [
+      {
+        "n": 192,
+        "wins": 11,
+        "rate": 0.057291666666666664,
+        "ci95": [
+          0.032288527363822046,
+          0.09966238321611556
+        ],
+        "mean_ante": 4.927083333333333,
+        "mean_reward": [
+          0.057291666666666664,
+          0.15708333333333316,
+          0.024488678232394034,
+          0.003883056894794378
+        ],
+        "steps": 24878,
+        "late_boss": {
+          "5": {
+            "reached": 101,
+            "single": 14
+          },
+          "6": {
+            "reached": 51,
+            "single": 2
+          },
+          "7": {
+            "reached": 27,
+            "single": 1
+          },
+          "8": {
+            "reached": 18,
+            "single": 0
+          }
+        },
+        "false_win_flags": 7,
+        "errors": 0,
+        "first_error": null
+      },
+      {
+        "n": 192,
+        "wins": 11,
+        "rate": 0.057291666666666664,
+        "ci95": [
+          0.032288527363822046,
+          0.09966238321611556
+        ],
+        "mean_ante": 4.802083333333333,
+        "mean_reward": [
+          0.057291666666666664,
+          0.15208333333333315,
+          0.023849139170450482,
+          0.0036141126196858817
+        ],
+        "steps": 25331,
+        "late_boss": {
+          "5": {
+            "reached": 90,
+            "single": 16
+          },
+          "6": {
+            "reached": 53,
+            "single": 6
+          },
+          "7": {
+            "reached": 34,
+            "single": 1
+          },
+          "8": {
+            "reached": 18,
+            "single": 1
+          }
+        },
+        "false_win_flags": 7,
+        "errors": 0,
+        "first_error": null
+      }
+    ],
+    "best_round": 6,
+    "best": {
+      "n": 192,
+      "wins": 11,
+      "rate": 0.057291666666666664,
+      "ci95": [
+        0.032288527363822046,
+        0.09966238321611556
+      ],
+      "mean_ante": 4.927083333333333,
+      "mean_reward": [
+        0.057291666666666664,
+        0.15708333333333316,
+        0.024488678232394034,
+        0.003883056894794378
+      ],
+      "steps": 24878,
+      "late_boss": {
+        "5": {
+          "reached": 101,
+          "single": 14
+        },
+        "6": {
+          "reached": 51,
+          "single": 2
+        },
+        "7": {
+          "reached": 27,
+          "single": 1
+        },
+        "8": {
+          "reached": 18,
+          "single": 0
+        }
+      },
+      "false_win_flags": 7,
+      "errors": 0,
+      "first_error": null
+    }
+  }
+]

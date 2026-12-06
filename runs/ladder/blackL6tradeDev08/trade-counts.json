@@ -1,0 +1,19 @@
+{
+  "config": {
+    "worlds": 2,
+    "pairs": 5,
+    "rows": 4,
+    "threshold": 0.18,
+    "cash_weight": 0.014,
+    "growth_weight": 0.3,
+    "critic_weight": 0.17
+  },
+  "counts": {
+    "examined": 2724,
+    "legal_pairs": 11372,
+    "planned": 177,
+    "confirmed": 177,
+    "confirmed_shop": 161,
+    "confirmed_pack": 16
+  }
+}

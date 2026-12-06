@@ -1,0 +1,33 @@
+{
+  "source": "41db22039b7b840ac623af759e22e4d1e63c54d6cce13d4a42703401049d3e83",
+  "continuation": "d0c5977a9e0e45cedd694b5c717fa662090c7da9735b7b0f8fb20a884c5ae92e",
+  "generation": 2,
+  "reference": "runs/achievement-decks/b_nebula/stake-5/candidate.json",
+  "reference_hash": "1148ea1730d50a6c8e7c9111e50d88d7b0f0ad5d9ce56da864df50bc8c675e67",
+  "initial": "4658866f92de2e0dbc2dedea6d4f27635650ac9581e6dcc8849d13c155edf3de",
+  "tapes": {
+    "runs/achievement-decks/b_nebula/stake-5/blue-hands-1/train-1.json": "3b7af6c2806e4f6d9bbf40e038ed43621304e0c264d5aa6c57170998e13aae4d",
+    "runs/achievement-decks/b_nebula/stake-5/teacher-shop-16/train-1.json": "fd7052d7f9d8e67afc8a3e54c6fc6ee8a2b0d41fbd43074c94522f70a5b830d5",
+    "runs/achievement-decks/b_nebula/stake-5/teacher-shop-32/train-1.json": "e5f3a04c40fbf8526e01f14d4d3febf95ebf85fa081cdbc1e1166f0880868e66",
+    "runs/achievement-decks/b_nebula/stake-5/teacher-shop-4/train-1.json": "f72930c5495d0dd3d9d203f3299b91e3bb51681f27940e5ac3e77d6aff3f9c72",
+    "runs/achievement-decks/b_nebula/stake-5/blue-benchmark-1/train-1.json": "35095e9b65aa522c5d197db0133472518168ffd4fbe5fe23a6a706b467131dad",
+    "runs/achievement-decks/b_nebula/stake-5/blue-draw-1/train-1.json": "26f7fbb059d0d6e7a5016d1c0f8440ef93c17f822e78115dd5e1c23d1b88030e",
+    "runs/achievement-decks/b_nebula/stake-5/blue-opening-1/train-1.json": "88ff140e9df33d33af646de5556ce17f384f9975acf87dda7be93b24ac45b984",
+    "runs/achievement-decks/b_nebula/stake-5/blue-trade-1/train-1.json": "27f0804a87d68d4f2b33d5502328139343930599ecd649d159dab562d806eeeb"
+  },
+  "fresh": 18,
+  "per_stratum": 5,
+  "start_model": "runs/achievement-decks/b_nebula/stake-5/blue-recovery-1/candidate12.json",
+  "start_hash": "cff036763839e1ed2077297a5e4e03a22b0e9272106690f4e62732653360e18e",
+  "start_optimizer": "runs/achievement-decks/b_nebula/stake-5/blue-recovery-1/optimizer12.pt",
+  "optimizer_hash": "9d08fe7b9e73d5e2c54658580b3d034c8cb77b40eec9e7b2dc0d7bd089c86ed0",
+  "rounds": 48,
+  "checks": [
+    36,
+    48
+  ],
+  "panels": [
+    80,
+    96
+  ]
+}

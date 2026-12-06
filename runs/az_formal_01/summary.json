@@ -1,0 +1,76 @@
+{
+  "wins": 1106,
+  "n": 2000,
+  "rate": 0.553,
+  "ci95": [
+    0.5311294470988517,
+    0.5746673458893357
+  ],
+  "met": true,
+  "late_boss": {
+    "5": {
+      "reached": 1733,
+      "single": 291
+    },
+    "6": {
+      "reached": 1514,
+      "single": 322
+    },
+    "7": {
+      "reached": 1374,
+      "single": 333
+    },
+    "8": {
+      "reached": 1253,
+      "single": 224
+    }
+  },
+  "false_win_flags": 147,
+  "errors": 0,
+  "truncated": 0,
+  "engine": "AnteZero v0.2.0 (native 1.0.1o rules)",
+  "primary": "fresh all-unlocked simulator; not personal-save or live-game win rate",
+  "frozen_sha256": "770c6ebada57b815e28dda593283f68ebd314936569b0db11bfb5839b3910399",
+  "panel_sha256": "96f0bb8d169f785179722a0f5e0e6addf85ab32138ce2c6089bacb311bb83479",
+  "blocks": [
+    "9eeacf7c07d862313242e9325dc9447cab55780e8402421b3eaa145eaf002742",
+    "2014189d400ed75a18ef50566df5396919951a38b135d5328af2841d1417b960",
+    "4d897a87d5e5ca5c123d326eae4037900cf5a29cfdaabdda671ec5e4c92d49b5",
+    "83564a0fa7940d2c7f32719c2e6f5f22dc3bec8a0961eac97a5638d680f4c5c4",
+    "392801874885b8dc471db706a626b332cf7c3b77caacac647fc25c9b93467f89",
+    "ab0bbde3ec4b2cfe102ee829148ad0d9925a7e7c1adadb2e19903873810b3ebe",
+    "b98de4edc58a3a808e39a538953cf4a97889aa4be194badc93bd7a20a22125c6",
+    "7bd47121397a3b01bdd42c83f4cb393121e4389ca6c5f285e44281a87dca8aed",
+    "8a04de15907b2fa6dd62abcb36c961f6fd96955f3eed9eae311f398294b27915",
+    "2e3049ccd525a704c4c20b5e2705f505495594ee78adbe156e4cb49386faff4d",
+    "1e9e336d0a1381da3e7177e0a5782bab8ac3b578cde27c2a51f7a5e7c6dea030",
+    "b768351a0ee4847b1b916883c0559bca4859d09db8157795bee5fb4badc479c2",
+    "032a526d440e1c51a8a9a565f8c53eb1b87964ae2694a3d051c4584a2b38771e",
+    "3b2538d6d57815938a6c91cb2b69a12ed06e62ee115ebba574601911ac05bd34",
+    "4d845401728c4feff033534cf7270d1c1b20cf135f6b9056a014e72d5da76b62",
+    "3171433de00a023d5bb1152f9ecfa27699c5eb013a0dbfea425e5242376df614"
+  ],
+  "original_blocks": [
+    "00af44567f05435ef4b82ecfc00fe275cfeb44585d23ac7c11a69bc9bbf87859",
+    "2014189d400ed75a18ef50566df5396919951a38b135d5328af2841d1417b960",
+    "79304c936cea32c987dfc9399a63d6384b6132f9130509cace51285e48e9ef71",
+    "83564a0fa7940d2c7f32719c2e6f5f22dc3bec8a0961eac97a5638d680f4c5c4",
+    "392801874885b8dc471db706a626b332cf7c3b77caacac647fc25c9b93467f89",
+    "e9f4d44ce9ab3c37c1500a193819fbada72e5c1cf7e2ea13f12ade423d1efb55",
+    "378e88ce917ada13296cd595ec5d4d3512c2f9e16296ac3da946f6345a906300",
+    "7bd47121397a3b01bdd42c83f4cb393121e4389ca6c5f285e44281a87dca8aed",
+    "8a04de15907b2fa6dd62abcb36c961f6fd96955f3eed9eae311f398294b27915",
+    "3a30ff82f07d98b2f22a68901ae405534dea0a8c859b631a6ef5ce0490a24903",
+    "1e9e336d0a1381da3e7177e0a5782bab8ac3b578cde27c2a51f7a5e7c6dea030",
+    "a3682c42fb7dc76a232dd65a996edb7d01d9ff1b63f46b352ca3b500dd20a1ec",
+    "af2077b845738a12f7375d87569f716c79f4efd8b088af815a310fcfdddf9113",
+    "936da985602efe99a09d71e6edaffd92112145e5ed7395601cd0c596e2387adc",
+    "b530135a2382346c616b522234b73056e972e87bf75a5e46fa08b3b3d88bf9b6",
+    "3171433de00a023d5bb1152f9ecfa27699c5eb013a0dbfea425e5242376df614"
+  ],
+  "checked_blocks_dir": "replayed",
+  "corrected_auxiliary_ledgers": 14,
+  "raw_budget_alerts": 10,
+  "independently_replayed_games": 2000,
+  "replayed_actions": 484141
+}

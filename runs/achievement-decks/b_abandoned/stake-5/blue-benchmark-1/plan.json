@@ -1,0 +1,36 @@
+{
+  "back": "b_abandoned",
+  "stake": 5,
+  "implementation": "3fb88ada9bd6fefc33af203c0c42b07f88fdde36431e7c7d0d6b3b7b01e5b859",
+  "candidates": [
+    {
+      "file": "runs/achievement-decks/b_abandoned/stake-5/blue-hands-1/candidate01.json",
+      "sha": "90a79f0820f0076eba8848a72ff2102b503a0279c44395ad9f02e316619aaf79",
+      "behavior": "54d3a75fab527295149ba9831d0c2fcc25b3c5778d6af6b877b02031ad05eadd"
+    },
+    {
+      "file": "runs/achievement-decks/b_abandoned/stake-5/blue-build-1/candidate05.json",
+      "sha": "8c9140e1d2249056534db69f1139205210e0d1f23d539eb507ed67d2741a5904",
+      "behavior": "4278ff3e761003694f35688607b3141e31eed9789ba8d8c381551cbbdea44615"
+    },
+    {
+      "file": "runs/achievement-decks/b_abandoned/stake-5/budget-1/candidate14.json",
+      "sha": "846c54baf54dcb5c98ef85e745232bc6a6ec6c5be85a1fa81f1e953da95e3d67",
+      "behavior": "d7f20c4070cf90158c78eb7909192b6e4ccf1c0fc366c6f5e02a48c2ec770569"
+    },
+    {
+      "file": "runs/achievement-decks/b_abandoned/stake-5/vote-1/candidate01.json",
+      "sha": "9b369bbb613a967635c4c81ab75eece9585a148845366f18cddc6e5cb54fe40a",
+      "behavior": "d65e35387ea595d7c7cc9f94653258c41ae150eec1b15a441405b6a32c68c032"
+    }
+  ],
+  "reference": "runs/achievement-decks/b_abandoned/stake-5/econ-transfer-1/candidate.json",
+  "reference_hash": "a3eb7c8e130aeb357aac3264c8067370791fa0e4f06d0ae7a90aa4f83fea0bf7",
+  "selection": 48,
+  "validations": [
+    64,
+    80
+  ],
+  "limit": 4,
+  "rule": "one unexamined selected policy; fresh A and B must each exceed the reference or each achieve 60%"
+}

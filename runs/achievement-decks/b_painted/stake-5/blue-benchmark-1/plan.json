@@ -1,0 +1,21 @@
+{
+  "back": "b_painted",
+  "stake": 5,
+  "implementation": "3fb88ada9bd6fefc33af203c0c42b07f88fdde36431e7c7d0d6b3b7b01e5b859",
+  "candidates": [
+    {
+      "file": "runs/achievement-decks/b_painted/stake-5/blue-swa-1/candidate04.json",
+      "sha": "846bae10f3dfd0a2f9b8f4fb42af48fd46f52f768dd36286e5a6b481c95030f9",
+      "behavior": "154899c08700d2519919283902d8f18a21796d3eeaca2a90b9708f17eff21c63"
+    }
+  ],
+  "reference": "runs/achievement-decks/b_painted/stake-5/blue-relay-1/candidate.json",
+  "reference_hash": "56f367a7993812f1f00ec746a0305292d83c4f20ec5d016e96358a8082a2c44d",
+  "selection": 48,
+  "validations": [
+    64,
+    80
+  ],
+  "limit": 4,
+  "rule": "one unexamined selected policy; fresh A and B must each exceed the reference or each achieve 60%"
+}

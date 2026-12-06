@@ -1,0 +1,23 @@
+{
+  "source": "41db22039b7b840ac623af759e22e4d1e63c54d6cce13d4a42703401049d3e83",
+  "reference": "runs/achievement-decks/b_black/stake-3/shared-1/candidate.json",
+  "reference_hash": "2606443a1ccbda657b618965dacf3579027bd76141607f4b8ae7b1e0b3e78444",
+  "initial": "1850324a34d036809c5b324bfb75725e7d9d560ed16ef24edaf6b65f894d6308",
+  "tapes": {
+    "runs/achievement-decks/b_black/stake-3/blue-hands-1/train-1.json": "df0ad9e5a6029dea46ca397ee769b0f03acc2f31684071447f53062499ece648",
+    "runs/achievement-decks/b_black/stake-3/teacher-shop-16/train-1.json": "817615699eecede76e0f7cfad973cf65502345d63ad3003751e2c59e0d30f3bd",
+    "runs/achievement-decks/b_black/stake-3/teacher-shop-32/train-1.json": "05c090591075d4f81c38c29c54a69295e98037104129ebcf4220183bae6d1e48"
+  },
+  "fresh": 12,
+  "per_stratum": 6,
+  "rounds": 24,
+  "checks": [
+    12,
+    24
+  ],
+  "panels": [
+    64,
+    80
+  ],
+  "selection": "independent total wins against deployed reference"
+}

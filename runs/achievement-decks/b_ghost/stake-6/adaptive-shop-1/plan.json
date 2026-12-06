@@ -1,0 +1,109 @@
+{
+  "parent": "6792724e55adf33c04e95546c76fa5455b6f39140533cf9f0b7bfecddd7db0da",
+  "code": "cdb87d2579401a425ea22f8a5788d5ca003cc11ec237533d5a65e27231b58cac",
+  "experts": [
+    {
+      "file": "runs/achievement-training/teacher-markets/student-16/policy.pt",
+      "weight": "c9e8f00b25d957f1fa8e1d8545a39f0bcf9150ac7fbb2b74ba99dab3f21083b1",
+      "rule": [
+        0.79,
+        0.53,
+        1
+      ]
+    },
+    {
+      "file": "runs/achievement-training/teacher-markets/student-32/policy.pt",
+      "weight": "cd6133984fe415071af09ce0e32286447ddf03234dd1f49110c6ab487cc8f71d",
+      "rule": [
+        0.79,
+        0.53,
+        1
+      ]
+    },
+    {
+      "file": "runs/achievement-training/teacher-markets/student-32/policy.pt",
+      "weight": "cd6133984fe415071af09ce0e32286447ddf03234dd1f49110c6ab487cc8f71d",
+      "rule": [
+        0.64,
+        0.33,
+        1
+      ]
+    }
+  ],
+  "variants": [
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      3,
+      3,
+      3
+    ],
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      1,
+      2
+    ],
+    [
+      3,
+      1,
+      1
+    ],
+    [
+      1,
+      3,
+      1
+    ],
+    [
+      1,
+      1,
+      3
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      3,
+      2
+    ],
+    [
+      2,
+      3,
+      1
+    ],
+    [
+      3,
+      2,
+      1
+    ]
+  ],
+  "train": [
+    64,
+    96
+  ]
+}

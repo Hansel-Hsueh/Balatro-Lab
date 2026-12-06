@@ -1,0 +1,83 @@
+{
+  "source": "86f03981774474a4a1a55f91affc324b8fd6438dd2b7a483d95d04f93295365a",
+  "compressor": "0138d7c464b2e748f84fd9d2bebc656342d51f1e037ba29097716430cb65bf41",
+  "parent": "56f367a7993812f1f00ec746a0305292d83c4f20ec5d016e96358a8082a2c44d",
+  "expert": 2,
+  "subexpert": 0,
+  "locals": {
+    "runs/achievement-decks/b_painted/stake-4/next-backbone-1/candidate12.json": "edbb0b99670a0af2a452355ef1ed6405be9dc05474f4dc020f90bdfd82c3d294",
+    "runs/achievement-decks/b_painted/stake-4/next-backbone-1/candidate18.json": "36bd9e2711ed319bf433dd3959e3d73f7fe6407a76b34c3175fbc4ddf0081bd5",
+    "runs/achievement-decks/b_painted/stake-4/next-backbone-1/candidate24.json": "812b1851d51dd972e1d02c64dfa405be87fc3e0b621e0d643be3c0c2fbf920b4"
+  },
+  "other": "586c5a479ae29a5092e625472509b1c320f1470096415ed74eedfedb47d2b2bb",
+  "configs": [
+    [
+      [
+        0.65,
+        0.35,
+        0
+      ],
+      [
+        0.65,
+        0.35,
+        0
+      ]
+    ],
+    [
+      [
+        0.25,
+        0.75,
+        0
+      ],
+      [
+        0.35,
+        0.65,
+        0
+      ]
+    ],
+    [
+      [
+        0.8,
+        0.2,
+        0
+      ],
+      [
+        0.25,
+        0.75,
+        0
+      ]
+    ],
+    [
+      [
+        0.45,
+        0.35,
+        0.2
+      ],
+      [
+        0.25,
+        0.45,
+        0.3
+      ]
+    ],
+    [
+      [
+        0.45,
+        0.45,
+        0.1
+      ],
+      [
+        0.8,
+        0.15,
+        0.05
+      ]
+    ]
+  ],
+  "fit": [
+    48,
+    64
+  ],
+  "validation": [
+    64,
+    80
+  ]
+}

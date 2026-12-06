@@ -1,0 +1,24 @@
+{
+  "source": "41db22039b7b840ac623af759e22e4d1e63c54d6cce13d4a42703401049d3e83",
+  "reference": "runs/achievement-decks/b_nebula/stake-5/candidate.json",
+  "reference_hash": "1148ea1730d50a6c8e7c9111e50d88d7b0f0ad5d9ce56da864df50bc8c675e67",
+  "initial": "4658866f92de2e0dbc2dedea6d4f27635650ac9581e6dcc8849d13c155edf3de",
+  "tapes": {
+    "runs/achievement-decks/b_nebula/stake-5/blue-hands-1/train-1.json": "3b7af6c2806e4f6d9bbf40e038ed43621304e0c264d5aa6c57170998e13aae4d",
+    "runs/achievement-decks/b_nebula/stake-5/teacher-shop-16/train-1.json": "fd7052d7f9d8e67afc8a3e54c6fc6ee8a2b0d41fbd43074c94522f70a5b830d5",
+    "runs/achievement-decks/b_nebula/stake-5/teacher-shop-32/train-1.json": "e5f3a04c40fbf8526e01f14d4d3febf95ebf85fa081cdbc1e1166f0880868e66",
+    "runs/achievement-decks/b_nebula/stake-5/teacher-shop-4/train-1.json": "f72930c5495d0dd3d9d203f3299b91e3bb51681f27940e5ac3e77d6aff3f9c72"
+  },
+  "fresh": 12,
+  "per_stratum": 6,
+  "rounds": 24,
+  "checks": [
+    12,
+    24
+  ],
+  "panels": [
+    64,
+    80
+  ],
+  "selection": "independent total wins against deployed reference"
+}

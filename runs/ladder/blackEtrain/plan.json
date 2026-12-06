@@ -1,0 +1,16 @@
+{
+  "verb": "train",
+  "p": "runs/az_formal_01/frozen.json",
+  "stake": 4,
+  "groups": 30,
+  "rep": 4,
+  "n": 64,
+  "batch": 60,
+  "rounds": 5,
+  "out": "blackEtrain",
+  "seed": "L4-GRPO-1",
+  "worlds": 3,
+  "market": 2,
+  "guard": 24,
+  "lr": 0.00075
+}

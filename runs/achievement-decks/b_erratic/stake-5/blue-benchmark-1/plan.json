@@ -1,0 +1,36 @@
+{
+  "back": "b_erratic",
+  "stake": 5,
+  "implementation": "3fb88ada9bd6fefc33af203c0c42b07f88fdde36431e7c7d0d6b3b7b01e5b859",
+  "candidates": [
+    {
+      "file": "runs/achievement-decks/b_erratic/stake-5/blue-hands-1/candidate01.json",
+      "sha": "b70fb940d68963d44230ea856a1e9eabf08d6dbe06f2a9ce299ee77cca3dde47",
+      "behavior": "3a2072537f49a9783f5af1ff2e4fbb79c0340cfefbe74eb909e960b92fa28287"
+    },
+    {
+      "file": "runs/achievement-decks/b_erratic/stake-5/blue-relay-1/candidate01.json",
+      "sha": "b9af984d4b6c074fc32a7ebbf750cc8b0ae44ace4d99c6233c4d2d5922d84d95",
+      "behavior": "e829750fd6bafccdf5db19e34222e8f0214c4a46e23ff4fc5d2f7f9d1006a1a0"
+    },
+    {
+      "file": "runs/achievement-decks/b_erratic/stake-5/blue-build-1/candidate03.json",
+      "sha": "ac6f5d5e762c585cca77ae38e6d5d33ceb8a023f42a8aaafdea7d96f52848b67",
+      "behavior": "186df092c3db31b0045c280a43378b6c39c8d01cf9dd0376348ff05af6088d7c"
+    },
+    {
+      "file": "runs/achievement-decks/b_erratic/stake-5/econ-transfer-backbone/candidate20.json",
+      "sha": "ca6ded2b28829c319930e957e898706a9efc2ee35edc807235567e58a513e56d",
+      "behavior": "32e99ebd8f49a2f6cc43dc26e9eee19559a50ae7a6cbe3b4f1e2aedc212395ed"
+    }
+  ],
+  "reference": "runs/achievement-decks/b_erratic/stake-5/candidate.json",
+  "reference_hash": "d635195b619bc9ae70072b96d0eee86d195e950b920ff19634131d6a495a1d58",
+  "selection": 48,
+  "validations": [
+    64,
+    80
+  ],
+  "limit": 4,
+  "rule": "one unexamined selected policy; fresh A and B must each exceed the reference or each achieve 60%"
+}

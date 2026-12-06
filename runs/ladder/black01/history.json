@@ -1,0 +1,66 @@
+[
+  {
+    "n": 112,
+    "wins": 77,
+    "rate": 0.6875,
+    "ci95": [
+      0.5966467430193036,
+      0.7659177518305931
+    ],
+    "mean_ante": 7.241,
+    "overrides": 99,
+    "steps": 26972,
+    "rejected_win_flags": 5,
+    "late": {
+      "5": {
+        "reached": 101,
+        "single": 16
+      },
+      "6": {
+        "reached": 93,
+        "single": 21
+      },
+      "7": {
+        "reached": 88,
+        "single": 25
+      },
+      "8": {
+        "reached": 82,
+        "single": 18
+      }
+    },
+    "seconds": 99.2
+  },
+  {
+    "n": 112,
+    "wins": 61,
+    "rate": 0.5446428571428571,
+    "ci95": [
+      0.4524627246213854,
+      0.6338621551047803
+    ],
+    "mean_ante": 7.009,
+    "overrides": 140,
+    "steps": 26797,
+    "rejected_win_flags": 12,
+    "late": {
+      "5": {
+        "reached": 97,
+        "single": 16
+      },
+      "6": {
+        "reached": 85,
+        "single": 12
+      },
+      "7": {
+        "reached": 81,
+        "single": 17
+      },
+      "8": {
+        "reached": 73,
+        "single": 9
+      }
+    },
+    "seconds": 100.0
+  }
+]

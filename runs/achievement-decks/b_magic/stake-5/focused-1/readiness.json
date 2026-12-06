@@ -1,0 +1,26 @@
+{
+  "candidate": "39868f9c31eeed71c515f8ef76fbdfeae63bf69023ed36187a2f2a8c2d8a9578",
+  "decision": "e067a1030ef18df18ff50679821140c3d2fe5b09ce645df74ec7a6bd9683fcdb",
+  "parent": "6d688fabf130c6486987e9f6baf3ab1dba698cdc090f09b890c3d6311e92e28f",
+  "panels": {
+    "A": {
+      "wins": 48,
+      "baseline": 44,
+      "improved": 6,
+      "lost": 2,
+      "n": 64
+    },
+    "B": {
+      "wins": 51,
+      "baseline": 52,
+      "improved": 5,
+      "lost": 6,
+      "n": 80
+    }
+  },
+  "changed_A": 63,
+  "changed_B": 76,
+  "training_games": 4608,
+  "training_seeds": 1536,
+  "rule": "Each independent study >=60%, paired total positive, genuinely trained new weights, one formal sheet."
+}

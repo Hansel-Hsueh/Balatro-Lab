@@ -1,0 +1,21 @@
+{
+  "source": "41db22039b7b840ac623af759e22e4d1e63c54d6cce13d4a42703401049d3e83",
+  "reference": "runs/achievement-decks/b_black/stake-4/candidate.json",
+  "reference_hash": "326e8218f4f458df9ce917bb344e86f29f6c6fead8446aa8a788ab690691ba59",
+  "initial": "11318c4159a987b4e6c3563afa29a7e2897c127299471cf2a251a41551dc71be",
+  "tapes": {
+    "runs/achievement-decks/b_black/stake-4/blue-recovery-1/train-openings.json": "4d8fb82e1e917b9c590a537181ae15df4dceddfd92c4d7ed2828ef7770704423"
+  },
+  "fresh": 12,
+  "per_stratum": 6,
+  "rounds": 24,
+  "checks": [
+    12,
+    24
+  ],
+  "panels": [
+    64,
+    80
+  ],
+  "selection": "independent total wins against deployed reference"
+}

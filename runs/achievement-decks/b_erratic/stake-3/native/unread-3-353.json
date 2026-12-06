@@ -1,0 +1,70 @@
+{
+  "identity": "PiBalatroLadder-73652c329b7e",
+  "old_pid": 27992,
+  "failure": "main.lua:1055: Could not open file request (not found)\nstack traceback:\n\t[C]: in function 'assert'\n\tmain.lua:1055: in function <main.lua:1053>\n\t[C]: in function 'xpcall'\n\tmain.lua:1125: in function 'update'\n\tmain.lua:74: in function <main.lua:45>\n\t[C]: in function 'xpcall'\n\t[love \"boot.lua\"]:377: in function <[love \"boot.lua\"]:344>",
+  "intent": {
+    "attempt": 3,
+    "action": "sell_consumable 1",
+    "why": "trained_policy",
+    "previous": {
+      "serial": 353,
+      "state": "SHOP",
+      "ante": 3,
+      "round": 6,
+      "money": 16,
+      "chips": 0,
+      "hands": 4,
+      "discards": 3
+    }
+  },
+  "save_sha256": "9a697614a8d3c4749b693be14a1bae80806035768c4cb4ca128e5ec4103d0a0d",
+  "observed": {
+    "back": "b_erratic",
+    "stake": 3,
+    "scalars": {
+      "ante": 3,
+      "round": 6,
+      "money": 16,
+      "chips": 0,
+      "hands": 4,
+      "discards": 3
+    },
+    "areas": {
+      "jokers": [
+        "j_blackboard",
+        "j_delayed_grat",
+        "j_order",
+        "j_ice_cream",
+        "j_half"
+      ],
+      "consumables": [
+        "c_high_priestess",
+        "c_judgement"
+      ],
+      "shop": [
+        "c_sun",
+        "c_pluto"
+      ],
+      "vouchers": [
+        "v_blank"
+      ],
+      "boosters": []
+    },
+    "last_consumable": "c_emperor"
+  },
+  "stake_wins": 0,
+  "phase": "resumed",
+  "new_pid": 52640,
+  "resumed": {
+    "serial": 0,
+    "state": "SHOP",
+    "ante": 3,
+    "round": 6,
+    "money": 16,
+    "chips": 0,
+    "hands": 4,
+    "discards": 3
+  },
+  "profile_verified": true,
+  "original_verified": true
+}

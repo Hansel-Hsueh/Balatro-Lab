@@ -1,0 +1,18 @@
+{
+  "parent": "8b71b9ba51344e2cf72ed34f1822e59e25dfe28cba762f4114e3b8f44d057c88",
+  "native_parent": "4cd10964190733442a7cea8e641a6229249f60551c33a0cd9502c3e1ec006870",
+  "source": "7b0003fea8731d371f32952236735c9edfe873bfb423a8838404c1cdd1c0c195",
+  "rounds": 20,
+  "openings": 48,
+  "replicas": 3,
+  "checks": [
+    10,
+    20
+  ],
+  "dev_games": [
+    80,
+    96
+  ],
+  "guard_training": 6,
+  "guard_eval": 20
+}

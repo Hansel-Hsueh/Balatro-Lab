@@ -1,0 +1,25 @@
+{
+  "stake": 4,
+  "candidate_sha256": "b7fb4eb185f4d7c3a18796b426964132aab573c935a0f1fcc751444fbbd587e4",
+  "wins": 26,
+  "n": 40,
+  "minimum": 24,
+  "counts": [
+    0,
+    1
+  ],
+  "target": "detached_native_slot1",
+  "native_controller_sha256": {
+    "copy_play.py": "abb41c6a70d901fb208a3bb24cc8590b2b5bcdf6dba626d5884f9a4f7719752b",
+    "copy_score.py": "b459b97a8ca1977f03734588ea00c734753a07a764b61d780e10ab0183f6bb32",
+    "copy_hook.lua": "5f8b00bfe659f2828b7054b1fc61aed17ff455be2403b22e0b0a70f4e092509b",
+    "native_visible.py": "cfdd7bb541bff5b1912af75b83c6c71dba7cba0053cb66b252ea2bb594786a5b",
+    "native_visible.lua": "1b1a4f54599703039996069cc288815cda5af7034064ceba267b022da1e51011",
+    "copy_session.py": "716db6990f9fdf6cb23d250acaff72983f5cd801559e14ee52976561ba2dda82"
+  },
+  "original_untouched": true,
+  "seeded": false,
+  "protocol_sha256": "5ca2b5c28d14e5baad33b6e6ad27673aa5019380dd28d0708da2a1079389b3c7",
+  "native_record_sha256": "61e12ae4609682ec4d6141d930a05326c4a7060a64203031803a2a4c3c54ea85",
+  "parent": null
+}

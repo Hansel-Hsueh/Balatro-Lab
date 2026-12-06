@@ -1,0 +1,36 @@
+{
+  "back": "b_black",
+  "stake": 3,
+  "implementation": "3fb88ada9bd6fefc33af203c0c42b07f88fdde36431e7c7d0d6b3b7b01e5b859",
+  "candidates": [
+    {
+      "file": "runs/achievement-decks/b_black/stake-3/blue-hands-1/candidate01.json",
+      "sha": "a4cda9f2be5b1e1c79cf03da75270138dfd6a41b1a6c3fca4741397ca22e7a71",
+      "behavior": "f8db5353139af19e10b8fb51e60a285940c873d4028d7254db901f47a478167f"
+    },
+    {
+      "file": "runs/achievement-decks/b_black/stake-3/econ-transfer-1/candidate08.json",
+      "sha": "03c9f1045763c494750e99c60da3614c5ed54a49737ebe5c11d9861276dcb0b7",
+      "behavior": "360800e2b6f2796af23b353d3a92b131a883655dc0d52fcacb7c822bac9c6713"
+    },
+    {
+      "file": "runs/achievement-decks/b_black/stake-3/vote-1/candidate01.json",
+      "sha": "04de6befee0ace93c2f92636863f2fd008604c21adff62df244124736fd5280a",
+      "behavior": "11204f35d8557a2db5d843e5f5f5a67dca2276d5d101a1e4da6c70b5f582b187"
+    },
+    {
+      "file": "runs/achievement-decks/b_black/stake-3/focused-1/candidate16.json",
+      "sha": "75e38798f11428e2fa4213430a1dbe800b99310b82918d5b992b2cf7747c1039",
+      "behavior": "ea49f523f2b7ba52cc6779707596b3cc7ba801edb11998f371b1eede4058cc0b"
+    }
+  ],
+  "reference": "runs/achievement-decks/b_black/stake-3/shared-1/candidate.json",
+  "reference_hash": "2606443a1ccbda657b618965dacf3579027bd76141607f4b8ae7b1e0b3e78444",
+  "selection": 48,
+  "validations": [
+    64,
+    80
+  ],
+  "limit": 4,
+  "rule": "one unexamined selected policy; fresh A and B must each exceed the reference or each achieve 60%"
+}

@@ -1,0 +1,64 @@
+{
+  "source": "7836b1fe167ef548ae85f6878fc443f3279245efb02d773b1366a18f782b5711",
+  "base": "runs/achievement-decks/b_green/stake-6/candidate.json",
+  "base_hash": "f7c421674fc8eeb8ab2a9feb6b6f7212c7ffa1b511c902df93d21521fb356199",
+  "reference": "runs/achievement-decks/b_green/stake-6/purple-relay-001/candidate.json",
+  "ref_hash": "fe2565ca950d6f38c0548efc33b79e73eff44afed34d235b2f4e02dc179abfa4",
+  "layouts": [
+    [
+      {
+        "key": "purple_planets",
+        "file": "runs/achievement-decks/b_green/stake-6/purple-planets-1/candidate01.json",
+        "hash": "b303a2b8bc250193770d9ecccfc31845300397207a7e73637960fb444275f7b7",
+        "start": 1,
+        "end": 8
+      },
+      {
+        "key": "purple_farm",
+        "file": "runs/achievement-decks/b_green/stake-6/purple-farm-1/candidate03.json",
+        "hash": "cfdaa91bdcdeaeb46e19e7d90e62fb9106c7e4a270d5f4e21a94d26024c2d885",
+        "start": 1,
+        "end": 8
+      }
+    ],
+    [
+      {
+        "key": "purple_planets",
+        "file": "runs/achievement-decks/b_green/stake-6/purple-planets-1/candidate01.json",
+        "hash": "b303a2b8bc250193770d9ecccfc31845300397207a7e73637960fb444275f7b7",
+        "start": 1,
+        "end": 8
+      }
+    ],
+    [
+      {
+        "key": "purple_farm",
+        "file": "runs/achievement-decks/b_green/stake-6/purple-farm-1/candidate03.json",
+        "hash": "cfdaa91bdcdeaeb46e19e7d90e62fb9106c7e4a270d5f4e21a94d26024c2d885",
+        "start": 1,
+        "end": 8
+      }
+    ],
+    [
+      {
+        "key": "purple_planets",
+        "file": "runs/achievement-decks/b_green/stake-6/purple-planets-1/candidate01.json",
+        "hash": "b303a2b8bc250193770d9ecccfc31845300397207a7e73637960fb444275f7b7",
+        "start": 4,
+        "end": 8
+      },
+      {
+        "key": "purple_farm",
+        "file": "runs/achievement-decks/b_green/stake-6/purple-farm-1/candidate03.json",
+        "hash": "cfdaa91bdcdeaeb46e19e7d90e62fb9106c7e4a270d5f4e21a94d26024c2d885",
+        "start": 4,
+        "end": 8
+      }
+    ]
+  ],
+  "panels": [
+    40,
+    64,
+    80
+  ]
+}

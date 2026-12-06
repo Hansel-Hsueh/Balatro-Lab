@@ -1,0 +1,40 @@
+{
+  "counts": {
+    "observed_decisions": 138,
+    "compared_plays": 106,
+    "deterministic": 53,
+    "deterministic_disagreement": 3
+  },
+  "by_boss": {
+    "bl_big": {
+      "mismatch": 1,
+      "exact": 13
+    },
+    "bl_fish": {
+      "exact": 1
+    },
+    "bl_small": {
+      "exact": 22,
+      "mismatch": 1
+    },
+    "bl_tooth": {
+      "mismatch": 1
+    },
+    "bl_window": {
+      "exact": 6
+    },
+    "bl_final_vessel": {
+      "exact": 3
+    },
+    "bl_pillar": {
+      "exact": 3
+    },
+    "bl_hook": {
+      "exact": 1
+    },
+    "bl_head": {
+      "exact": 1
+    }
+  },
+  "observed_reply_states": 143
+}

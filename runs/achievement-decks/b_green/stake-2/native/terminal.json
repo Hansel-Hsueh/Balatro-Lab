@@ -1,0 +1,168 @@
+{
+  "ante": 9,
+  "bank": 0,
+  "base_discards": 3,
+  "base_hands": 4,
+  "blind": 300000,
+  "blinds": [
+    {
+      "key": "bl_small",
+      "on_deck": false,
+      "reward": 0,
+      "status": "Defeated",
+      "tag": "tag_investment",
+      "target": 50000
+    },
+    {
+      "key": "bl_big",
+      "on_deck": false,
+      "reward": 4,
+      "status": "Defeated",
+      "tag": "tag_uncommon",
+      "target": 75000
+    },
+    {
+      "key": "bl_final_vessel",
+      "on_deck": true,
+      "reward": 8,
+      "status": "Defeated",
+      "target": 300000
+    }
+  ],
+  "boss": true,
+  "cash_limit": 25,
+  "cashout": 14,
+  "chips": 300764,
+  "cons_limit": 2,
+  "consumables": [
+    {
+      "debuff": false,
+      "key": "c_moon",
+      "sell_cost": 1
+    }
+  ],
+  "current": "bl_final_vessel",
+  "deck": "b_green",
+  "disabled": false,
+  "discards": 0,
+  "discards_used": 0,
+  "draw_n": 54,
+  "hand": [],
+  "hand_limit": 8,
+  "hands": 2,
+  "hands_played": 5,
+  "interest_cap": 25,
+  "joker_limit": 5,
+  "jokers": [
+    {
+      "debuff": false,
+      "edition": "foil",
+      "key": "j_flash",
+      "mult": 78,
+      "sell_cost": 3
+    },
+    {
+      "debuff": false,
+      "key": "j_card_sharp",
+      "sell_cost": 3
+    },
+    {
+      "debuff": false,
+      "key": "j_burglar",
+      "sell_cost": 3
+    },
+    {
+      "debuff": false,
+      "key": "j_mr_bones",
+      "sell_cost": 2
+    },
+    {
+      "debuff": false,
+      "key": "j_ramen",
+      "sell_cost": 3,
+      "x_mult": 2
+    }
+  ],
+  "legal": [],
+  "levels": {
+    "Flush": {
+      "chips": 35,
+      "level": 1,
+      "mult": 4,
+      "played": 1
+    },
+    "Four of a Kind": {
+      "chips": 60,
+      "level": 1,
+      "mult": 7,
+      "played": 0
+    },
+    "Full House": {
+      "chips": 40,
+      "level": 1,
+      "mult": 4,
+      "played": 2
+    },
+    "High Card": {
+      "chips": 5,
+      "level": 1,
+      "mult": 1,
+      "played": 5
+    },
+    "Pair": {
+      "chips": 100,
+      "level": 7,
+      "mult": 8,
+      "played": 32
+    },
+    "Straight": {
+      "chips": 30,
+      "level": 1,
+      "mult": 4,
+      "played": 2
+    },
+    "Straight Flush": {
+      "chips": 100,
+      "level": 1,
+      "mult": 8,
+      "played": 0
+    },
+    "Three of a Kind": {
+      "chips": 30,
+      "level": 1,
+      "mult": 3,
+      "played": 2
+    },
+    "Two Pair": {
+      "chips": 40,
+      "level": 2,
+      "mult": 3,
+      "played": 6
+    }
+  },
+  "money": 13,
+  "pchance": 1,
+  "played_hands": {
+    "Flush": 0,
+    "Four of a Kind": 0,
+    "Full House": 0,
+    "High Card": 1,
+    "Pair": 4,
+    "Straight": 0,
+    "Straight Flush": 0,
+    "Three of a Kind": 0,
+    "Two Pair": 0
+  },
+  "round": 24,
+  "schema": 1,
+  "serial": 223,
+  "skips": 0,
+  "stake": 2,
+  "state": "ROUND_EVAL",
+  "tags": [],
+  "terminal": "won",
+  "total_n": 54,
+  "used": {
+    "v_overstock_norm": true
+  }
+}

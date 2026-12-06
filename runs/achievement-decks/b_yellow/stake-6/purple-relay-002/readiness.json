@@ -1,0 +1,21 @@
+{
+  "decision": "607886d0ce4a6289e3b3837272e5c9e7e77e786ffb6224cfe97c140eca1b117b",
+  "candidate": "0ef686459c241525082c947b98a4392ae8c4b2fec47d2688a0b9f3322aeecd4f",
+  "source": "12e0799afefe83eb4f45236542359ddf17eed98a2d1331c8817849ce330d7708",
+  "plan": "161887850cabadd926507d8003dbc35d5027e872cf94d5df5b423dbe84fa86b5",
+  "changed_A": 61,
+  "changed_B": 74,
+  "training_games": 608,
+  "training_seeds": 80,
+  "panels": {
+    "A": {
+      "candidate": "d82e0b8c2bd7b7a56ae1b6cb3bf54398f0cb742d5b860bb1a0c0879f82f058fd",
+      "reference": "6920eb3a68bd1157bb1ea6090ac34552904ca09a9751fcf9706f43a80b415f75"
+    },
+    "B": {
+      "candidate": "bc3f7c6f55718faa7bb221ef2cc99fa4d303405f0860e194fb2d8657cf2642ec",
+      "reference": "cadd1cc7c814c51582a9e073fb0c419963256c5fb115fca45843e0360ecff4ab"
+    }
+  },
+  "rule": "existing absolute criterion: A and B >=60%, positive paired A and positive pooled A+B, materially changed training policy"
+}

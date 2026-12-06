@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="lab-token" content="{{TOKEN}}"><meta name="theme-color" content="#101816">
+<title>Balatro Lab · 训练工作台</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside class="rail">
+  <div class="brand"><span class="brand-card" aria-hidden="true">♠</span><div><b>Balatro<span> Lab</span></b><small>小丑牌训练工作台</small></div></div>
+  <nav aria-label="工作台"><button data-page="overview" class="nav current"><i>♧</i>训练总览</button><button data-page="experiment" class="nav"><i>≋</i>训练实验</button><button data-page="replay" class="nav"><i>▷</i>对局回放</button></nav>
+  <div class="rail-end"><span class="lamp"></span><span>本地工作区<small>Balatro-Lab</small></span></div>
+</aside>
+<main>
+<header class="top"><div><div class="crumb">Balatro Lab <span>/</span> <span id="crumb">训练总览</span></div><h1 id="page-title">训练总览</h1></div><div class="top-actions"><span class="status" id="live"><i></i>连接中</span><button id="manual" class="btn light">♤ <span>打开游戏副本</span> ↗</button></div></header>
+<div id="notice" role="status" hidden></div>
+
+<section id="overview" class="page">
+  <div class="hero">
+    <div class="hero-main"><div class="hero-label"><span class="steam-mark">♠</span> Steam 全成就</div>
+      <div class="headline"><strong id="earned">—</strong><span>/ <b id="total">31</b></span></div>
+      <div class="meter"><span id="bar"></span></div><p id="remaining">正在读取最近一次核验…</p>
+    </div>
+    <div class="fan" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div><div class="jcard left-card"></div><div class="jcard right-card"></div><div class="jcard center-card"></div></div>
+  </div>
+  <div class="metrics">
+    <article><span class="metric-icon mint">♧</span><div><small>新增通关胜场</small><b id="wins">—</b><em> 场</em></div></article>
+    <article><span class="metric-icon amber">♜</span><div><small>金注牌组</small><b id="gold">—</b><em> / 15</em></div></article>
+    <article><span class="metric-icon rose">★</span><div><small>小丑金贴纸</small><b id="stickers">—</b><em> / 150</em></div></article>
+  </div>
+  <div class="overview-grid"><section class="panel deck-panel"><div class="panel-head"><div><h2>牌组阶梯</h2><p>1 号档副本 · 原生胜场</p></div><label class="sr" for="deck-filter">筛选牌组</label><select id="deck-filter"><option value="all">全部牌组</option><option value="open">尚未通关金注</option><option value="gold">已通关金注</option></select></div>
+    <div class="matrix-wrap"><table class="matrix"><thead><tr><th scope="col">牌组</th><th>白</th><th>红</th><th>绿</th><th>黑</th><th>蓝</th><th>紫</th><th>橙</th><th>金</th></tr></thead><tbody id="matrix"></tbody></table></div>
+    <div class="legend"><span class="small-dot filled"></span>已通关 <span class="small-dot"></span>待通关 <span id="min-clears"></span></div>
+  </section><div class="right-col"><section class="panel"><div class="panel-head"><h2>最近通关</h2><button class="text-btn" id="see-runs">全部 ↗</button></div><div id="recent" class="recent-list"></div></section>
+    <section class="panel"><div class="panel-head"><h2>后台队列</h2><small id="lane-count"></small></div><div id="lanes" class="lanes"></div><div class="queue-actions"><button class="btn" id="resume-campaign" disabled>旧阶梯已停用</button><button class="btn" id="pause-campaign" disabled>局后暂停挑战</button></div></section></div></div>
+  <p id="stamp" class="foot"></p>
+</section>
+<section id="experiment" class="page" hidden>
+  <div class="intro"><span class="small-dot filled"></span>本地模拟器 <span>·</span> 玩家视图注意力 · 手牌、物件、牌库统计分开编码；不读取暗牌身份、抽牌顺序或公开模型权重。</div>
+  <section class="panel"><div class="panel-head"><h2>实验控制</h2><span class="status" id="exp-status">就绪</span></div>
+    <div class="fields"><label>牌组<select id="exp-deck"></select></label><label>注色<select id="exp-stake"></select></label><label>实验名<input id="exp-slot" title="支持 1–32 个汉字、小写英文、数字、短横线或下划线" list="slots" value="main" maxlength="32"><datalist id="slots"></datalist></label><label>学习率<input id="rate" type="number" min="0" step="any" required title="请输入有限正数，支持科学计数法"></label><label>批次局数<input id="batch-size" type="number" step="1" min="1" max="1000" value="10"></label></div>
+    <fieldset class="model-spec"><legend>运行性能</legend><div class="fields"><label>并行进程数<input id="cpu-workers" type="number" min="1" max="16" step="1" value="8" required disabled></label><label>更新批大小<input id="minibatch-size" type="number" min="1" max="64" step="1" value="8" required disabled></label><label>单进程线程数<input id="cpu-threads" type="number" min="1" max="16" step="1" value="1" required disabled></label><button class="btn" id="save-threads" disabled>保存性能设置</button></div>
+    <p class="foot" id="cpu-threads-note">正在读取性能设置…</p></fieldset>
+    <fieldset class="model-spec"><legend>开局预训练</legend><div id="legacy-opening"><label><input type="checkbox" id="opening-assist"> 首个小盲出牌预训练</label>
+    <div class="fields"><label>预训练预算（手）<input id="opening-samples" type="number" min="1" max="100000" step="1" value="4096" required></label></div>
+    <p class="foot">只按即时得分比较无小丑的普通明牌首手；最高分并列时不偏好少出或多出，不计入实战局数。共用运行性能设置；调高预算可接着学，完成后自动恢复纯网络采样。</p></div><p class="foot" id="mastery-note" hidden>先验模型必修：固定普通明牌九种牌型，原序、乱序分别验收最高分命中率和估分误差。不按手数放行；复杂出牌仅在实际结算后校准。</p><details id="mastery-details" hidden><summary>每类验收结果</summary><div id="mastery-rows"></div></details><p class="foot" id="opening-pretrain-status"></p><small id="opening-results"></small></fieldset>
+    <fieldset class="model-spec"><legend>默认模型结构（新建模型使用）</legend><div class="fields">
+      <label>编码层数<input id="model-layers" type="number" min="1" max="6" step="1" value="1"></label>
+      <label>每层注意力头数<input id="model-heads" type="number" min="1" max="16" step="1" value="4"></label>
+      <label>模型宽度（维度）<input id="model-width" type="number" min="8" max="128" step="1" value="32"></label>
+
+    </div><p><strong class="stat" id="model-size" aria-live="polite">读取参数量…</strong> <span id="model-dims" class="foot"></span></p>
+    <label id="reset-opt" hidden><input type="checkbox" id="use-default-shape"> 本次也用默认结构重置当前已有模型</label><small id="model-note">宽度必须能被头数整除。</small> <button type="button" class="btn" id="upgrade-split" hidden>升级为出牌/弃牌独立评分</button> <button type="button" class="btn" id="new-prior" hidden>新建先验模型实验</button></fieldset>
+    <p class="foot">保存配置、开始训练或验证后，设置将成为工作台默认值。切换、导入模型不会改动默认设置或其他存档。</p>
+    <div class="actions"><button class="btn" id="save-model" disabled>保存并设为默认</button><button class="btn" id="reinitialize" title="仅重置所选实验，使用已保存的结构和配置，不启动训练" disabled>重新随机初始化</button><button class="btn primary" id="train-batch">训练 10 局</button><button class="btn" id="train-run">连续训练</button><button class="btn" id="train-pause">局后暂停</button><button class="btn" id="evaluate">立即验证</button></div>
+    <div class="run-speed" aria-label="当前任务训练速度"><div class="speed-heading"><h3>当前训练速度</h3><small id="speed-window">等待训练</small><button id="follow-job" class="text-btn" hidden>查看运行中的实验 ↗</button></div>
+      <div class="speed-values"><span><b id="speed-steps">—</b> 步/秒</span><span><b id="speed-games">—</b> 局/分钟</span><span><b id="speed-mean">—</b> 步/局</span></div>
+      <small id="speed-progress">按本次任务最近 20 个完整训练局计算，验证不计入。</small></div>
+    <p class="foot" id="slot-label"></p>
+    <details class="model-spec" id="transfer-box"><summary>用此模型训练其他牌组 →</summary><p class="foot">来源是上面选中的已保存实验。复制权重、模型结构和已保存的配方；目标局数从 0 开始，不复制成绩或轨迹。</p>
+    <div class="fields"><label>来源版本<select id="transfer-version"><option value="latest">最近模型</option><option value="best">验证最佳</option></select></label><label>目标牌组<select id="transfer-back"></select></label><label>目标注色<select id="transfer-stake"></select></label><label>目标实验名<input id="transfer-slot" title="例如：黑牌组_基础版" value="main" maxlength="32"></label><button class="btn" id="transfer" disabled>复制并切换到目标</button></div></details>
+    <details><summary>查看磁盘位置</summary><p class="foot" id="save-path"></p></details><div class="file-actions"><details><summary>可选：另存副本</summary><button class="text-btn" id="fork">另存独立分支</button></details><button class="text-btn" id="best">↓ 验证最佳</button><button class="text-btn" id="export">↓ 导出检查点</button><button class="text-btn" id="import">↑ 载入检查点</button><input type="file" accept=".json" id="file" hidden></div>
+  </section>
+  <details class="panel" id="input-inspector"><summary>核对模型输入 · 玩家视图</summary><p class="foot">逐项查看进入注意力编码器的对象。开局示例只在内存中发牌；轨迹快照则来自所选训练或验证局的最后决策前。</p><div class="actions"><button class="btn" id="preview-input">查看当前牌组开局示例</button><button class="btn" id="trace-input">查看所选轨迹快照</button></div><p id="input-source" class="foot"></p><div id="input-rows"></div></details>
+  <div class="dual reward-dual"><section class="panel"><div class="panel-head"><div><h2>奖励配方</h2><p>想练哪段，就把额度分给对应的底注和盲型；每局仍打到通关或出局。</p></div></div>
+    <fieldset id="reward-fields" disabled><legend class="sr">按底注分配奖励</legend>
+      <div class="form-grid"><label>整局通关总奖励<input id="win_total" type="number" min="0" max="500" step="any" required></label><label>筹码引导比例（%）<input id="chip_share" type="number" min="0" max="100" step="any" required></label></div>
+      <table class="reward-table"><caption class="sr">按底注预发额度</caption><thead><tr><th scope="col">底注</th><th scope="col">小盲</th><th scope="col">大盲</th><th scope="col">Boss</th></tr></thead><tbody id="ante-rewards"></tbody></table>
+      <p id="reward-budget" role="status"></p>
+      <fieldset id="loss-discard-field" disabled><legend class="sr">出局惩罚</legend><div class="form-grid">
+        <label>出局剩余弃牌（每次扣分）<input id="loss_discard_penalty" type="number" min="0" max="20" step="any" value="0" aria-describedby="loss-discard-note" required></label>
+        <p id="loss-discard-note" class="foot">仅出局时结算一次，不占预发额度。填 0 不扣分。</p>
+      </div></fieldset>
+      <p id="reward-error" class="foot" role="status" hidden></p>
+      <div class="actions"><button type="button" class="btn" id="default-cfg">填入出厂配方</button></div>
+    </fieldset>
+    <p class="foot reward-rule">引导比例只决定每盲额度中多少按新增达标比例发放，100% 封顶；过盲补齐该盲额度。跳过不奖不扣；出局保留已领的进度和过盲奖励，弃牌惩罚另算。真正击败底注 8 Boss 才补到通关总奖。上下箭头按当前小数末位调整数值。</p>
+    <p id="reward-legacy" class="foot" hidden>此实验仍保存旧配方。应用新配方会保留权重与历史，并从新阶段统计奖励。</p></section>
+    <section class="panel"><div class="panel-head"><h2>上一局奖励</h2></div><div id="bill" class="bill"></div><hr><div class="fields"><label>配方预览（示例）<select id="reward-example"></select></label></div><p id="preview-bill" aria-live="polite"></p></section></div>
+  <section class="panel"><div class="panel-head"><div><h2>长期训练与验证趋势</h2><p>横轴最多显示最近 5,000 个训练局。训练每满 100 局显示一个均值，配置改变处断线；验证仍按实际验证点显示。</p></div><strong class="stat" id="train-total"></strong></div>
+    <div class="fields"><label>指标<select id="metric"><option value="reward">平均总奖励</option><option value="advance">平均推进底注数（从 0 计）</option><option value="ante">平均到达底注（从 1 计）</option></select></label><label>纵轴<select id="trend-axis"><option value="auto">随数据缩放</option><option value="zero">从零开始</option></select></label></div><p class="foot">每局从底注 1 开始。想看同一底注内的进步，请看总奖励；指向图上的点可查看具体局数、底注和奖励。</p>
+    <div class="dual"><div><h3>长期训练 · 100 局均值</h3><div id="chart-info" class="foot"></div><canvas id="plot" height="130" aria-label="长期训练趋势"></canvas></div><div><h3>长期验证 · 固定种子</h3><div id="valid-info" class="foot"></div><canvas id="valid-plot" height="130" aria-label="长期验证趋势"></canvas></div></div>
+    <details id="recent-chart"><summary>查看最近 80 局训练</summary><div id="recent-info" class="foot"></div><canvas id="recent-plot" height="130" aria-label="最近训练局"></canvas></details></section>
+  <section class="panel"><div class="panel-head"><div><h2>最近对局轨迹</h2><p>最近 8 局训练、最近一次完整验证的前 8 个种子；每局保留最后 96 步。</p></div></div><div class="fields"><label>来源<select id="trace-source"><option value="train">训练</option><option value="valid">固定验证</option></select></label><label>对局<select id="sim-seed"></select></label></div><p id="trace-info" class="foot"></p><div id="sim-replay" hidden><div class="transport"><button class="btn" id="sim-play">▶ 慢放</button><input id="sim-seek" aria-label="动作进度" type="range" min="0" value="0"><output id="sim-step"></output></div><div id="sim-frame" class="frame"></div></div></section>
+  <section class="panel"><div class="panel-head"><div><h2>固定验证集</h2><p>同牌组、同注色使用相同的留出种子；最佳按验证胜率、平均到达底注依次比较。</p></div></div>
+    <div class="fields"><label>每多少训练局验证<input id="every" type="number" min="0" max="10000" step="1"></label><label>验证种子数<input id="size" type="number" min="1" max="64" step="1"></label></div><small>出厂间隔为 500 局；以你上次生效的设置为准。设为 0 时只手动验证。</small><div id="val-history" class="val-history"></div>
+
+  </section>
+</section>
+<section id="replay" class="page" hidden>
+  <section class="panel"><div class="panel-head"><div><h2>原生通关回放</h2><p>按游戏日志逐步查看通关那一次尝试。</p></div></div>
+    <label>选择已核验的对局<select id="replay-select"></select></label>
+    <div class="replay-board"><div><small id="replay-context"></small><h2 id="frame-action">读取记录中</h2><p id="frame-state"></p></div><div class="replay-points"><small>当前筹码</small><strong id="frame-chips">—</strong></div></div>
+    <div class="replay-facts" id="frame-facts"></div>
+    <div class="transport"><button class="btn primary" id="play">▶ 慢放</button><button class="btn step-btn" id="prev" aria-label="上一步">‹</button><input id="seek" type="range" min="0" value="0" aria-label="回放进度"><button class="btn step-btn" id="next" aria-label="下一步">›</button><output id="r-step"></output></div>
+  </section><section class="panel"><div class="panel-head"><h2>动作记录</h2><small>所选步骤前后</small></div><div id="moves"></div></section>
+</section>
+</main>
+<dialog id="detail"><div class="panel-head"><div><small>牌组详情</small><h2 id="detail-title"></h2></div><button class="btn" id="close" aria-label="关闭详情">×</button></div><div id="detail-data"></div><button class="btn primary" id="detail-exp">用此牌组做实验 →</button></dialog>
+<script src="/app.js" defer></script></body></html>

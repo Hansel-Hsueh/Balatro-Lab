@@ -1,0 +1,79 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "nll": 0.961546593130413,
+      "accuracy": 0.6532270749226655,
+      "confident_n": 7411,
+      "confident_accuracy": 0.8363243826744029
+    },
+    {
+      "epoch": 2,
+      "nll": 0.8409907768464318,
+      "accuracy": 0.6868872227756514,
+      "confident_n": 8645,
+      "confident_accuracy": 0.853556969346443
+    },
+    {
+      "epoch": 3,
+      "nll": 0.7987013705680662,
+      "accuracy": 0.6994704556178891,
+      "confident_n": 9166,
+      "confident_accuracy": 0.8626445559677067
+    },
+    {
+      "epoch": 4,
+      "nll": 0.7798435089378535,
+      "accuracy": 0.7121585487338122,
+      "confident_n": 10612,
+      "confident_accuracy": 0.854221635883905
+    },
+    {
+      "epoch": 5,
+      "nll": 0.7557735872126173,
+      "accuracy": 0.7160383788601689,
+      "confident_n": 10454,
+      "confident_accuracy": 0.8620623684713985
+    },
+    {
+      "epoch": 6,
+      "nll": 0.7506881175453459,
+      "accuracy": 0.7235883185655114,
+      "confident_n": 11243,
+      "confident_accuracy": 0.8571555634617095
+    },
+    {
+      "epoch": 7,
+      "nll": 0.745644728951041,
+      "accuracy": 0.7263146856813296,
+      "confident_n": 11209,
+      "confident_accuracy": 0.862431974306361
+    },
+    {
+      "epoch": 8,
+      "nll": 0.7343157156883924,
+      "accuracy": 0.7290934829339905,
+      "confident_n": 11316,
+      "confident_accuracy": 0.8621420996818664
+    },
+    {
+      "epoch": 9,
+      "nll": 0.7450857682988857,
+      "accuracy": 0.7283594610181933,
+      "confident_n": 11534,
+      "confident_accuracy": 0.8567712848968267
+    },
+    {
+      "epoch": 10,
+      "nll": 0.7215801817628426,
+      "accuracy": 0.73559481990248,
+      "confident_n": 11931,
+      "confident_accuracy": 0.8577654848713435
+    }
+  ],
+  "training_rows": 115245,
+  "held_rows": 19073,
+  "training_games": 1720,
+  "held_games": 284,
+  "policy": "cd6133984fe415071af09ce0e32286447ddf03234dd1f49110c6ab487cc8f71d"
+}

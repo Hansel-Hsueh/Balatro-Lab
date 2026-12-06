@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "token": "faf6edf4908f",
+  "steps": [
+    {
+      "method": "select",
+      "visible_cards": 8,
+      "target": 600
+    },
+    {
+      "method": "play",
+      "played": 5,
+      "chips": 1681,
+      "state": "ROUND_EVAL"
+    }
+  ],
+  "mod_versions": [
+    "Lovely 0.9.0",
+    "Steamodded beta-1503a",
+    "BalatroBot 1.5.2"
+  ],
+  "startup": {
+    "state": "BLIND_SELECT",
+    "deck": "PLASMA",
+    "stake": "BLACK",
+    "ante_num": 1,
+    "round_num": 0,
+    "money": 4
+  },
+  "shop": {
+    "prices": [
+      3,
+      3
+    ],
+    "money": 7,
+    "visible_eternal": 0
+  },
+  "cold_resume_match": true,
+  "changed_original_files": [],
+  "original_files_unchanged": true
+}

@@ -1,0 +1,21 @@
+{
+  "source": "41db22039b7b840ac623af759e22e4d1e63c54d6cce13d4a42703401049d3e83",
+  "trainer": "13bea6b15798025049127868fdb3d7ca11f699e5befb9d7f801815c360823565",
+  "reference": "runs/achievement-decks/b_magic/stake-6/candidate.json",
+  "reference_hash": "bcc41e023b135ba07076624f16a172acfff6932a81a934c982cfe7ed58695100",
+  "tapes": {
+    "runs/achievement-decks/b_magic/stake-6/purple-recovery-001/train-openings.json": "681cfe5e9cc0b56917bf1b96b19d87cf1fd4f86ec6708b7f4f701ddf88f736d7"
+  },
+  "fresh": 12,
+  "per_stratum": 6,
+  "rounds": 24,
+  "checks": [
+    12,
+    24
+  ],
+  "panels": [
+    64,
+    80
+  ],
+  "initial": "de272adfef69ce4096cde91e3733a1856e83b1d13011fd2df8145f9f63b15f25"
+}

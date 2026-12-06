@@ -1,0 +1,16 @@
+{
+  "verb": "train",
+  "p": "runs/az_formal_01/frozen.json",
+  "stake": 4,
+  "n": 100,
+  "batch": 64,
+  "rounds": 5,
+  "seed": "L4-NEURAL-B2",
+  "out": "black02fit",
+  "variant": 1,
+  "worlds": 3,
+  "guard": 24,
+  "level": 1,
+  "lr": 0.04,
+  "skip": 1
+}

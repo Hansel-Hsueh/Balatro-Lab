@@ -1,0 +1,182 @@
+{
+  "ante": 9,
+  "bank": 0,
+  "base_discards": 3,
+  "base_hands": 5,
+  "blind": 100000,
+  "blinds": [
+    {
+      "key": "bl_small",
+      "on_deck": false,
+      "reward": 3,
+      "status": "Defeated",
+      "tag": "tag_charm",
+      "target": 50000
+    },
+    {
+      "key": "bl_big",
+      "on_deck": false,
+      "reward": 4,
+      "status": "Defeated",
+      "tag": "tag_skip",
+      "target": 75000
+    },
+    {
+      "key": "bl_final_heart",
+      "on_deck": true,
+      "reward": 8,
+      "status": "Defeated",
+      "target": 100000
+    }
+  ],
+  "boss": true,
+  "cash_limit": 25,
+  "cashout": 16,
+  "chips": 101822,
+  "cons_limit": 2,
+  "consumables": [
+    {
+      "debuff": false,
+      "key": "c_death",
+      "sell_cost": 1
+    },
+    {
+      "debuff": false,
+      "key": "c_justice",
+      "sell_cost": 1
+    }
+  ],
+  "current": "bl_final_heart",
+  "deck": "b_zodiac",
+  "disabled": false,
+  "discards": 0,
+  "discards_used": 0,
+  "draw_n": 52,
+  "hand": [],
+  "hand_limit": 8,
+  "hands": 6,
+  "hands_played": 2,
+  "interest_cap": 25,
+  "joker_limit": 6,
+  "jokers": [
+    {
+      "debuff": false,
+      "key": "j_green_joker",
+      "mult": 31,
+      "sell_cost": 2
+    },
+    {
+      "debuff": false,
+      "edition": "foil",
+      "key": "j_flash",
+      "mult": 50,
+      "sell_cost": 3
+    },
+    {
+      "debuff": true,
+      "key": "j_blackboard",
+      "sell_cost": 3
+    },
+    {
+      "debuff": false,
+      "key": "j_burglar",
+      "sell_cost": 3
+    },
+    {
+      "debuff": false,
+      "key": "j_bull",
+      "sell_cost": 3
+    },
+    {
+      "debuff": false,
+      "edition": "negative",
+      "key": "j_invisible",
+      "sell_cost": 6
+    }
+  ],
+  "legal": [],
+  "levels": {
+    "Flush": {
+      "chips": 35,
+      "level": 1,
+      "mult": 4,
+      "played": 2
+    },
+    "Four of a Kind": {
+      "chips": 60,
+      "level": 1,
+      "mult": 7,
+      "played": 0
+    },
+    "Full House": {
+      "chips": 40,
+      "level": 1,
+      "mult": 4,
+      "played": 1
+    },
+    "High Card": {
+      "chips": 5,
+      "level": 1,
+      "mult": 1,
+      "played": 4
+    },
+    "Pair": {
+      "chips": 85,
+      "level": 6,
+      "mult": 7,
+      "played": 15
+    },
+    "Straight": {
+      "chips": 30,
+      "level": 1,
+      "mult": 4,
+      "played": 2
+    },
+    "Straight Flush": {
+      "chips": 100,
+      "level": 1,
+      "mult": 8,
+      "played": 0
+    },
+    "Three of a Kind": {
+      "chips": 50,
+      "level": 2,
+      "mult": 5,
+      "played": 1
+    },
+    "Two Pair": {
+      "chips": 60,
+      "level": 3,
+      "mult": 4,
+      "played": 12
+    }
+  },
+  "money": 162,
+  "pchance": 1,
+  "played_hands": {
+    "Flush": 0,
+    "Four of a Kind": 0,
+    "Full House": 0,
+    "High Card": 1,
+    "Pair": 1,
+    "Straight": 0,
+    "Straight Flush": 0,
+    "Three of a Kind": 0,
+    "Two Pair": 0
+  },
+  "round": 24,
+  "schema": 1,
+  "serial": 171,
+  "skips": 0,
+  "stake": 1,
+  "state": "ROUND_EVAL",
+  "tags": [],
+  "terminal": "won",
+  "total_n": 52,
+  "used": {
+    "v_grabber": true,
+    "v_overstock_norm": true,
+    "v_planet_merchant": true,
+    "v_tarot_merchant": true
+  }
+}

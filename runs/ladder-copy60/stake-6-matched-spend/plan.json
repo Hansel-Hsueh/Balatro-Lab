@@ -1,0 +1,29 @@
+{
+  "binding": {
+    "source": "0c8b43d36bb6aa9da7ab4ec92b8306c14e22a79c8c510c218b71fc11924623fb",
+    "proposals": "ee65af676ec95705260e79af41a382f45f0c89faafa8358250f14b6a22e0d79f",
+    "risk": "2cb1e5d7dfb5e3f17959280f4cbdf09225d3ed27e299b8a02420e778261628b3",
+    "training_runner": "9e81d130caa395f616ae75b946ec90af7a24698148daa69fccd7102979a766d8",
+    "scoring": "69fb8482563c7ee70bfd44ab8ffb2b37d7d2ec2a9a6f316d16d4f08377fb5ced",
+    "domain": "purple"
+  },
+  "parent": "4887a9622984c030fe88f4c1021a88cf2e85b33488a536a890733f8aa370a97c",
+  "waves": 12,
+  "positions": 24,
+  "worlds": 4,
+  "cutoffs": [
+    0.015,
+    0.055,
+    0.1
+  ],
+  "selection_games": 96,
+  "inputs": {
+    "runs/ladder-copy60/stake-6-adapter-mixture/train-0-incumbent.json": "5dc7de8f458bcec7a73ff0dbeaa58475fbff14a378d3961079c475e428aec26b",
+    "runs/ladder-copy60/stake-6-adapter-mixture/train-1-incumbent.json": "2e2347a27accdea14bb8bde6c4eb5ce5a498985230673973fdbc7b9664bb492e",
+    "runs/ladder-copy60/stake-6-cross-deck/train-0-parent.json": "54b5e6d2aa7022aedc0f28a391f5b0f83040d8fce89bacc8f4db4ffa99e4a52e",
+    "runs/ladder-copy60/stake-6-cross-deck/train-1-parent.json": "443f713e49ab3c0011a2628f203fbd7fba835a3a4e7e37b6e29db8f2b6b42b12",
+    "runs/ladder-copy60/stake-6-teacher-shop-4/train-3.json": "45454c87eca5fea9b02a11a5c167478fd44cea4e9c9a8fb52c427af3bd1d9424",
+    "runs/ladder-copy60/stake-6-teacher-shop-16/train-3.json": "e0b5f89326210cabe9579bdc23c9292cb946012f4dcf729f7b4573bb33da11d4",
+    "runs/ladder-copy60/stake-6-teacher-shop-32/train-3.json": "1c8e8399572678d115c65d13c206db21c4d6e8e50b9cf265ac46b14a37784ba4"
+  }
+}

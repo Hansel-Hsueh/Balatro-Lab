@@ -1,0 +1,13 @@
+{
+  "parent": "e3b7459b69d3d606a2842a003dd0c284db4851d405691341bfae245b1172bc9b",
+  "source": "f0df901e054cc3ed2f058667737fbd603dfa434388315a32638a0a763809b167",
+  "tag": "BLUE-MATCHED-MARKET-DEC03",
+  "groups": 64,
+  "repeats": 4,
+  "rounds": 32,
+  "dev_checkpoints": [
+    16,
+    32
+  ],
+  "validation": "compare on development 1; confirm its best once on development 2"
+}

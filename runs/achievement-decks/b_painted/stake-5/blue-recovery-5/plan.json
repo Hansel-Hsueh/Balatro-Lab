@@ -1,0 +1,29 @@
+{
+  "source": "41db22039b7b840ac623af759e22e4d1e63c54d6cce13d4a42703401049d3e83",
+  "continuation": "d0c5977a9e0e45cedd694b5c717fa662090c7da9735b7b0f8fb20a884c5ae92e",
+  "generation": 5,
+  "reference": "runs/achievement-decks/b_painted/stake-5/blue-recovery-4/candidate.json",
+  "reference_hash": "176ad578b7e0cbd8e5e0ca956383df8e718303a1123297b227978c22f593584b",
+  "initial": "955eb4c4c886bd15c807090f68c9ad7cdd8be8b351090ad4c9e73a8fcc93dfba",
+  "tapes": {
+    "runs/achievement-decks/b_painted/stake-5/blue-hands-1/train-1.json": "779d31d95920f7a5d1873cf421f4232c1a04a3b964cde03bf121fa51cd8617f9",
+    "runs/achievement-decks/b_painted/stake-5/blue-draw-1/train-1.json": "ba38eeaff84b0975e2dfc88f3733b7feef94754a4592e39204f234a299db98c0",
+    "runs/achievement-decks/b_painted/stake-5/blue-opening-1/train-1.json": "9f651f566d304914f28ef0ab6b060bf53cae4965a7e4e2b654a224519a875e9e",
+    "runs/achievement-decks/b_painted/stake-5/blue-trade-1/train-1.json": "e4ed807c5ece62973c15742cadde25999d2dd1b5de5bb55b6c376aeb5f90c21f"
+  },
+  "fresh": 18,
+  "per_stratum": 5,
+  "start_model": "runs/achievement-decks/b_painted/stake-5/blue-recovery-4/candidate84.json",
+  "start_hash": "176ad578b7e0cbd8e5e0ca956383df8e718303a1123297b227978c22f593584b",
+  "start_optimizer": "runs/achievement-decks/b_painted/stake-5/blue-recovery-4/optimizer84.pt",
+  "optimizer_hash": "99199e25a0ca9f268fadc843aad94d3e2721e5ea8fc029ad9c2e2e6d35134d40",
+  "rounds": 120,
+  "checks": [
+    108,
+    120
+  ],
+  "panels": [
+    80,
+    96
+  ]
+}

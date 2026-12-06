@@ -1,0 +1,26 @@
+{
+  "binding": {
+    "source": "0c8b43d36bb6aa9da7ab4ec92b8306c14e22a79c8c510c218b71fc11924623fb",
+    "proposals": "ee65af676ec95705260e79af41a382f45f0c89faafa8358250f14b6a22e0d79f",
+    "risk": "ba081ca1ab04ff8e5fe118ec9b224ed5bf052e05c6dec73ba39deb1ee00ffcd2",
+    "training_runner": "9e81d130caa395f616ae75b946ec90af7a24698148daa69fccd7102979a766d8",
+    "scoring": "69fb8482563c7ee70bfd44ab8ffb2b37d7d2ec2a9a6f316d16d4f08377fb5ced",
+    "domain": "gold"
+  },
+  "parent": "9b51fbf94bf7dcc63b30cf45d2611d434b14060f54a3eecee7183ed73b470157",
+  "waves": 12,
+  "positions": 24,
+  "worlds": 4,
+  "cutoffs": [
+    0.015,
+    0.055,
+    0.1
+  ],
+  "selection_games": 96,
+  "inputs": {
+    "runs/gold-collection/checkered-shop-pairs/train-3.json": "c01980dc7253a259ce3537862a33012a8fef72266befe4165ac07b2ca2ef787c",
+    "runs/gold-collection/checkered-teacher-shop-4/train-3.json": "c41c87fb67ee46ad7ac7c37d501eb16948567d9d23c4a0569e57a6e1ffc1af6a",
+    "runs/gold-collection/checkered-teacher-shop-16/train-3.json": "dfe722265e57d4fce372aee87e830885515eecf4de804e3a1402a74a9396cbab",
+    "runs/gold-collection/checkered-teacher-shop-32/train-3.json": "9b18555351eceafbf10d20d713f6dd34c294fa01bf0fbe982be89e6773adabb6"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "source": "41db22039b7b840ac623af759e22e4d1e63c54d6cce13d4a42703401049d3e83",
+  "continuation": "d0c5977a9e0e45cedd694b5c717fa662090c7da9735b7b0f8fb20a884c5ae92e",
+  "generation": 2,
+  "reference": "runs/achievement-decks/b_abandoned/stake-5/econ-transfer-1/candidate.json",
+  "reference_hash": "a3eb7c8e130aeb357aac3264c8067370791fa0e4f06d0ae7a90aa4f83fea0bf7",
+  "initial": "30d62ab038debfa82a4f4ff4e88163ee9764744be7f6ca85f9c8ca2daf60b6bb",
+  "tapes": {
+    "runs/achievement-decks/b_abandoned/stake-5/blue-hands-1/train-1.json": "b596a2f6a8483e09de78cd01b6cfeecc1ded4fcbc7ddc6523e87f01104944802",
+    "runs/achievement-decks/b_abandoned/stake-5/teacher-shop-16/train-1.json": "014bf7b460657f80ba40dc26ce4d78be5d062519a43c03166e8b9507d9169498",
+    "runs/achievement-decks/b_abandoned/stake-5/teacher-shop-32/train-1.json": "a6d68c61e0a3d909e9774dc48ee1bed03010edcac8ed035790848b37a325d098",
+    "runs/achievement-decks/b_abandoned/stake-5/blue-benchmark-1/train-1.json": "b700bb610b69080802d1aa18701fe6c07b8143ed2d14fc0b8226d43c05953de4",
+    "runs/achievement-decks/b_abandoned/stake-5/blue-draw-1/train-1.json": "31c63c57a13c521e6536d381fb377a7234f8e35cd2bd33f385d96266df138509",
+    "runs/achievement-decks/b_abandoned/stake-5/blue-opening-1/train-1.json": "26bd5168f0529405d4179945c3799b0f16037df0fd813b410ba590b85f4cbe4e",
+    "runs/achievement-decks/b_abandoned/stake-5/blue-trade-1/train-1.json": "bc76cf2c5b0cd23da4477fa2925c0afdce418543f9c634c56e08f3ff6f6e3ec4"
+  },
+  "fresh": 18,
+  "per_stratum": 5,
+  "start_model": "runs/achievement-decks/b_abandoned/stake-5/blue-recovery-1/candidate24.json",
+  "start_hash": "db038312e2bde5d6035f89c211e78db303d0947dff91658211c6c0dd4b7ad53d",
+  "start_optimizer": "runs/achievement-decks/b_abandoned/stake-5/blue-recovery-1/optimizer24.pt",
+  "optimizer_hash": "ad07ed7bdbc094ecd39b88cda903481066bce2b4cab9911dacc6b901071657ac",
+  "rounds": 48,
+  "checks": [
+    36,
+    48
+  ],
+  "panels": [
+    80,
+    96
+  ]
+}

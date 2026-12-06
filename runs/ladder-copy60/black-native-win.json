@@ -1,0 +1,84 @@
+{
+  "stake": 4,
+  "deck": "b_plasma",
+  "formal_candidate": "b7fb4eb185f4d7c3a18796b426964132aab573c935a0f1fcc751444fbbd587e4",
+  "formal_wins": 26,
+  "formal_n": 40,
+  "threshold": 24,
+  "copy_identity": "PiBalatroLadder-73652c329b7e",
+  "progress": "detached genuine copy of personal slot 1; source not written",
+  "before": 0,
+  "after": 1,
+  "seeded": false,
+  "game": "1.0.1o-FULL",
+  "STEAM": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "terminal": "lost",
+      "ante": 5
+    },
+    {
+      "attempt": 2,
+      "terminal": "lost",
+      "ante": 5
+    },
+    {
+      "attempt": 3,
+      "terminal": "lost",
+      "ante": 5
+    },
+    {
+      "attempt": 4,
+      "terminal": "lost",
+      "ante": 4
+    },
+    {
+      "attempt": 5,
+      "terminal": "lost",
+      "ante": 6
+    },
+    {
+      "attempt": 6,
+      "terminal": "lost",
+      "ante": 4
+    },
+    {
+      "attempt": 7,
+      "terminal": "won",
+      "ante": 9
+    }
+  ],
+  "score": 419284,
+  "target": 400000,
+  "boss": "bl_final_heart",
+  "ante": 9,
+  "native_manifest": {
+    "files": {
+      "settings.jkr": "f10a6823581d43be9c8f757299f8083e3b732e8be745ad873250028faceb5732",
+      "1/meta.jkr": "a96d8fe86f9f5aca1d85ee3870cafeed78a7df2aa1ead10eb0c99585b6c9956a",
+      "1/profile.jkr": "739e7a7824606daf07ae45618d05a9431cfce6ba67becd9ea6cc61212b69f33e",
+      "1/save.jkr": "bbae1d27a3221e452f4560892ed66a925bc2ddcad5506ac88a2b9b6390c19c83"
+    },
+    "inventory": {
+      "profile": "1",
+      "plasma_wins": {
+        "1": 11,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "run": {
+        "back": "b_plasma",
+        "stake": 4,
+        "ante": 9
+      }
+    }
+  },
+  "source_unchanged": true,
+  "public_adapter": "same neural weights; native public score approximation + collection/tactical rules, not exact sim policy"
+}

@@ -1,0 +1,16 @@
+{
+  "parent": "4887a9622984c030fe88f4c1021a88cf2e85b33488a536a890733f8aa370a97c",
+  "full_games_per_round": 128,
+  "max_cases": 48,
+  "worlds_per_case": 2,
+  "replicas_per_world": 2,
+  "rounds": 32,
+  "dev_checkpoints": [
+    16,
+    32
+  ],
+  "game_split": "fresh complete runs plus independently resampled training continuations",
+  "source": "72725eb0b9cd73d9e3bcc459b2db3885b3c57fdd262f7c21a35e5b751055cc3f",
+  "training_engine": "12f7630051bf74f5f3cbd691ad0055b2fec51c3adbd0d7556a30f45745653b02",
+  "tag": "PURPLE-LATE-DEC03-stake-6-late-paired"
+}

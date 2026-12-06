@@ -1,0 +1,19 @@
+{
+  "parent": "3eb24504564bec489eb4925ec5793a7b4aad5a04a68a31f289c7a6ed72848808",
+  "tag": "L4-L6-PPO-RUN1",
+  "n": 192,
+  "lr": 0.00038,
+  "budget": 7000,
+  "architecture": {
+    "att": "encoder.layers.5.self_attn:in_proj_weight",
+    "out": "encoder.layers.5.self_attn.out_proj:weight",
+    "exp": "encoder.layers.5.linear1:weight",
+    "con": "encoder.layers.5.linear2:weight",
+    "score": "op_score.0:weight",
+    "target": "op_tgt:weight",
+    "query": "ptr_q0.0:weight",
+    "keys": "ptr_k:weight",
+    "value": "value.0:weight"
+  },
+  "rank": 12
+}

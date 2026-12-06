@@ -1,0 +1,12 @@
+{
+  "stake": 6,
+  "checkpoints": [
+    "backbone-12",
+    "backbone-24",
+    "market-9",
+    "market-18"
+  ],
+  "development": 64,
+  "confirmation": 80,
+  "ranking": "development wins, listed order breaks ties; confirm winner only"
+}

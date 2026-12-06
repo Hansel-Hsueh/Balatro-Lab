@@ -1,0 +1,146 @@
+{
+  "pilot_terminal": {
+    "n": 256,
+    "old_wins": 1,
+    "strict_wins": 0
+  },
+  "pilot_boss": {
+    "n": 256,
+    "old_wins": 0,
+    "strict_wins": 0
+  },
+  "pilot_both": {
+    "n": 256,
+    "old_wins": 0,
+    "strict_wins": 0
+  },
+  "frontier_v2a_validation": {
+    "n": 160,
+    "old_wins": 10,
+    "strict_wins": 2,
+    "examples": [
+      {
+        "clear": false,
+        "before_ante": 8,
+        "blind": "Verdant Leaf",
+        "target": 400000,
+        "after_ante": 8,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 333038,
+        "raw_won": true,
+        "mr_bones": false
+      },
+      {
+        "clear": false,
+        "before_ante": 8,
+        "blind": "Crimson Heart",
+        "target": 400000,
+        "after_ante": 8,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 393572,
+        "raw_won": true,
+        "mr_bones": false
+      },
+      {
+        "clear": false,
+        "before_ante": 8,
+        "blind": "Amber Acorn",
+        "target": 400000,
+        "after_ante": 8,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 332511,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    ]
+  },
+  "frontier_v2b_validation": {
+    "n": 192,
+    "old_wins": 21,
+    "strict_wins": 6,
+    "examples": [
+      {
+        "clear": false,
+        "before_ante": 8,
+        "blind": "Amber Acorn",
+        "target": 400000,
+        "after_ante": 8,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 334530,
+        "raw_won": true,
+        "mr_bones": false
+      },
+      {
+        "clear": true,
+        "before_ante": 8,
+        "blind": "Amber Acorn",
+        "target": 400000,
+        "after_ante": 9,
+        "state": "ROUND_EVAL",
+        "boss_status": "DEFEATED",
+        "score": 479442,
+        "raw_won": true,
+        "mr_bones": false
+      },
+      {
+        "clear": false,
+        "before_ante": 8,
+        "blind": "Verdant Leaf",
+        "target": 400000,
+        "after_ante": 8,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 196132,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    ]
+  },
+  "frontier_v2b_old_holdout": {
+    "n": 1000,
+    "old_wins": 78,
+    "strict_wins": 36,
+    "examples": [
+      {
+        "clear": false,
+        "before_ante": 8,
+        "blind": "Cerulean Bell",
+        "target": 400000,
+        "after_ante": 8,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 376606,
+        "raw_won": true,
+        "mr_bones": false
+      },
+      {
+        "clear": false,
+        "before_ante": 8,
+        "blind": "Crimson Heart",
+        "target": 400000,
+        "after_ante": 8,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 231652,
+        "raw_won": true,
+        "mr_bones": false
+      },
+      {
+        "clear": false,
+        "before_ante": 8,
+        "blind": "Crimson Heart",
+        "target": 400000,
+        "after_ante": 8,
+        "state": "GAME_OVER",
+        "boss_status": "CURRENT",
+        "score": 311330,
+        "raw_won": true,
+        "mr_bones": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "source": "e0c909268278044bdd65de412021dcfcb2799a2336fcd1bfd24f65d55b77ad6f",
+  "base": "runs/achievement-decks/b_erratic/stake-5/blue-recovery-3/candidate.json",
+  "base_hash": "a3675e797e588fc816783f7d7f63cc8ccb164d5f5cf7af1eaab3ea04af686cd8",
+  "reference": "runs/achievement-decks/b_erratic/stake-5/blue-recovery-3/candidate.json",
+  "ref_hash": "a3675e797e588fc816783f7d7f63cc8ccb164d5f5cf7af1eaab3ea04af686cd8",
+  "study": "65e26249a3c13675a490d2d37f5b51b8e083ec484ad6534aa2eda902f5cd1a01",
+  "panels": [
+    32,
+    64,
+    80
+  ],
+  "rules": [
+    [
+      2,
+      0.04,
+      1
+    ],
+    [
+      3,
+      0.065,
+      2
+    ],
+    [
+      1,
+      0.1,
+      1
+    ]
+  ]
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "n": 96,
+    "wins": 40,
+    "rate": 0.4166666666666667,
+    "ci95": [
+      0.3231156107133093,
+      0.5166303205963029
+    ],
+    "mean_ante": 6.573,
+    "overrides": 120,
+    "steps": 22287,
+    "rejected_win_flags": 10,
+    "late": {
+      "5": {
+        "reached": 78,
+        "single": 14
+      },
+      "6": {
+        "reached": 64,
+        "single": 6
+      },
+      "7": {
+        "reached": 55,
+        "single": 12
+      },
+      "8": {
+        "reached": 50,
+        "single": 7
+      }
+    },
+    "elapsed": 32.7
+  },
+  {
+    "n": 96,
+    "wins": 48,
+    "rate": 0.5,
+    "ci95": [
+      0.4019240245298656,
+      0.5980759754701345
+    ],
+    "mean_ante": 6.812,
+    "overrides": 164,
+    "steps": 23029,
+    "rejected_win_flags": 7,
+    "late": {
+      "5": {
+        "reached": 82,
+        "single": 9
+      },
+      "6": {
+        "reached": 70,
+        "single": 12
+      },
+      "7": {
+        "reached": 62,
+        "single": 7
+      },
+      "8": {
+        "reached": 55,
+        "single": 8
+      }
+    },
+    "elapsed": 33.9
+  },
+  {
+    "n": 96,
+    "wins": 51,
+    "rate": 0.53125,
+    "ci95": [
+      0.4321560201442192,
+      0.6279392556146761
+    ],
+    "mean_ante": 6.917,
+    "overrides": 152,
+    "steps": 22687,
+    "rejected_win_flags": 9,
+    "late": {
+      "5": {
+        "reached": 80,
+        "single": 12
+      },
+      "6": {
+        "reached": 75,
+        "single": 17
+      },
+      "7": {
+        "reached": 66,
+        "single": 18
+      },
+      "8": {
+        "reached": 60,
+        "single": 10
+      }
+    },
+    "elapsed": 33.8
+  },
+  {
+    "n": 96,
+    "wins": 60,
+    "rate": 0.625,
+    "ci95": [
+      0.5251071844189902,
+      0.7152739186165914
+    ],
+    "mean_ante": 7.042,
+    "overrides": 140,
+    "steps": 22435,
+    "rejected_win_flags": 9,
+    "late": {
+      "5": {
+        "reached": 81,
+        "single": 14
+      },
+      "6": {
+        "reached": 75,
+        "single": 19
+      },
+      "7": {
+        "reached": 72,
+        "single": 18
+      },
+      "8": {
+        "reached": 69,
+        "single": 10
+      }
+    },
+    "elapsed": 33.4
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "source": "41db22039b7b840ac623af759e22e4d1e63c54d6cce13d4a42703401049d3e83",
+  "trainer": "13bea6b15798025049127868fdb3d7ca11f699e5befb9d7f801815c360823565",
+  "reference": "runs/achievement-decks/b_zodiac/stake-6/candidate.json",
+  "reference_hash": "ef08b18aea468604e2f641d9d0e71f074bd9c30ceb21bc76c483e6880790bc57",
+  "tapes": {
+    "runs/achievement-decks/b_zodiac/stake-6/teacher-shop-16/train-1.json": "07b92c2a7bfc2be6c24ada93386ea212db2f69a0f6160538ac25bac6b3e5f27e"
+  },
+  "fresh": 12,
+  "per_stratum": 6,
+  "rounds": 24,
+  "checks": [
+    12,
+    24
+  ],
+  "panels": [
+    64,
+    80
+  ],
+  "initial": "f7b79bcb3af80dc7eb61ce0243b34a4da480d1cda7ee49f8f66b1c4a98f0be80"
+}

@@ -1,0 +1,39 @@
+{
+  "n": 128,
+  "wins": 38,
+  "rate": 0.296875,
+  "ci95": [
+    0.2245816608356685,
+    0.3810052276504437
+  ],
+  "mean_ante": 5.672,
+  "overrides": 194,
+  "steps": 25849,
+  "rejected_win_flags": 3,
+  "late": {
+    "5": {
+      "reached": 84,
+      "single": 11
+    },
+    "6": {
+      "reached": 58,
+      "single": 11
+    },
+    "7": {
+      "reached": 46,
+      "single": 13
+    },
+    "8": {
+      "reached": 41,
+      "single": 6
+    }
+  },
+  "positions": 7980,
+  "used": 7980,
+  "updates": 148,
+  "loss": 0.02538596074579825,
+  "rms_logp_drift": 0.05527548936791023,
+  "continuations": 192,
+  "branch_wins": 114,
+  "sec": 192.36000000010245
+}

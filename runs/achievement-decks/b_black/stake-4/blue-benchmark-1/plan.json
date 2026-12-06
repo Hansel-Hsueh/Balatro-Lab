@@ -1,0 +1,15 @@
+{
+  "back": "b_black",
+  "stake": 4,
+  "implementation": "3fb88ada9bd6fefc33af203c0c42b07f88fdde36431e7c7d0d6b3b7b01e5b859",
+  "candidates": [],
+  "reference": "runs/achievement-decks/b_black/stake-4/candidate.json",
+  "reference_hash": "326e8218f4f458df9ce917bb344e86f29f6c6fead8446aa8a788ab690691ba59",
+  "selection": 48,
+  "validations": [
+    64,
+    80
+  ],
+  "limit": 4,
+  "rule": "one unexamined selected policy; fresh A and B must each exceed the reference or each achieve 60%"
+}

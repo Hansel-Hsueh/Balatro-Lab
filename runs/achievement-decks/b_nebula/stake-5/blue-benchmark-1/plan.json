@@ -1,0 +1,36 @@
+{
+  "back": "b_nebula",
+  "stake": 5,
+  "implementation": "3fb88ada9bd6fefc33af203c0c42b07f88fdde36431e7c7d0d6b3b7b01e5b859",
+  "candidates": [
+    {
+      "file": "runs/achievement-decks/b_nebula/stake-5/public-guard-1/candidate01.json",
+      "sha": "d048bdad914b01feac216679e1add1ce454ec54333ba26ae2240ed69afa617fd",
+      "behavior": "1c9312b065fedcb836f66ede52269bf32711b5a2b458a2198b6b87c874a45b9e"
+    },
+    {
+      "file": "runs/achievement-decks/b_nebula/stake-5/vote-1/candidate01.json",
+      "sha": "634dbee24e674de3437b05f79e3a4a59d3d8f1ada13a77091a5114b1331f6f47",
+      "behavior": "153d462775dde79f4cdda4ae7c155c36fc6c3f39de6ca5ed1db6825fe2285e42"
+    },
+    {
+      "file": "runs/achievement-decks/b_nebula/stake-5/econ-transfer-1/candidate16.json",
+      "sha": "1444fadeed851fae977a135839ff0bf08ff8ce4ed9233bfec4570d39fafaef36",
+      "behavior": "e4272f23a2a9451dac1945c76087afed7e6a02e152c8eb5a8c32631f8095a3c8"
+    },
+    {
+      "file": "runs/achievement-decks/b_nebula/stake-5/focused-1/candidate32.json",
+      "sha": "5b1ba3959c14d1cee1e8371a8a2446af20bf22a36d61e227b4da72da89e7e9b1",
+      "behavior": "92d2f4ba3f89532bfca7ef9500483f6d74ccc3f50638e8f12a7b1cfb719a4bf5"
+    }
+  ],
+  "reference": "runs/achievement-decks/b_nebula/stake-5/candidate.json",
+  "reference_hash": "1148ea1730d50a6c8e7c9111e50d88d7b0f0ad5d9ce56da864df50bc8c675e67",
+  "selection": 48,
+  "validations": [
+    64,
+    80
+  ],
+  "limit": 4,
+  "rule": "one unexamined selected policy; fresh A and B must each exceed the reference or each achieve 60%"
+}

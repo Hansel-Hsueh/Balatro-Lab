@@ -1,0 +1,41 @@
+{
+  "n": 64,
+  "wins": 16,
+  "rate": 0.25,
+  "ci95": [
+    0.1601492653097078,
+    0.36816276458669345
+  ],
+  "mean_ante": 6.312,
+  "overrides": 0,
+  "steps": 14483,
+  "rejected_win_flags": 11,
+  "late": {
+    "5": {
+      "reached": 46,
+      "single": 6
+    },
+    "6": {
+      "reached": 35,
+      "single": 10
+    },
+    "7": {
+      "reached": 31,
+      "single": 5
+    },
+    "8": {
+      "reached": 27,
+      "single": 2
+    }
+  },
+  "search": {
+    "finish_checked": 448,
+    "decisions": 202,
+    "screen_continuations": 3420,
+    "finish_changed": 75,
+    "confirm_continuations": 888,
+    "selected_reroll": 2,
+    "selected_sell_joker": 1,
+    "swaps_confirmed": 1
+  }
+}

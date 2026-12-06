@@ -1,0 +1,31 @@
+{
+  "phase": {
+    "source": "d7f491f14dd4057452ec5afbd0068c0e0a3b225db340ebd7b6be0b1266b74285",
+    "experts": [
+      {
+        "file": "runs/ladder-copy60/stake-6-backbone-first/candidate12.json",
+        "sha256": "65a377eec7fe4fa9b48e79cbdd39cab70d71673437b8cae1f088794465c79d45"
+      },
+      {
+        "file": "runs/ladder-copy60/stake-6-backbone-first/init.json",
+        "sha256": "2d41916e2078de659776e1d436902f741db92b7f19ccd4d490c918d511f3eb8e"
+      },
+      {
+        "file": "runs/ladder-copy60/stake-6-late-paired/candidate16.json",
+        "sha256": "d1a228000fcf5b16c20b586783c69ade902e73467d1819f1503fdc4c48eadcb3"
+      }
+    ],
+    "map": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "rounds": 8,
+  "training_cohort": 36,
+  "variants": 8,
+  "select": 100
+}
