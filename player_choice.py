@@ -11,13 +11,55 @@ def families(actions,*,separate_items=False):
     return [(k,rows) for k,rows in enumerate(groups) if rows]
 
 
+def merge_families(scores,groups):
+    if len(scores)==1:return scores[0]
+    flat=torch.cat(scores)
+    start=0
+    for _,rows in groups:
+        end=start+len(rows)
+        if rows[0]!=start or rows[-1]!=end-1:
+            order=[i for _,ix in groups for i in ix]
+            return torch.empty_like(flat).index_copy(0,torch.tensor(order,device=flat.device),flat)
+        start=end
+    return flat
+
+
+def joint_family_logits(scores,gate,groups):
+    """Equivalent flat logits; a family gets no extra mass for having more actions."""
+    if gate is not None and len(groups)>1:
+        scores=[gate[k]+v.log_softmax(0) for v,(k,_) in zip(scores,groups)]
+    return merge_families(scores,groups)
+
+
 def joint_logits(raw,gate,groups):
-    """Equivalent flat logits for diagnostics. A class gets no extra mass for having more subsets."""
     if gate is None or len(groups)==1:return raw
-    rows=[];scores=[]
-    for kind,ix in groups:
-        rows.extend(ix);scores.append(gate[kind]+raw[ix].log_softmax(0))
-    return torch.empty_like(raw).index_copy(0,torch.tensor(rows,device=raw.device),torch.cat(scores))
+    return joint_family_logits([raw[ix] for _,ix in groups],gate,groups)
+
+
+def action_logp(raw,gate,groups,j):
+    """Score a known action without drawing again (e.g. replayed policy credit)."""
+    if raw is None or len(raw)==1:return None
+    if gate is None or len(groups)<=1:return raw.log_softmax(0)[j]
+    f,rows=next((f,rows) for f,(_,rows) in enumerate(groups) if j in rows)
+    lp=gate[[k for k,_ in groups]].log_softmax(0)[f]
+    return lp+raw[rows].log_softmax(0)[rows.index(j)]
+
+
+def choice_entropy(raw,gate,groups):
+    """Entropy of the learned distribution over primary controls, before epsilon mixing."""
+    if raw is None or len(raw)<2:return None
+
+    def entropy(logits):
+        logp=logits.log_softmax(0)
+        return -(logp.exp()*logp).sum()
+
+    if gate is None or len(groups)<=1:return entropy(raw)
+    # H(family, action) = H(family) + E_family[H(action | family)].
+    logp=gate[[kind for kind,_ in groups]].log_softmax(0)
+    p=logp.exp();result=-(p*logp).sum()
+    for k,(_,rows) in enumerate(groups):
+        if len(rows)>1:result=result+p[k]*entropy(raw[rows])
+    return result
 
 
 def draw(raw,training,rng):

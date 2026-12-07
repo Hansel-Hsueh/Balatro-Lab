@@ -5,9 +5,17 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import lab_server as server
 import lab_experiment as lab
-from lab_speed import TrainingPulse
+from lab_speed import BatchRate, TrainingPulse
 
 class SpeedTests(unittest.TestCase):
+    def test_bc_batch_rate_counts_actual_decisions_over_elapsed_time(self):
+        rate=BatchRate()
+        self.assertIsNone(rate.steps_s())
+        rate.record(4,2);rate.record(12,2);rate.record(3,0)
+        self.assertEqual(rate.steps_s(),4.)
+        for _ in range(20):rate.record(8,1)
+        self.assertEqual(rate.steps_s(),8.)
+
     def test_torch_thread_override(self):
         with patch.dict(os.environ,{},clear=True):self.assertEqual(lab.torch_threads(),1)
         for value in ('1','2','16'):

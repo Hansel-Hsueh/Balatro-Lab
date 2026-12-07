@@ -7,7 +7,7 @@ import torch
 from jackdaw.core import Game
 from jackdaw.engine.actions import SelectBlind
 from player_actions import Move, moves
-from player_attention import ORDERED_HEAD, encode, fresh_model, _cached_layout
+from player_attention import ORDERED_HEAD, PlayerAttention, encode, fresh_model, _cached_layout
 from player_observation import project
 from player_runner import apply_update, episode
 
@@ -45,7 +45,7 @@ class TrainingFastPath(unittest.TestCase):
         g=Game.new('b_magic',1,'LAYOUT02');g.step(SelectBlind());v=project(g.player_view(1));acts=moves(v)
         from player_attention import AREAS, OPS
         _,_,refs=encode(v);starts=tuple(1+refs.get((zone,0),-1) for zone in AREAS)
-        ids,p,n,size=_cached_layout(tuple(acts),starts)
+        ids,p,n,size=PlayerAttention.action_layout(starts,acts)
         for a,op,row,count,scaled in zip(acts,ids.tolist(),p.tolist(),n.tolist(),size.tolist()):
             ix=[1+refs[pos] for pos in a.targets]
             if a.op.startswith('Swap'):
@@ -78,7 +78,7 @@ class TrainingFastPath(unittest.TestCase):
             m.head[-1].weight.normal_(0,.15);m.head[-1].bias.fill_(.03)
         params=list(m.parameters())
         cat,num,refs=encode(v);x=m.norm((m.symbol(cat)*m.field).sum(1)+m.num(num));z=m.attn(x[None])[0]
-        starts=tuple(1+refs.get((zone,0),-1) for zone in AREAS);ids,p,counts,size=_cached_layout(tuple(acts),starts)
+        starts=tuple(1+refs.get((zone,0),-1) for zone in AREAS);ids,p,counts,size=PlayerAttention.action_layout(starts,acts)
         pool=torch.cat((z.new_zeros(1,m.spec.width),z))[p]
         ref=m.head(torch.cat((z[0].expand(len(ids),-1),m.ops(ids),pool.flatten(1),size),dim=1)).squeeze(-1)
         got=m(v,acts);self.assertTrue(torch.allclose(got,ref,atol=1e-5,rtol=1e-5))

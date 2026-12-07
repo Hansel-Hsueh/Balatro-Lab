@@ -28,7 +28,18 @@ def order_groups(view, move, *, verified_neutral=False):
     return tuple(group for group in (selected,kept) if len(group)>1)
 
 
-def choose_order(priority, groups, training, rng):
+def _permutation_logp(priority, permutation):
+    ranked=priority[list(permutation)]
+    denom=ranked.flip([0]).logcumsumexp(0).flip([0])
+    return (ranked[:-1]-denom[:-1]).sum()
+
+
+def order_logp(priority, groups, layout):
+    return sum(_permutation_logp(priority, [layout[i] for i in group] if layout else group)
+               for group in groups)
+
+
+def choose_order(priority, groups, training, rng, *, log_prob=True):
     """One bounded permutation choice per group (Plackett–Luce), never a swap loop."""
     scores=priority.detach().double().numpy()
     if not np.isfinite(scores).all():raise RuntimeError('非有限手牌顺序分数')
@@ -38,10 +49,8 @@ def choose_order(priority, groups, training, rng):
         if training:values=values+rng.gumbel(size=len(group))
         permutation=[group[j] for j in np.argsort(-values,kind='stable')]
         for dest,source in zip(group,permutation):layout[dest]=source
-        if training:
-            ranked=priority[permutation]
-            denom=ranked.flip([0]).logcumsumexp(0).flip([0])
-            term=(ranked[:-1]-denom[:-1]).sum()
+        if training and log_prob:
+            term=_permutation_logp(priority,permutation)
             logp=term if logp is None else logp+term
     return (() if all(i==v for i,v in enumerate(layout)) else tuple(layout)),logp
 

@@ -11,7 +11,6 @@ from unittest.mock import patch
 
 import lab_experiment as lab
 from lab_files import read_json
-from lab_trace import Tape
 from attention_spec import AttentionSpec
 
 
@@ -26,18 +25,23 @@ def run_bench(args):
     profile=cProfile.Profile() if args.profile else None
     timings=[];digest=weights=None;steps=0;threads=lab.torch_threads()
     for _ in range(args.repeats):
-        seen=[]
-        class CountTape(Tape):
-            def record(self,summary):
-                rec=super().record(summary);seen.append((rec['steps'],rec['win'],rec['reward'],rec['tape']));return rec
-        with tempfile.TemporaryDirectory(prefix='balatro-bench-') as tmp,patch.object(lab,'DATA',Path(tmp)),patch.object(lab,'Tape',CountTape):
+        samples=[]
+        class CountPulse(lab.TrainingPulse):
+            def trained(self,steps,seconds,games,wins):
+                samples.append(steps)
+                return super().trained(steps,seconds,games,wins)
+        with tempfile.TemporaryDirectory(prefix='balatro-bench-') as tmp,patch.object(lab,'DATA',Path(tmp)),patch.object(lab,'TrainingPulse',CountPulse):
             slot=lab.selection(back,stake,'bench');lab.save(slot/'latest.json',initial)
-            lab.run(back,stake,'bench','batch',2);seen.clear()  # warm imports, Torch and worker caches
+            lab.run(back,stake,'bench','batch',2);samples.clear()  # warm imports, Torch and worker caches
             if profile:profile.enable()
             t=time.perf_counter();lab.run(back,stake,'bench','batch',args.games);timings.append(time.perf_counter()-t)
             if profile:profile.disable()
-            final=read_json(slot/'latest.json');assert len(seen)==args.games and final['games']==initial['games']+2+args.games
-            steps=sum(r[0] for r in seen);this=hashlib.sha256(json.dumps(seen,sort_keys=True).encode()).hexdigest()
+            final=read_json(slot/'latest.json');assert len(samples)==args.games and final['games']==initial['games']+2+args.games
+            # Earlier games contribute to throughput even when their tapes
+            # have already rolled out of the retained replay ring.
+            replays=[r for p in sorted(slot.glob('train-trace-*.json'))
+                     if (r:=read_json(p))['games']>initial['games']+2]
+            steps=sum(samples);this=hashlib.sha256(json.dumps((samples,replays),sort_keys=True).encode()).hexdigest()
             weight=hashlib.sha256(final['network']['f32'].encode('ascii')).hexdigest()
             if digest is not None and (digest!=this or weights!=weight):raise RuntimeError('Non-repeatable benchmark')
             digest,weights=this,weight

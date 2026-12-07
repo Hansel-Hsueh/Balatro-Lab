@@ -5,5 +5,7 @@ __pycache__/
 *.jkr
 runs/*.npz
 .agents/cron/
+runs/interactive-lab/pretrain/
+.bc-features-*/
 runs/interactive-lab/server.lock
 runs/interactive-lab/worker.lock

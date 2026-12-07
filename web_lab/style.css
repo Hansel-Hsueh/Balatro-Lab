@@ -12,7 +12,11 @@ select,input[type=number]{color:var(--ink);border:1px solid #425045;background:#
 @media(max-width:620px){main{padding:16px 12px 32px}.rail{padding:10px}.nav i{display:none}.nav{padding:6px}.top-actions{gap:5px}.top-actions .btn{font-size:12px;padding:6px 8px}.status{font-size:10px;padding:4px 8px}.crumb{font-size:10px}.hero{min-height:175px}.hero-main{padding:16px;width:63%}.headline strong{font-size:58px}.hero-main p{font-size:10px;max-width:230px}.fan{width:35%;right:3%}.jcard{width:65px}.spark{display:none}.hero-label{font-size:13px}.metrics{gap:6px}.metrics article{display:block;padding:9px 8px}.metric-icon{width:22px;height:22px;font-size:15px;float:right}.metrics b{font-size:21px}.metrics small,.metrics em{font-size:10px}.overview-grid,.dual{grid-template-columns:1fr}.page{gap:12px}.page h2{font-size:17px}.panel-head{margin-bottom:12px}.replay-board{padding:12px;gap:8px}.replay-points strong{font-size:23px}.fields label{min-width:100px;flex:1}.transport{gap:5px}.legend #min-clears{margin-left:3px}}
 .felt{background:#18372a;border:1px solid #42684d;border-radius:12px;padding:22px;display:grid;gap:18px}.felt small{color:#c5d7c8}#scene-cards{display:flex;gap:7px;flex-wrap:wrap}#scene-cards:empty{display:none}.demo-card{display:grid;place-items:center;background:#e7e6d6;color:#25352c;border-radius:5px;width:44px;height:62px;font:600 20px Georgia}.demo-card.red{color:#a43d39}.demo-card.picked{outline:2px solid var(--gold);transform:translateY(-5px);box-shadow:0 4px 0 #866840}.rank{display:grid;width:100%;grid-template-columns:32px 64px 1fr 55px;align-items:center;text-align:left;padding:10px;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--border);gap:5px}.rank[aria-pressed=true]{background:#254332}.rank strong{text-align:right;color:var(--mint);font-variant-numeric:tabular-nums}#save-path{overflow-wrap:anywhere}.fields{flex-wrap:wrap}#scene-note{margin:12px 0 0}@media(max-width:620px){.rail{flex-wrap:wrap;gap:8px}.felt{padding:15px}.demo-card{width:32px;height:47px}.rank{grid-template-columns:24px 42px 1fr 48px}.panel-head{flex-wrap:wrap}} 
 .reward-dual{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
-#reward-fields,#loss-discard-field{border:0;margin:0;min-width:0;padding:0}
+#reward-fields,#loss-discard-field,#validation-fields{border:0;margin:0;min-width:0;padding:0}
+.group-note{margin-block:8px}
+#reward-legacy{margin-bottom:10px;color:var(--gold)}
+#training-fields .fields label{max-width:100%}
+#model-fields .fields>*{max-width:100%}
 #loss-discard-field{margin-top:12px}
 #loss-discard-note{align-self:center}
 .reward-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:14px 0 10px;font-variant-numeric:tabular-nums}
@@ -27,4 +31,15 @@ select,input[type=number]{color:var(--ink);border:1px solid #425045;background:#
 #reward-error{color:#edaaa4;margin-top:4px}
 .reward-rule,#reward-legacy,#preview-bill{margin-top:10px}
 @media(max-width:620px){.reward-dual{grid-template-columns:minmax(0,1fr)}}
+.pretrain input[list]{color:var(--ink);border:1px solid #425045;background:#202a24;border-radius:6px;padding:7px 9px}
+.pretrain .fields input,.pretrain .fields select{width:100%;min-width:0}
+.pretrain .fields label{width:min(100%,11rem);min-width:0}
+.pretrain .fields+.foot,.pretrain-saved,.pretrain-note,.pretrain-error{margin-top:10px;overflow-wrap:anywhere}
+.pretrain-inheritance{border-left:2px solid var(--border);padding-left:12px;margin-top:12px;overflow-wrap:anywhere}
+.pretrain-inheritance h3,.pretrain-inheritance p,.pretrain-inheritance details{margin:5px 0}
+.pretrain-error{color:#edaaa4}
+.pretrain-progress{margin-bottom:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pretrain-history th,.pretrain-history td{padding-inline:8px;white-space:nowrap}
+@media(max-width:820px){.rail nav{flex-wrap:wrap}}
+@media(max-width:620px){.pretrain .fields label{flex:1 1 9rem;max-width:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}

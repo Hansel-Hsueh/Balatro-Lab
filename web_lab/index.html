@@ -8,7 +8,7 @@
 <body>
 <aside class="rail">
   <div class="brand"><span class="brand-card" aria-hidden="true">♠</span><div><b>Balatro<span> Lab</span></b><small>小丑牌训练工作台</small></div></div>
-  <nav aria-label="工作台"><button data-page="overview" class="nav current"><i>♧</i>训练总览</button><button data-page="experiment" class="nav"><i>≋</i>训练实验</button><button data-page="replay" class="nav"><i>▷</i>对局回放</button></nav>
+  <nav aria-label="工作台"><button data-page="overview" class="nav current"><i>♧</i>训练总览</button><button data-page="experiment" class="nav"><i>≋</i>训练实验</button><button data-page="bc" class="nav"><i>◇</i>行动克隆</button><button data-page="fixed" class="nav"><i>♧</i>固定种子 RL</button><button data-page="replay" class="nav"><i>▷</i>对局回放</button></nav>
   <div class="rail-end"><span class="lamp"></span><span>本地工作区<small>Balatro-Lab</small></span></div>
 </aside>
 <main>
@@ -38,31 +38,46 @@
 <section id="experiment" class="page" hidden>
   <div class="intro"><span class="small-dot filled"></span>本地模拟器 <span>·</span> 玩家视图注意力 · 手牌、物件、牌库统计分开编码；不读取暗牌身份、抽牌顺序或公开模型权重。</div>
   <section class="panel"><div class="panel-head"><h2>实验控制</h2><span class="status" id="exp-status">就绪</span></div>
-    <div class="fields"><label>牌组<select id="exp-deck"></select></label><label>注色<select id="exp-stake"></select></label><label>实验名<input id="exp-slot" title="支持 1–32 个汉字、小写英文、数字、短横线或下划线" list="slots" value="main" maxlength="32"><datalist id="slots"></datalist></label><label>学习率<input id="rate" type="number" min="0" step="any" required title="请输入有限正数，支持科学计数法"></label><label>批次局数<input id="batch-size" type="number" step="1" min="1" max="1000" value="10"></label></div>
-    <fieldset class="model-spec"><legend>运行性能</legend><div class="fields"><label>并行进程数<input id="cpu-workers" type="number" min="1" max="16" step="1" value="8" required disabled></label><label>更新批大小<input id="minibatch-size" type="number" min="1" max="64" step="1" value="8" required disabled></label><label>单进程线程数<input id="cpu-threads" type="number" min="1" max="16" step="1" value="1" required disabled></label><button class="btn" id="save-threads" disabled>保存性能设置</button></div>
-    <p class="foot" id="cpu-threads-note">正在读取性能设置…</p></fieldset>
-    <fieldset class="model-spec"><legend>预训练</legend><p class="foot" id="clone-note" hidden>行为克隆使用完整对局中实际执行的动作标签，不使用首盲得分老师。工作台的训练按钮用于后续强化学习，验证按钮用于完整对局评估。</p><div id="legacy-opening"><label><input type="checkbox" id="opening-assist"> 首个小盲出牌预训练</label>
-    <div class="fields"><label>预训练预算（手）<input id="opening-samples" type="number" min="1" max="100000" step="1" value="4096" required></label></div>
-    <p class="foot">只按即时得分比较无小丑的普通明牌首手；最高分并列时不偏好少出或多出，不计入实战局数。共用运行性能设置；调高预算可接着学，完成后自动恢复纯网络采样。</p></div><p class="foot" id="mastery-note" hidden>先验模型必修：固定普通明牌九种牌型，原序、乱序分别验收最高分命中率和估分误差。不按手数放行；复杂出牌仅在实际结算后校准。</p><details id="mastery-details" hidden><summary>每类验收结果</summary><div id="mastery-rows"></div></details><p class="foot" id="opening-pretrain-status"></p><small id="opening-results"></small></fieldset>
-    <fieldset class="model-spec"><legend>默认模型结构（新建模型使用）</legend><div class="fields">
-      <label>编码层数<input id="model-layers" type="number" min="1" max="6" step="1" value="1"></label>
-      <label>每层注意力头数<input id="model-heads" type="number" min="1" max="16" step="1" value="4"></label>
-      <label>模型宽度（维度）<input id="model-width" type="number" min="8" max="128" step="1" value="32"></label>
-
-    </div><p><strong class="stat" id="model-size" aria-live="polite">读取参数量…</strong> <span id="model-dims" class="foot"></span></p>
-    <label id="reset-opt" hidden><input type="checkbox" id="use-default-shape"> 本次也用默认结构重置当前已有模型</label><small id="model-note">宽度必须能被头数整除。</small> <button type="button" class="btn" id="upgrade-split" hidden>升级为出牌/弃牌独立评分</button> <button type="button" class="btn" id="new-prior" hidden>新建先验模型实验</button></fieldset>
-    <p class="foot">保存配置、开始训练或验证后，设置将成为工作台默认值。切换、导入模型不会改动默认设置或其他存档。</p>
-    <div class="actions"><button class="btn" id="save-model" disabled>保存并设为默认</button><button class="btn" id="reinitialize" title="仅重置所选实验，使用已保存的结构和配置，不启动训练" disabled>重新随机初始化</button><button class="btn primary" id="train-batch">训练 10 局</button><button class="btn" id="train-run">连续训练</button><button class="btn" id="train-pause">局后暂停</button><button class="btn" id="evaluate">立即验证</button></div>
+    <div class="fields"><label>牌组<select id="exp-deck"></select></label><label>注色<select id="exp-stake"></select></label><label>实验名<input id="exp-slot" title="支持 1–32 个汉字、小写英文、数字、短横线或下划线" list="slots" value="main" maxlength="32"><datalist id="slots"></datalist></label></div>
+    <p class="foot group-note">训练和验证只使用服务端已生效的设置，不会应用草稿。切换实验会重新载入所选存档。</p>
+    <div class="actions"><button class="btn primary" id="train-batch" disabled>训练 — 局</button><button class="btn" id="train-run" disabled>连续训练</button><button class="btn" id="train-pause" disabled>局后暂停</button><button class="btn" id="evaluate" disabled>立即验证</button></div>
     <div class="run-speed" aria-label="当前任务训练速度"><div class="speed-heading"><h3>当前训练速度</h3><small id="speed-window">等待训练</small><button id="follow-job" class="text-btn" hidden>查看运行中的实验 ↗</button></div>
       <div class="speed-values"><span><b id="speed-steps">—</b> 步/秒</span><span><b id="speed-games">—</b> 局/分钟</span><span><b id="speed-mean">—</b> 步/局</span></div>
       <small id="speed-progress">按本次任务最近 20 个完整训练局计算，验证不计入。</small></div>
     <p class="foot" id="slot-label"></p>
+    <fieldset class="model-spec" id="model-fields" disabled><legend>模型结构</legend>
+    <p class="foot group-note">此组只应用为工作台的新模型默认，不修改任何已有权重或存档。结构顺序：层数 / 头数 / 宽度。</p><p class="foot group-note" id="model-saved"></p>
+    <div class="fields"><label>结构预设<select id="model-preset"><option value="light">轻量（1 / 4 / 32）</option><option value="standard">标准 C（3 / 4 / 64）</option><option value="custom">自定义</option></select></label>
+      <label>编码层数<input id="model-layers" type="number" min="1" max="6" step="1" value="1" required></label>
+      <label>每层注意力头数<input id="model-heads" type="number" min="1" max="16" step="1" value="4" required></label>
+      <label>模型宽度（维度）<input id="model-width" type="number" min="8" max="128" step="1" value="32" required></label>
+    </div><p class="group-note">新模型结构预览：<strong class="stat" id="model-size" aria-live="polite">读取参数量…</strong> <span id="model-dims" class="foot"></span></p>
+    <div class="actions"><button class="btn" id="apply-model" disabled>应用新模型默认结构</button><span class="foot" id="model-note">宽度必须能被头数整除。</span></div></fieldset>
+    <fieldset class="model-spec" id="training-fields" disabled><legend>训练参数</legend>
+    <div class="fields"><label>学习率<input id="rate" type="number" min="0" step="any" required title="请输入有限正数，支持科学计数法"></label>
+      <label>折现因子（γ）<input id="gamma" type="number" min="0" max="1" step="any" required></label>
+      <label>熵系数<input id="entropy_coef" type="number" min="0" max="1" step="any" required></label>
+      <label>单局安全步数上限<input id="step_cap" type="number" min="1" max="10000" step="1" required></label>
+      <label>梯度采样步数（0 = 全步）<input id="sample_steps" type="number" min="0" max="128" step="1" required></label>
+      <label>批次局数<input id="batch-size" type="number" min="1" max="1000" step="1" required></label></div>
+    <p class="foot group-note">折现与熵影响训练更新，不计入奖励账单。触及安全步数上限时，未结束的对局不计为失败，也不结算出局惩罚。采样步数只限制用于梯度更新的步数。</p>
+    <p class="foot" id="clone-note" hidden>此行为克隆模型不使用首盲得分老师；下方训练参数用于后续强化学习。</p><div id="legacy-opening"><label><input type="checkbox" id="opening-assist"> 首个小盲出牌预训练</label>
+    <div class="fields"><label>预训练预算（手）<input id="opening-samples" type="number" min="1" max="100000" step="1" required></label></div>
+    <p class="foot">只按即时得分比较无小丑的普通明牌首手；最高分并列时不偏好少出或多出，不计入实战局数。共用运行性能设置；调高预算可接着学，完成后自动恢复纯网络采样。</p></div><p class="foot" id="mastery-note" hidden>先验模型必修：固定普通明牌九种牌型，原序、乱序分别验收最高分命中率和估分误差。不按手数放行；复杂出牌仅在实际结算后校准。</p><details id="mastery-details" hidden><summary>每类验收结果</summary><div id="mastery-rows"></div></details><p class="foot" id="opening-pretrain-status"></p><small id="opening-results"></small>
+    <p class="foot group-note" id="training-saved" hidden></p><div class="actions"><button class="btn" id="apply-training" disabled>应用训练参数</button><span class="foot" id="training-note"></span></div></fieldset>
+    <fieldset class="model-spec"><legend>运行性能</legend><div class="fields"><label>并行进程数<input id="cpu-workers" type="number" min="1" max="16" step="1" value="8" required disabled></label><label>更新批大小<input id="minibatch-size" type="number" min="1" max="64" step="1" value="8" required disabled></label><label>单进程线程数<input id="cpu-threads" type="number" min="1" max="16" step="1" value="1" required disabled></label><button class="btn" id="save-threads" disabled>保存性能设置</button></div>
+    <p class="foot" id="cpu-threads-note">正在读取性能设置…</p></fieldset>
+    <details class="model-spec"><summary>高级操作：全量保存、重置与模型工具</summary>
+    <p class="foot group-note">全量保存是旧流程，会同时提交四组表单（包括未应用的草稿），并更新工作台默认。下方的「重新随机初始化」不提交表单，仅重置当前实验。</p>
+    <label id="reset-opt" hidden><input type="checkbox" id="use-default-shape"> 全量保存时，改用模型组结构重置当前已有模型（丢弃权重和进度）</label>
+    <div class="actions"><button class="btn" id="save-model" disabled>全量保存（旧流程）</button><button class="btn" id="reinitialize" title="仅重置所选实验，使用已保存的结构和配置，不启动训练" disabled>重新随机初始化</button><button type="button" class="btn" id="upgrade-split" hidden>升级为出牌/弃牌独立评分</button> <button type="button" class="btn" id="new-prior" hidden>按表单新建先验模型实验</button></div></details>
     <details class="model-spec" id="transfer-box"><summary>用此模型训练其他牌组 →</summary><p class="foot">来源是上面选中的已保存实验。复制权重、模型结构和已保存的配方；目标局数从 0 开始，不复制成绩或轨迹。</p>
     <div class="fields"><label>来源版本<select id="transfer-version"><option value="latest">最近模型</option><option value="best">验证最佳</option></select></label><label>目标牌组<select id="transfer-back"></select></label><label>目标注色<select id="transfer-stake"></select></label><label>目标实验名<input id="transfer-slot" title="例如：黑牌组_基础版" value="main" maxlength="32"></label><button class="btn" id="transfer" disabled>复制并切换到目标</button></div></details>
-    <details><summary>查看磁盘位置</summary><p class="foot" id="save-path"></p></details><div class="file-actions"><details><summary>可选：另存副本</summary><button class="text-btn" id="fork">另存独立分支</button></details><button class="text-btn" id="best">↓ 验证最佳</button><button class="text-btn" id="export">↓ 导出检查点</button><button class="text-btn" id="import">↑ 载入检查点</button><input type="file" accept=".json" id="file" hidden></div>
+    <details><summary>查看磁盘位置</summary><p class="foot" id="save-path"></p></details><div class="file-actions"><details><summary>可选：另存副本（旧流程）</summary><p class="foot">分支使用完整表单，并将表单设置保存为工作台默认。</p><button class="text-btn" id="fork" disabled>另存独立分支</button></details><button class="text-btn" id="best" disabled>↓ 验证最佳</button><button class="text-btn" id="export" disabled>↓ 导出检查点</button><button class="text-btn" id="import" disabled>↑ 载入检查点</button><input type="file" accept=".json" id="file" hidden></div>
   </section>
   <details class="panel" id="input-inspector"><summary>核对模型输入 · 玩家视图</summary><p class="foot">逐项查看进入注意力编码器的对象。开局示例只在内存中发牌；轨迹快照则来自所选训练或验证局的最后决策前。</p><div class="actions"><button class="btn" id="preview-input">查看当前牌组开局示例</button><button class="btn" id="trace-input">查看所选轨迹快照</button></div><p id="input-source" class="foot"></p><div id="input-rows"></div></details>
-  <div class="dual reward-dual"><section class="panel"><div class="panel-head"><div><h2>奖励配方</h2><p>想练哪段，就把额度分给对应的底注和盲型；每局仍打到通关或出局。</p></div></div>
+  <div class="dual reward-dual"><section class="panel"><div class="panel-head"><div><h2>奖励配方</h2><p>想练哪段，就把额度分给对应的底注和盲型；配方不改变对局的结束条件。</p></div></div>
+    <p id="reward-legacy" class="foot" hidden></p>
     <fieldset id="reward-fields" disabled><legend class="sr">按底注分配奖励</legend>
       <div class="form-grid"><label>整局通关总奖励<input id="win_total" type="number" min="0" max="500" step="any" required></label><label>筹码引导比例（%）<input id="chip_share" type="number" min="0" max="100" step="any" required></label></div>
       <table class="reward-table"><caption class="sr">按底注预发额度</caption><thead><tr><th scope="col">底注</th><th scope="col">小盲</th><th scope="col">大盲</th><th scope="col">Boss</th></tr></thead><tbody id="ante-rewards"></tbody></table>
@@ -72,10 +87,9 @@
         <p id="loss-discard-note" class="foot">仅出局时结算一次，不占预发额度。填 0 不扣分。</p>
       </div></fieldset>
       <p id="reward-error" class="foot" role="status" hidden></p>
-      <div class="actions"><button type="button" class="btn" id="default-cfg">填入出厂配方</button></div>
+      <div class="actions"><button type="button" class="btn" id="apply-reward" disabled>应用奖励配方</button><button type="button" class="btn" id="default-cfg">填入出厂配方</button><span class="foot" id="reward-note"></span></div>
     </fieldset>
-    <p class="foot reward-rule">引导比例只决定每盲额度中多少按新增达标比例发放，100% 封顶；过盲补齐该盲额度。跳过不奖不扣；出局保留已领的进度和过盲奖励，弃牌惩罚另算。真正击败底注 8 Boss 才补到通关总奖。上下箭头按当前小数末位调整数值。</p>
-    <p id="reward-legacy" class="foot" hidden>此实验仍保存旧配方。应用新配方会保留权重与历史，并从新阶段统计奖励。</p></section>
+    <p class="foot reward-rule">引导比例只决定每盲额度中多少按新增达标比例发放，100% 封顶；过盲补齐该盲额度。跳过不奖不扣；出局保留已领的进度和过盲奖励，弃牌惩罚另算。真正击败底注 8 Boss 才补到通关总奖。上下箭头按当前小数末位调整数值。</p></section>
     <section class="panel"><div class="panel-head"><h2>上一局奖励</h2></div><div id="bill" class="bill"></div><hr><div class="fields"><label>配方预览（示例）<select id="reward-example"></select></label></div><p id="preview-bill" aria-live="polite"></p></section></div>
   <section class="panel"><div class="panel-head"><div><h2>长期训练与验证趋势</h2><p>横轴最多显示最近 5,000 个训练局。训练每满 100 局显示一个均值，配置改变处断线；验证仍按实际验证点显示。</p></div><strong class="stat" id="train-total"></strong></div>
     <div class="fields"><label>指标<select id="metric"><option value="reward">平均总奖励</option><option value="advance">平均推进底注数（从 0 计）</option><option value="ante">平均到达底注（从 1 计）</option></select></label><label>纵轴<select id="trend-axis"><option value="auto">随数据缩放</option><option value="zero">从零开始</option></select></label></div><p class="foot">每局从底注 1 开始。想看同一底注内的进步，请看总奖励；指向图上的点可查看具体局数、底注和奖励。</p>
@@ -83,8 +97,80 @@
     <details id="recent-chart"><summary>查看最近 80 局训练</summary><div id="recent-info" class="foot"></div><canvas id="recent-plot" height="130" aria-label="最近训练局"></canvas></details></section>
   <section class="panel"><div class="panel-head"><div><h2>最近对局轨迹</h2><p>最近 8 局训练、最近一次完整验证的前 8 个种子；每局保留最后 96 步。</p></div></div><div class="fields"><label>来源<select id="trace-source"><option value="train">训练</option><option value="valid">固定验证</option></select></label><label>对局<select id="sim-seed"></select></label></div><p id="trace-info" class="foot"></p><div id="sim-replay" hidden><div class="transport"><button class="btn" id="sim-play">▶ 慢放</button><input id="sim-seek" aria-label="动作进度" type="range" min="0" value="0"><output id="sim-step"></output></div><div id="sim-frame" class="frame"></div></div></section>
   <section class="panel"><div class="panel-head"><div><h2>固定验证集</h2><p>同牌组、同注色使用相同的留出种子；最佳按验证胜率、平均到达底注依次比较。</p></div></div>
-    <div class="fields"><label>每多少训练局验证<input id="every" type="number" min="0" max="10000" step="1"></label><label>验证种子数<input id="size" type="number" min="1" max="64" step="1"></label></div><small>出厂间隔为 500 局；以你上次生效的设置为准。设为 0 时只手动验证。</small><div id="val-history" class="val-history"></div>
+    <fieldset id="validation-fields" disabled><legend class="sr">固定验证设置</legend><div class="fields"><label>每多少训练局验证<input id="every" type="number" min="0" max="10000" step="1" required></label><label>验证种子数<input id="size" type="number" min="1" max="64" step="1" required></label></div><p class="foot group-note">间隔设为 0 时只手动验证。</p><p class="foot" id="validation-saved" hidden></p><div class="actions"><button class="btn" id="apply-validation" disabled>应用固定验证设置</button><span class="foot" id="validation-note"></span></div></fieldset><div id="val-history" class="val-history"></div>
 
+  </section>
+</section>
+<section id="bc" class="page pretrain" hidden>
+  <p class="intro">用已有对局中的实际动作做监督预训练，用固定种子实战检验模型。不采样真人对局，不改动正式 RL 实验；旧存档仍显示原有的离线留出指标。</p>
+  <section class="panel">
+    <div class="panel-head"><h2>行动克隆控制</h2><span class="status" id="bc-status" role="status">正在读取</span></div>
+    <div class="fields"><label>存档名<input id="bc-slot" list="bc-slots" value="main" maxlength="32" autocomplete="off"></label><datalist id="bc-slots"></datalist></div>
+    <p class="foot">输入新名称创建存档，或选取已有存档查看进度和续跑。同一模式内不覆盖同名存档。</p>
+    <fieldset class="model-spec" id="bc-settings" disabled><legend>新任务配置</legend><div class="fields">
+      <label>对局数据源<select name="source" required></select></label>
+      <label>每轮训练局数<input name="episodes" type="number" min="1" max="5000" step="1" value="2" required></label>
+      <label>轮数<input name="rounds" type="number" min="1" max="1000" step="1" value="1" required></label>
+      <label>批大小<input name="batch_size" type="number" min="1" max="64" step="1" value="16" required></label>
+      <label>学习率<input name="rate" type="number" min="0" step="any" value="0.0003" required></label>
+      <label>种子<input name="seed" type="number" min="0" step="1" value="67128" required></label>
+    </div>
+    <p class="foot">每轮训练局数不含留出；训练数据与固定实战验证分开。</p>
+    <p class="foot" id="bc-source-help" hidden>没有可用数据源。按 <code>BEHAVIOR_CLONE.md</code> 准备完整的对局数据目录 <code>runs/bc-data/train-*</code>；如本地已有 5k 源，识别后可直接选择，从 1 局试跑。</p>
+    <h3>固定实战验证</h3><div class="fields">
+      <label>自动验证间隔（局）<input name="verify_every" type="number" min="0" max="500000" step="1" value="100" required></label>
+      <label>每次验证局数<input name="verify_games" type="number" min="1" max="256" step="1" value="8" required></label>
+      <label>验证起始种子<input name="verify_seed" type="number" min="0" max="2147483647" step="1" value="800000" required></label>
+      <label>验证每局步数上限<input name="verify_cap" type="number" min="1" max="10000" step="1" value="1200" required></label>
+    </div><p class="foot">自动验证按累计训练局数触发，启用时结束也验证；设为 0 则只手动验证。</p>
+    <h3>存档与并行</h3><div class="fields">
+      <label>最新基座保存间隔（局）<input name="save_every" type="number" min="0" max="500000" step="1" value="500" required></label>
+      <label>行动克隆并行路数<input name="lanes" type="number" min="1" max="8" step="1" value="4" required></label>
+    </div><p class="foot">按累计训练局数定期保存 latest；设为 0 只关闭定期保存，暂停或结束仍会保存。并行路数只作用于行动克隆的训练批内计算和固定实战验证；1 为串行，不改变局数或同时运行的任务数。</p></fieldset>
+    <p id="bc-saved" class="foot pretrain-saved" hidden></p>
+    <p id="bc-legacy-note" class="foot pretrain-note" hidden>旧版任务：总对局数含留出；轮末计算离线验证交叉熵（CE）和准确率，按最低验证损失选最佳，不是实战胜率。仍按原配置在轮末保存和暂停。</p>
+    <p id="bc-best-rule" class="foot pretrain-note" hidden>固定实战验证以胜率选最佳基座（best）：首次即使 0 胜也可保存，之后仅胜率严格提高时更新，胜率相同不覆盖。</p>
+    <div class="pretrain-inheritance" id="bc-inherited" hidden><h3 id="bc-inherited-title"></h3><div id="bc-inherited-values"></div></div>
+    <p class="foot pretrain-note">行动克隆只继承已应用的新模型默认结构，不继承正式 RL 配置；学习率由本页指定。导出的基座使用出厂 RL 配方；载入正式实验后可按组覆盖。</p>
+    <div class="actions"><button class="btn primary" id="bc-start" disabled>新建并开始</button><button class="btn" id="bc-resume" disabled>按原配置续跑</button><button class="btn" id="bc-pause" disabled>局后暂停</button><button class="btn" id="bc-save" disabled>请求刷新 latest</button><button class="btn" id="bc-verify" disabled>立即固定验证</button><button class="btn" id="bc-base" disabled>↓ 下载最佳基座</button><button class="btn" id="bc-latest" disabled>↓ 下载最新基座</button></div>
+    <p class="foot pretrain-note">下载后到「训练实验」，选择与基座相同的牌组和注色（可查看 JSON 中的 <code>back</code> 和 <code>stake</code>），输入未用的实验名，再点「载入检查点」。</p>
+    <p class="pretrain-error" id="bc-error" role="alert" hidden></p>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>进度与每轮指标</h2><strong class="stat" title="最近最多 20 个已完成训练批次的有效决策数 ÷ 训练耗时，不含验证、扫描或存档">最近训练速度：<span id="bc-speed">—</span> 步/s</strong></div><p id="bc-progress" class="pretrain-progress">正在读取…</p>
+    <div class="matrix-wrap"><table class="matrix pretrain-history"><caption class="sr">行动克隆每轮指标</caption><thead><tr><th scope="col">轮次</th><th scope="col">训练损失</th><th scope="col">训练准确率</th><th scope="col" id="bc-legacy-loss" hidden>离线验证损失（CE）</th><th scope="col" id="bc-legacy-accuracy" hidden>离线验证准确率</th></tr></thead><tbody id="bc-history"></tbody></table></div>
+    <section id="bc-validation" hidden>
+      <div class="panel-head"><h2>固定实战验证</h2></div><p id="bc-best" class="pretrain-progress"></p>
+      <div class="matrix-wrap"><table class="matrix pretrain-history"><caption class="sr">行动克隆固定实战验证记录</caption><thead><tr><th scope="col">累计训练局数</th><th scope="col">胜局 / 验证局数</th><th scope="col">胜率</th><th scope="col">平均底注</th><th scope="col">平均奖励</th></tr></thead><tbody id="bc-validations"></tbody></table></div>
+    </section>
+  </section>
+</section>
+<section id="fixed" class="page pretrain" hidden>
+  <p class="intro">重复使用固定训练种子，另用不参与更新的固定留出种子验证并按平均奖励选择最佳。不计入正式 RL 的进度。</p>
+  <section class="panel">
+    <div class="panel-head"><h2>固定种子 RL 控制</h2><span class="status" id="fixed-status" role="status">正在读取</span></div>
+    <div class="fields"><label>存档名<input id="fixed-slot" list="fixed-slots" value="main" maxlength="32" autocomplete="off"></label><datalist id="fixed-slots"></datalist></div>
+    <p class="foot">输入新名称创建存档，或选取已有存档查看进度和续跑。同一模式内不覆盖同名存档。</p>
+    <fieldset class="model-spec" id="fixed-settings" disabled><legend>新任务配置</legend><div class="fields">
+      <label>牌组<select name="back" required></select></label>
+      <label>注色<select name="stake" required><option value="1">白注</option><option value="2">红注</option><option value="3">绿注</option><option value="4">黑注</option><option value="5">蓝注</option><option value="6">紫注</option><option value="7">橙注</option><option value="8">金注</option></select></label>
+      <label>种子<input name="seed" type="number" step="1" value="67128" required></label>
+      <label>每轮训练种子数<input name="train_size" type="number" min="1" max="1024" step="1" value="32" required></label>
+      <label>每轮验证种子数<input name="valid_size" type="number" min="1" max="256" step="1" value="16" required></label>
+      <label>轮数<input name="rounds" type="number" min="1" max="1000" step="1" value="10" required></label>
+      <label>学习率<input name="rate" type="number" min="0" step="any" value="0.0003" required></label>
+      <label>探索概率（0–1）<input name="epsilon" type="number" min="0" max="1" step="any" value="0.05" required></label>
+    </div></fieldset>
+    <p id="fixed-saved" class="foot pretrain-saved" hidden></p>
+    <div class="pretrain-inheritance" id="fixed-inherited" hidden><h3 id="fixed-inherited-title"></h3><div id="fixed-inherited-values"></div></div>
+    <p class="foot pretrain-note">新任务启动时读取已应用的工作台默认，不读取正式实验或本页以外的草稿；学习率由本页独立指定，首盲辅助关闭。预训练用本页的训练与留出种子数，不按正式实验的验证排程。导出基座携带配置快照，载入正式实验后可按组覆盖。</p>
+    <div class="actions"><button class="btn primary" id="fixed-start" disabled>新建并开始</button><button class="btn" id="fixed-resume" disabled>按原配置续跑</button><button class="btn" id="fixed-pause" disabled>局后暂停</button><button class="btn" id="fixed-base" disabled>↓ 下载最佳基座</button></div>
+    <p class="foot pretrain-note">下载后到「训练实验」，选择与本预训练相同的牌组和注色，输入未用的实验名，再点「载入检查点」选择下载的 JSON 文件。</p>
+    <p class="pretrain-error" id="fixed-error" role="alert" hidden></p>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>进度与每轮平均奖励</h2><strong class="stat" id="fixed-best"></strong></div><p id="fixed-progress" class="pretrain-progress">正在读取…</p>
+    <div class="matrix-wrap"><table class="matrix pretrain-history"><caption class="sr">固定种子 RL 每轮平均奖励</caption><thead><tr><th scope="col">轮次</th><th scope="col">训练平均奖励</th><th scope="col">验证平均奖励</th></tr></thead><tbody id="fixed-history"></tbody></table></div>
   </section>
 </section>
 <section id="replay" class="page" hidden>

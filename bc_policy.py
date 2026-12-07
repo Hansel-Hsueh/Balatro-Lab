@@ -10,27 +10,23 @@ from copy import deepcopy
 from dataclasses import dataclass
 from functools import cached_property, lru_cache
 from math import copysign, log1p
+from typing import NamedTuple
 
 import torch
 from torch import nn
 from torch.nn import functional as F
-from torch.nn.utils.rnn import pad_sequence
 
 from attention_spec import AttentionSpec
 from player_attention import (
-    AREAS, BC_HEAD, PlayerAttention, TARGET_SLOTS, encode, vocab,
+    AREAS, BC_HEAD, PlayerAttention, TARGET_SLOTS, _OP_INDEX, encode, play_symbol_ids,
 )
-from player_choice import families, joint_logits
-from player_preview import DRAW_FEATURES, PLAY_KINDS, PublicHints, hand_selection
+from player_choice import families, joint_family_logits, merge_families
+from player_kernels import hand_slots, ordered_slots, selected_sum
+from player_preview import DRAW_FEATURES, PublicHints, hand_selection
 
 
 BC_SPEC = AttentionSpec(3, 4, 64)
 _HAND = AREAS.index('hand')
-
-
-@lru_cache(1)
-def _play_symbols():
-    return tuple(vocab().get(kind, 1) if kind else 0 for kind in PLAY_KINDS)
 
 
 def _ranker(inputs, width, outputs=1):
@@ -38,6 +34,64 @@ def _ranker(inputs, width, outputs=1):
     nn.init.zeros_(result[-1].weight)
     nn.init.zeros_(result[-1].bias)
     return result
+
+
+def clone_resources(view):
+    target = next((b['score'] for b in view['blinds'].values() if b['status'] == 'CURRENT'), 0)
+    round_ = view['round']
+    money = view['money']
+    return (log1p(max(0, target - round_['chips'])), log1p(max(0, round_.get('hands_left', 0))),
+            log1p(max(0, round_.get('discards_left', 0))), copysign(log1p(abs(money)), money))
+
+
+class CloneFamily(NamedTuple):
+    kind: int
+    indices: list
+    selection: object = None  # HandSelection, for play/discard only
+    layout: tuple | None = None  # (operation IDs, absolute target pointers), for controls
+    features: object = None  # public play panel or draw odds
+    kinds: object = None  # public play kind IDs
+
+
+class EncodedDecision(NamedTuple):
+    cat: torch.Tensor
+    num: torch.Tensor
+    hand_start: int
+    hand_count: int
+    selecting: bool
+    resources: tuple
+    families: tuple
+    target: int
+
+
+def clone_families(actions, starts, hand_count, get_hints):
+    for kind, indices in families(actions):
+        candidates = actions if len(indices) == len(actions) else [actions[i] for i in indices]
+        if kind < 2:
+            selection = hand_selection(candidates, hand_count)
+            if kind == 0:
+                kinds, panel = get_hints().play_panel(selection)
+                yield CloneFamily(kind, indices, selection, features=panel, kinds=kinds)
+            else:
+                yield CloneFamily(kind, indices, selection, features=get_hints().discard_rows(selection))
+        else:
+            ids, pointers, _, _ = PlayerAttention.action_layout(starts, candidates)
+            yield CloneFamily(kind, indices, layout=(ids, pointers))
+
+
+def encode_decision(view, actions, target):
+    cat, num, refs = encode(view)
+    starts = PlayerAttention._area_starts(refs)
+    hand_count = len(view['hand'])
+
+    @lru_cache(1)
+    def hints():
+        return PublicHints(view)
+
+    parts = tuple(clone_families(actions, starts, hand_count, hints))
+    selecting = view['state'] == 'SELECTING_HAND'
+    resources = clone_resources(view) if selecting and len(parts) > 1 else (0.,)*4
+    return EncodedDecision(cat, num, starts[_HAND], hand_count, selecting, resources, parts, target)
 
 
 @dataclass
@@ -58,16 +112,7 @@ class CloneContext:
 
     @cached_property
     def resources(self):
-        target = next((b['score'] for b in self.view['blinds'].values()
-                       if b['status'] == 'CURRENT'), 0)
-        round_ = self.view['round']
-        money = self.view['money']
-        return (
-            log1p(max(0, target - round_['chips'])),
-            log1p(max(0, round_.get('hands_left', 0))),
-            log1p(max(0, round_.get('discards_left', 0))),
-            copysign(log1p(abs(money)), money),
-        )
+        return clone_resources(self.view)
 
 
 class BehaviorClone(PlayerAttention):
@@ -92,130 +137,138 @@ class BehaviorClone(PlayerAttention):
         self.discard_head = _ranker((TARGET_SLOTS + 3)*d + DRAW_FEATURES + 2, d)
         self.family_gate = _ranker(4*d + 4, d, 3)
 
-    def _encode_batch(self, inputs, padding):
-        # nn.Sequential cannot forward a key-padding mask to all its children.
-        for layer in self.attn:
-            inputs = layer(inputs, src_key_padding_mask=padding)
-        return self.final_norm(inputs)
-
-    def _attend_entities(self, x):
-        padding = torch.zeros((1, len(x)), dtype=torch.bool, device=x.device)
-        z = self._encode_batch(x.unsqueeze(0), padding)[0]
-        return torch.cat((z.new_zeros(1, self.spec.width), z)), z[:1]
+    def _encode_batch(self, inputs, mask):
+        return self.final_norm(super()._encode_batch(inputs, mask))
 
     def board_context_batch(self, views):
-        """Encode differently sized public observations in one attention batch."""
         views = list(views)
         if not views:
             raise ValueError('A behavior-cloning batch must contain at least one observation')
-        encoded = [encode(view) for view in views]
-        lengths = [len(cat) for cat, _, _ in encoded]
-        device, dtype = self.symbol.weight.device, self.symbol.weight.dtype
-        cat = pad_sequence([x[0] for x in encoded], batch_first=True).to(device)
-        num = pad_sequence([x[1] for x in encoded], batch_first=True).to(device=device, dtype=dtype)
-        batch, width = cat.shape[:2]
-        inputs = self._entity_inputs(cat.flatten(0, 1), num.flatten(0, 1))
-        inputs = inputs.reshape(batch, width, self.spec.width)
-        padding = (torch.arange(width, device=device)[None, :]
-                   >= torch.tensor(lengths, device=device)[:, None])
-        encoded_states = self._encode_batch(inputs, padding)
-        contexts = []
-        for i, (view, (_, _, refs), count) in enumerate(zip(views, encoded, lengths)):
-            z = encoded_states[i, :count]
-            table = torch.cat((z.new_zeros(1, self.spec.width), z))
-            contexts.append(CloneContext(table, z[:1], self._area_starts(refs), view))
-        return contexts
+        cats, nums, refs = zip(*(encode(v) for v in views))
+        states, _ = self._encoded_batch(zip(cats, nums))
+        return [CloneContext(*self._table(z), self._area_starts(r), v)
+                for z, r, v in zip(states, refs, views)]
 
     def board_context(self, view):
-        return self.board_context_batch([view])[0]
+        return CloneContext(*self._encoded_context(*encode(view)), view)
 
-    def _candidate_hidden(self, ctx, actions, family):
-        """Factor the first affine layer so targets are projected before gathering."""
+    def _rankers(self):
+        return self.head, self.discard_head, self.other_head
+
+    def _projections(self, present):
         d = self.spec.width
-        head = (self.head, self.discard_head, self.other_head)[family]
-        lin = head[0]
+        projected = {}
+        for f in present:
+            w = self._rankers()[f][0].weight
+            op = self.ops.weight[_OP_INDEX['PlayHand' if f == 0 else 'Discard']] if f < 2 else self.ops.weight
+            symbols = None
+            if f == 0:
+                symbols = self.symbol(play_symbol_ids().to(w.device))
+                col = (TARGET_SLOTS + 3)*d + 2
+                symbols = F.linear(symbols, w[:, col:col+d])
+            projected[f] = F.linear(op, w[:, d:2*d]), symbols
+        return projected
+
+    def _candidate_affine(self, table, board, hand, part, projections):
+        d = self.spec.width
+        family = part.kind
+        lin = self._rankers()[family][0]
         w = lin.weight
-        table = ctx.table
-        ids, pointers, _, size = self.action_layout(ctx.starts, actions)
-        ids = ids.to(device=table.device)
-        pointers = pointers.to(device=table.device)
-        size = size.to(device=table.device, dtype=table.dtype)
-        k = pointers.size(1)
+        op, symbols = projections[family]
+        base_size = (2 + TARGET_SLOTS)*d
+        base = F.linear(board, w[:, :d], lin.bias)
+        if family == 2:
+            ids, pointers = part.layout
+            ids, pointers = ids.to(table.device), pointers.to(table.device)
+            k = pointers.size(1)
+            if k > TARGET_SLOTS:
+                raise ValueError('候选动作目标数超过有序输入槽位')
+            size = pointers.count_nonzero(dim=1).unsqueeze(1).div(5).to(table.dtype)
+            return base + F.embedding(ids, op) + ordered_slots(table, pointers, w[:, 2*d:(2+k)*d]) + size*w[:, base_size]
+
+        selection = part.selection
+        k = selection.slots.shape[1]
         if k > TARGET_SLOTS:
             raise ValueError('候选动作目标数超过有序输入槽位')
-        rows = table.size(0)
-        slot_w = w[:, 2*d:(2+k)*d].reshape(d, k, d).transpose(0, 1).reshape(k*d, d)
-        slots = F.linear(table, slot_w).reshape(rows, k, d).transpose(0, 1).reshape(k*rows, d)
-        shifted = pointers + torch.arange(k, device=table.device)*rows
-        base_size = (2 + TARGET_SLOTS)*d
-        hidden = (F.linear(ctx.board, w[:, :d], lin.bias)
-                  + F.embedding(ids, F.linear(self.ops.weight, w[:, d:2*d]))
-                  + F.embedding(shifted, slots).sum(1)
-                  + size*w[:, base_size])
-        if family < 2:
-            hand = ctx.hand
-            selection = hand_selection(actions, len(hand))
-            selected_slots = torch.as_tensor(selection.slots, device=table.device)
-            held_count = len(hand) - torch.as_tensor(
-                selection.sizes, device=table.device, dtype=table.dtype,
-            ).unsqueeze(1)
-            extra = base_size + 1
-            held_projection = F.linear(hand, w[:, extra:extra+d])
-            selected = F.embedding(selected_slots, F.pad(held_projection, (0, 0, 1, 0))).sum(1)
-            held = (held_projection.sum(0) - selected) / held_count.clamp_min(1)
-            held = held.masked_fill(held_count == 0, 0)
-            hidden = hidden + held + (held_count/5)*w[:, extra+d]
-            extra += d + 1
-            if family == 0:
-                kinds, panel = ctx.hints.play_panel(selection)
-                symbols = self.symbol(torch.tensor(_play_symbols(), device=table.device))
-                kind_projection = F.linear(symbols, w[:, extra:extra+d])
-                hidden = hidden + kind_projection[torch.as_tensor(kinds, device=table.device)]
-                features = torch.as_tensor(panel, device=table.device, dtype=table.dtype)
-                hidden = hidden + F.linear(features, w[:, extra+d:])
-            else:
-                features = torch.as_tensor(ctx.hints.discard_rows(selection),
-                                           device=table.device, dtype=table.dtype)
-                hidden = hidden + F.linear(features, w[:, extra:])
-        return head[1](hidden)
+        count = torch.as_tensor(selection.sizes, device=table.device).unsqueeze(1)
+        hidden = (base + op + hand_slots(hand, selection, w[:, 2*d:(2+k)*d])
+                  + count.div(5).to(table.dtype)*w[:, base_size])
+        held_count = len(hand) - count.to(table.dtype)
+        extra = base_size + 1
+        held_projection = F.linear(hand, w[:, extra:extra+d])
+        held = (held_projection.sum(0) - selected_sum(held_projection, selection)) / held_count.clamp_min(1)
+        hidden = hidden + held.masked_fill(held_count == 0, 0) + (held_count/5)*w[:, extra+d]
+        extra += d + 1
+        if family == 0:
+            hidden = hidden + symbols[torch.as_tensor(part.kinds, device=table.device, dtype=torch.long)]
+            extra += d
+        features = torch.as_tensor(part.features, device=table.device, dtype=table.dtype)
+        return hidden + F.linear(features, w[:, extra:])
 
-    def decision_scores(self, ctx, actions, selecting):
+    def _proposals(self, board, resources, groups, hidden, scores):
+        proposals = [board.new_zeros(self.spec.width) for _ in range(3)]
+        for (kind, _), h, v in zip(groups, hidden, scores):
+            proposals[kind] = v.softmax(0) @ h
+        return torch.cat((board[0], *proposals, board.new_tensor(resources)))
+
+    def family_scores(self, ctx, actions, selecting):
         if not actions:
             raise ValueError('A behavior-cloning decision must have at least one candidate')
-        groups = families(actions)
-        compare = selecting and len(groups) > 1
-        heads = (self.head, self.discard_head, self.other_head)
-        proposals = [ctx.board.new_zeros(self.spec.width) for _ in range(3)]
-        scores, rows = [], []
-        for family, indices in groups:
-            hidden = self._candidate_hidden(ctx, [actions[i] for i in indices], family)
-            values = heads[family][2](hidden).squeeze(-1)
-            # Full BC gradients can train the shared encoder through the gate.
-            if compare:
-                proposals[family] = values.softmax(0) @ hidden
-            scores.append(values)
-            rows.extend(indices)
-        flat = torch.cat(scores)
-        raw = torch.empty_like(flat).index_copy(
-            0, torch.tensor(rows, device=flat.device), flat,
-        )
-        gate = self.family_gate(torch.cat((ctx.board[0], *proposals,
-                                          ctx.board.new_tensor(ctx.resources)))) if compare else None
-        return raw, gate, groups
+        parts = tuple(clone_families(actions, ctx.starts, len(ctx.view['hand']), lambda: ctx.hints))
+        projections = self._projections(p.kind for p in parts)
+        groups = [(p.kind, p.indices) for p in parts]
+        heads = self._rankers()
+        hidden = [heads[p.kind][1](self._candidate_affine(ctx.table, ctx.board, ctx.hand, p, projections))
+                  for p in parts]
+        scores = [heads[p.kind][2](h).squeeze(-1) for p, h in zip(parts, hidden)]
+        gate = self.family_gate(self._proposals(ctx.board, ctx.resources, groups, hidden, scores)) if selecting and len(groups) > 1 else None
+        return scores, gate, groups
+
+    def decision_scores(self, ctx, actions, selecting):
+        scores, gate, groups = self.family_scores(ctx, actions, selecting)
+        return merge_families(scores, groups), gate, groups
+
+    def encoded_scores(self, batch):
+        """Score precomputed public inputs, without building flat joint logits."""
+        states, _ = self._encoded_batch((s.cat, s.num) for s in batch)
+        projections = self._projections(sorted({p.kind for s in batch for p in s.families}))
+        parts = [[] for _ in range(3)]
+        for i, (s, z) in enumerate(zip(batch, states)):
+            table, board = self._table(z)
+            hand = table[s.hand_start:s.hand_start+s.hand_count]
+            for p in s.families:
+                affine = self._candidate_affine(table, board, hand, p, projections)
+                parts[p.kind].append((i, affine))
+        hidden, scores = [{} for _ in batch], [{} for _ in batch]
+        for f, (head, rows) in enumerate(zip(self._rankers(), parts)):
+            if not rows:
+                continue
+            ix, affine = zip(*rows)
+            sizes = [len(h) for h in affine]
+            h = head[1](torch.cat(affine) if len(affine) > 1 else affine[0])
+            v = head[2](h).squeeze(-1)
+            for i, act, logits in zip(ix, h.split(sizes), v.split(sizes)):
+                hidden[i][f], scores[i][f] = act, logits
+        groups = [[(p.kind, p.indices) for p in s.families] for s in batch]
+        values = [[vs[f] for f, _ in gs] for vs, gs in zip(scores, groups)]
+        gates = [None] * len(batch)
+        compare = [i for i, s in enumerate(batch) if s.selecting and len(groups[i]) > 1]
+        if compare:
+            x = torch.stack([self._proposals(states[i][:1], batch[i].resources, groups[i],
+                                            [hidden[i][f] for f, _ in groups[i]], values[i]) for i in compare])
+            for i, gate in zip(compare, self.family_gate(x)):
+                gates[i] = gate
+        return list(zip(values, gates, groups))
 
     def forward_batch(self, views, actions_batch):
         """One joint-logit vector per observation; CE targets are executed actions."""
         views, actions_batch = list(views), list(actions_batch)
         if len(views) != len(actions_batch):
             raise ValueError('Observations and candidate batches must have the same length')
-        if any(not actions for actions in actions_batch):
+        if not views or any(not actions for actions in actions_batch):
             raise ValueError('Every observation must have at least one candidate')
-        contexts = self.board_context_batch(views)
-        result = []
-        for ctx, actions in zip(contexts, actions_batch):
-            raw, gate, groups = self.decision_scores(ctx, actions, ctx.view['state'] == 'SELECTING_HAND')
-            result.append(joint_logits(raw, gate, groups))
-        return result
+        encoded = [encode_decision(v, a, -1) for v, a in zip(views, actions_batch)]
+        return [joint_family_logits(*result) for result in self.encoded_scores(encoded)]
 
     def order_priority(self, ctx, move, n):
         raise RuntimeError('Behavior-clone trajectories do not supervise a hand-order policy')

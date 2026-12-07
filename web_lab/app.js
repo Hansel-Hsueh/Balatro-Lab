@@ -4,12 +4,19 @@ const token = document.querySelector('meta[name="lab-token"]').content;
 const stakes = ['白','红','绿','黑','蓝','紫','橙','金'];
 const hues = ['#e0e4d7','#d7756b','#7cb68a','#55615b','#7caeda','#ad89ce','#dfa267','#d7bf72'];
 const coords = [[0,0],[0,2],[1,2],[2,2],[3,2],[0,3],[3,0],[6,2],[3,3],[1,3],[3,4],[4,3],[2,4],[4,2],[2,3]];
-const pageNames = {overview:'训练总览',experiment:'训练实验',replay:'对局回放'};
-const cfgKeys=['rate','every','size'];
+const pageNames = {overview:'训练总览',experiment:'训练实验',replay:'对局回放',bc:'行动克隆',fixed:'固定种子 RL'};
+const isPretrain = p => p==='bc'||p==='fixed';
+const rlKeys=['gamma','entropy_coef','step_cap','sample_steps'];
+const trainingFields={rate:'rate',gamma:'gamma',entropy_coef:'entropy_coef',step_cap:'step_cap',sample_steps:'sample_steps',count:'batch-size',opening_samples:'opening-samples'};
+const validationFields={every:'every',size:'size'};
+const groupNames={model:'模型结构',training:'训练参数',reward:'奖励配方',validation:'固定验证设置'};
+const dirtyGroups=new Set();
+const legacyPretrainSpec={layers:3,heads:4,width:64};
+const factoryReward={win_total:1,chip_share:.25,loss_discard_penalty:0,ante_rewards:Array.from({length:8},(_,i)=>i?[0,0,0]:[.1,.2,.7])};
 const rewardKinds=['小盲','大盲','Boss'];
 const rewardRows=Array.from({length:8},(_,i)=>rewardKinds.map((_,j)=>`ante-reward-${i+1}-${j}`));
-let formRevision=null, threadsDirty=false, threadsBusy=false;
-let state, page='overview', detailDeck, exp, expKey='', selectionFilled=false, editing=false, expBusy=false;
+let threadsDirty=false, threadsBusy=false;
+let state, page='overview', detailDeck, exp, expKey='', selectionFilled=false, expBusy=false;
 let liveStatus=null,liveSeq=0,plotKey='',workerNotice='',firstExperiment=true;
 const put=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value};
 let frames=[], playTimer=0, replayVersion=0, simTimer=0, lastSnapshot='', requestVersion=0;
@@ -31,12 +38,22 @@ function backSprite(id){
   s.setAttribute('aria-hidden','true');s.style.backgroundPosition=(100*x/6)+'% '+(100*y/4)+'%';return s;
 }
 function go(p){
-  if(!pageNames[p])p='experiment'; page=p;
+  if(!Object.hasOwn(pageNames,p))p='experiment';
+  const previousPage=page,fromPretrain=isPretrain(previousPage);page=p;
   document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!==p);
   document.querySelectorAll('.nav').forEach(b=>{b.classList.toggle('current',b.dataset.page===p);if(b.dataset.page===p)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   $('page-title').textContent=$('crumb').textContent=pageNames[p];
   stopNative();stopSim();if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);
-  
+  $('manual').hidden=isPretrain(p);
+  if(isPretrain(p)){
+    clearTimeout(pollTimer);
+    if(p==='bc'&&previousPage!==p){
+      ++pretrainRev;pretrainViews.bc.data=null;pretrainViews.bc.requestError='';renderPretrain(p);
+    }
+    wakePretrain();
+    return;
+  }
+  if(fromPretrain){clearTimeout(pretrainTimer);lastSnapshot='';poll()}
   if(p==='experiment'&&state){wakeLive()}
   if(p==='experiment'&&state)refreshExp().catch(e=>msg(e.message));
   if(p==='replay'&&state&&!frames.length)loadReplay().catch(e=>msg(e.message));
@@ -81,7 +98,7 @@ function renderState(){
     :'蓝注 '+blueDone+'/15 · 紫注 '+purpleDone+'/15 · '+(steps?'还差 '+steps+' 次逐注首胜':'全牌组紫注已通关');
   $('stamp').textContent='最近核验　'+state.verified.slice(0,19).replace('T',' ')+'　·　存档 0'+state.slot;
   const count=state.lanes.filter(l=>l.alive).length;
-  if(page!=='experiment'||!liveStatus)$('live').replaceChildren(el('i'),document.createTextNode(state.paused?'原生挑战已暂停':count?'训练中':state.watching?'监控中':'待机'));
+  if(!isPretrain(page)&&(page!=='experiment'||!liveStatus))$('live').replaceChildren(el('i'),document.createTextNode(state.paused?'原生挑战已暂停':count?'训练中':state.watching?'监控中':'待机'));
   $('lane-count').textContent=count+' / '+state.lanes.length+' 已启动';
   $('lanes').replaceChildren(...state.lanes.map(l=>{const r=el('div','lane'),s=el('span');
     s.append(el('i','small-dot'+(l.alive?' filled':'')),document.createTextNode(l.title));
@@ -110,9 +127,11 @@ async function refresh(){
   if(serial!==lastSnapshot){lastSnapshot=serial;renderState()}
 }
 function selected(job){return job?.back===$('exp-deck').value&&job.stake===+$('exp-stake').value&&job.slot===$('exp-slot').value}
-function selectJob(job){$('exp-deck').value=job.back;$('exp-stake').value=job.stake;$('exp-slot').value=job.slot;editing=false}
+function selectJob(job){$('exp-deck').value=job.back;$('exp-stake').value=job.stake;$('exp-slot').value=job.slot}
 function renderLive(s){
+  const controlsChanged=liveStatus?.active!==s.active||liveStatus?.pausing!==s.pausing;
   liveStatus=s;const {active,job,pausing,pulse:p}=s,valid=job.mode==='validate'||p?.phase==='validate',pre=p?.phase==='pretrain',thisJob=selected(job);
+  if(controlsChanged)updateForms();
   const rate=active&&p?.speed,phase=pausing?'暂停中':pre?'首盲出牌预训练':valid?'验证中':job.mode==='continuous'?'连续训练':'批次训练';
   put('exp-status',active?titleOf(job.back,job.stake)+' · '+job.slot+' · '+phase:exp?.error?'实验出错':'就绪');
   if(page==='experiment'&&$('live').textContent!==(active?phase:'待机'))$('live').replaceChildren(el('i'),document.createTextNode(active?phase:'待机'));
@@ -155,56 +174,81 @@ function updateThreadsForm(){
 }
 function expQuery(){return '?back='+encodeURIComponent($('exp-deck').value)+'&stake='+$('exp-stake').value+'&slot='+encodeURIComponent($('exp-slot').value)}
 const modelKeys=['layers','heads','width'],modelSizes=new Map();
+const modelPresets={light:{layers:1,heads:4,width:32},standard:legacyPretrainSpec};
 let sizeVersion=0;
+function currentExp(){return exp&&expKey===expQuery()}
 function readSpec(){return Object.fromEntries(modelKeys.map(k=>[k,$('model-'+k).valueAsNumber]))}
 function writeSpec(s){for(const k of modelKeys)$('model-'+k).value=s[k]}
 function specKey(s){return modelKeys.map(k=>s[k]).join('/')}
-async function updateModelForm(){
-  if(!exp)return;
-  const req=++sizeVersion,s=readSpec(),key=specKey(s),saved=specKey(exp.checkpoint.model_spec);
-  const busy=exp.active||expBusy,changed=key!==saved,lockedMismatch=changed&&exp.model_locked;
+function matchingPreset(s){return Object.keys(modelPresets).find(k=>specKey(modelPresets[k])===specKey(s))||'custom'}
+function modelProblem(s=readSpec()){
+  const invalid=modelKeys.find(k=>!Number.isInteger(s[k])||!$('model-'+k).validity.valid);
+  return invalid?'请输入范围内的整数：'+({layers:'层数',heads:'头数',width:'宽度'}[invalid])+'。':s.width%s.heads?'宽度必须能被头数整除。':'';
+}
+function numericProblem(fields){
+  for(const id of Object.values(fields)){
+    const f=$(id);
+    if(!Number.isFinite(f.valueAsNumber)||!f.validity.valid||(id==='rate'&&f.valueAsNumber<=0)){
+      if(id==='rate')return '学习率须为有限正数。';
+      return f.labels[0].textContent.trim()+'须为 '+f.min+'–'+f.max+(f.step==='1'?' 的整数':' 的数值')+'。';
+    }
+  }
+  return '';
+}
+function groupProblem(group){
+  if(group==='model')return modelProblem();
+  if(group==='training')return numericProblem(trainingFields);
+  if(group==='validation')return numericProblem(validationFields);
+  return previewBill();
+}
+function updateForms(){
+  const ready=!!currentExp(),status=liveStatus??exp,active=!!status?.active,blocked=!ready||expBusy||active;
+  for(const id of ['exp-deck','exp-stake','exp-slot'])$(id).disabled=expBusy;
+  for(const group of Object.keys(groupNames))$(group+'-fields').disabled=blocked||(group==='reward'&&!rewardSupported());
+  const prior=exp?.action_head==='public-prior/1',clone=exp?.action_head==='behavior-clone/1';
+  $('legacy-opening').hidden=prior||clone;$('mastery-note').hidden=!prior;$('clone-note').hidden=!clone;
+  $('loss-discard-field').disabled=!lossPenaltySupported();
+  const cp=ready?exp.checkpoint:null;
+  const changed=cp&&specKey(readSpec())!==specKey(cp.model_spec),lockedMismatch=changed&&exp.model_locked;
   $('reset-opt').hidden=!lockedMismatch;
   if(!lockedMismatch)$('use-default-shape').checked=false;
-  $('use-default-shape').disabled=busy;
-  const reset=lockedMismatch&&$('use-default-shape').checked;
-  const invalid=modelKeys.find(k=>!Number.isInteger(s[k])||!$('model-'+k).validity.valid);
-  const budget=$('opening-samples'),budgetSupported=Number.isInteger(exp.defaults?.config?.opening_samples);
-  const prior=exp.action_head==='public-prior/1',clone=exp.action_head==='behavior-clone/1';
-  $('legacy-opening').hidden=prior||clone;$('mastery-note').hidden=!prior;
-  $('clone-note').hidden=!clone;
-  const invalidBudget=!prior&&!clone&&budgetSupported&&$('opening-assist').checked&&!budget.validity.valid;
-  $('reward-fields').disabled=busy||!rewardSupported();
-  const hasPenalty=lossPenaltySupported();
-  $('loss-discard-field').disabled=!hasPenalty;
-  put('loss-discard-note',hasPenalty?'仅出局时结算一次，不占预发额度。填 0 不扣分。':'请局后暂停并重启工作台，以启用此设置。');
-  $('reward-legacy').hidden=!rewardSupported()||Array.isArray(exp.checkpoint.config.ante_rewards);
-  const rewardError=previewBill();
-  budget.disabled=busy||!budgetSupported||prior||clone;
-  const reason=invalid?'请输入范围内的整数：'+({layers:'层数',heads:'头数',width:'宽度'}[invalid])+'。':s.width%s.heads?'宽度必须能被头数整除。':'';
-  const problem=reason||(invalidBudget?'预训练预算须为 1–100,000 手的整数。':rewardError);
-  for(const k of modelKeys)$('model-'+k).disabled=busy;
-  for(const k of ['train-batch','train-run','evaluate','save-model'])$(k).disabled=busy||!!problem;
-  $('opening-assist').disabled=busy||prior||clone;
-  $('new-prior').hidden=!exp.supports_public_prior;$('new-prior').disabled=busy||!!problem;
-  $('reinitialize').disabled=busy;
-  $('fork').disabled=busy||!!problem;$('import').disabled=busy;
-  $('transfer').disabled=busy||!exp.has_network;
-  $('transfer-version').options[1].disabled=!exp.best;
-  if(!exp.best)$('transfer-version').value='latest';
-  $('fork').textContent=changed&&(!exp.model_locked||reset)?'新结构另存为实验（从零开始）':'另存独立分支';
-  $('model-note').textContent=problem||(busy?'有任务运行时不能覆盖设置；请先局后暂停。':reset?'已选择重置本模型，提交时会再次确认。':lockedMismatch?'当前模型 '+saved+' 与默认结构不同。继续或验证会沿用当前权重和结构；上方设置仍是新模型默认值。':'修改生效后，将作为其他实验和下次打开时的默认配置。');
-  const kind=changed?(exp.default_action_head||'ordered-targets/1'):exp.action_head;
-  $('upgrade-split').hidden=!exp.can_upgrade_split;$('upgrade-split').disabled=busy;
-  $('model-dims').textContent=reason?'':'每头 '+(s.width/s.heads)+' 维 · 前馈宽度 '+(2*s.width)+' · '+({'first-mean/1':'旧版首张/平均动作头','ordered-targets/1':'有序目标 · 共享动作头','split-play-discard/1':'出牌/弃牌独立评分 · 动作内手牌调序','public-prior/1':'公开牌型提示 · 局部估分监督 · 出弃牌专用注意力','behavior-clone/1':'行为克隆 · 公开牌型与留手摘要 · 无手牌排序'}[kind]||'动作头');
-  if(reason){$('model-size').textContent='无效结构';return}
-  const sizeKey=kind+'/'+key;
-  let count=changed?modelSizes.get(sizeKey):exp.parameters;
-  if(count===undefined){
-    $('model-size').textContent='计算参数量…';
-    try{count=(await api('/api/model-size?'+new URLSearchParams({...s,head:kind,prior:kind==='public-prior/1'?'1':'0'}))).parameters;modelSizes.set(sizeKey,count)}
-    catch(e){if(req===sizeVersion)$('model-size').textContent=e.message;return}
+  $('use-default-shape').disabled=blocked;
+  let problem=false;
+  for(const group of Object.keys(groupNames)){
+    const error=ready?groupProblem(group):'';
+    problem ||= !!error;
+    $('apply-'+group).disabled=blocked||!!error;
+    const hint=dirtyGroups.has(group)?'有未应用的草稿。':group==='model'?'只更新工作台的新模型默认。':group==='reward'&&!Array.isArray(cp?.config.ante_rewards)?'应用此组才会切换奖励规则。':'应用后更新当前实验及本组工作台默认。';
+    put(group+'-note',!ready?'等待载入所选实验。':active?'有任务运行，请先局后暂停。':error||hint);
   }
-  if(req===sizeVersion)$('model-size').textContent=fmt(count)+' 个可训练参数'
+  for(const id of ['train-batch','train-run','evaluate','reinitialize','import'])$(id).disabled=blocked;
+  $('train-pause').disabled=!active||expBusy||!!status?.pausing;
+  for(const group of ['training','validation'])$(group+'-saved').hidden=!ready||!dirtyGroups.has(group);
+  for(const id of ['save-model','new-prior','fork'])$(id).disabled=blocked||problem;
+  $('new-prior').hidden=!exp?.supports_public_prior;
+  $('upgrade-split').hidden=!exp?.can_upgrade_split;$('upgrade-split').disabled=blocked;
+  $('transfer').disabled=blocked||!exp?.has_network;
+  $('transfer-version').options[1].disabled=!ready||!exp.best;
+  if(!ready||!exp.best)$('transfer-version').value='latest';
+  $('fork').textContent=changed&&(!exp.model_locked||$('use-default-shape').checked)?'新结构另存为实验（从零开始）':'另存独立分支';
+  $('best').disabled=!ready||!exp.best;$('export').disabled=!ready;
+  $('train-batch').textContent='训练 '+(ready?appliedCount(exp):'—')+' 局';
+}
+async function updateModelPreview(){
+  const req=++sizeVersion;
+  if(!currentExp()){put('model-size','等待读取');put('model-dims','');return}
+  const s=readSpec(),reason=modelProblem(s),key=specKey(s),cp=exp.checkpoint;
+  const kind='split-play-discard/1';
+  put('model-dims',reason?'':'每头 '+(s.width/s.heads)+' 维 · 前馈宽度 '+(2*s.width)+' · 出牌/弃牌独立评分');
+  if(reason){put('model-size','无效结构');return}
+  const sizeKey=kind+'/'+key;
+  let count=kind===exp.action_head&&key===specKey(cp.model_spec)?exp.parameters:modelSizes.get(sizeKey);
+  if(count===undefined){
+    put('model-size','计算参数量…');
+    try{count=(await api('/api/model-size?'+new URLSearchParams({...s,head:kind}))).parameters;modelSizes.set(sizeKey,count)}
+    catch(e){if(req===sizeVersion)put('model-size',e.message);return}
+  }
+  if(req===sizeVersion)put('model-size',fmt(count)+' 个可训练参数');
 }
 function rewardSupported(){return Array.isArray(exp?.defaults?.config?.ante_rewards)}
 function lossPenaltySupported(){return rewardSupported()&&Number.isFinite(exp?.factory_config?.loss_discard_penalty)}
@@ -216,10 +260,15 @@ function readReward(){
           ante_rewards:rewardRows.map(row=>row.map(id=>$(id).valueAsNumber)),
           ...(lossPenaltySupported()?{loss_discard_penalty:$('loss_discard_penalty').valueAsNumber}:{})};
 }
-function readCfg(){
-  const budget=$('opening-samples'),saved=exp?.defaults?.config?.opening_samples;
-  return {...Object.fromEntries(cfgKeys.map(k=>[k,$(k).valueAsNumber])),...readReward(),opening_assist:exp?.action_head!=='behavior-clone/1'&&$('opening-assist').checked,
-    ...(Number.isInteger(saved)?{opening_samples:budget.validity.valid?budget.valueAsNumber:saved}:{})};
+function readFields(fields){return Object.fromEntries(Object.entries(fields).map(([k,id])=>[k,$(id).valueAsNumber]))}
+function readTraining(){
+  return {...readFields(trainingFields),opening_assist:exp.action_head!=='behavior-clone/1'&&$('opening-assist').checked};
+}
+function groupValues(group){
+  if(group==='model')return readSpec();
+  if(group==='training')return readTraining();
+  if(group==='validation')return readFields(validationFields);
+  return readReward();
 }
 function budgetTotals(amounts,total){
   // Match the server's decimal comparison, including .1 + .2 = .3.
@@ -250,16 +299,32 @@ function previewBill(){
     (penalty>0?'，若还剩 2 次弃牌则另扣 '+num(2*penalty):'')+'；若通过，再补 '+num(quota-partial)+'，此盲合计 '+num(quota)+'；跳过：0。整局真正通关后，补到 '+num(win_total)+'。');
   return problem;
 }
-function writeReward(c,keepPrecision=false){
-  function set(id,v){const input=$(id);if(!keepPrecision||input.valueAsNumber!==v)input.value=Number.isFinite(v)?v:''}
-  set('win_total',c.win_total);set('chip_share',shiftDecimal(c.chip_share,2));set('loss_discard_penalty',c.loss_discard_penalty??0);
-  rewardRows.forEach((row,i)=>row.forEach((id,j)=>set(id,c.ante_rewards?.[i]?.[j])));
+function setNumber(id,v){const input=$(id);if(input.valueAsNumber!==v)input.value=Number.isFinite(v)?v:''}
+function writeReward(c){
+  setNumber('win_total',c.win_total);setNumber('chip_share',shiftDecimal(c.chip_share,2));setNumber('loss_discard_penalty',c.loss_discard_penalty??0);
+  rewardRows.forEach((row,i)=>row.forEach((id,j)=>setNumber(id,c.ante_rewards?.[i]?.[j])));
 }
-function writeCfg(c,keepPrecision=false){
-  $('opening-assist').checked=c.opening_assist===true;
-  $('opening-samples').value=c.opening_samples??4096;
-  for(const k of cfgKeys)if(!keepPrecision||$(k).valueAsNumber!==c[k])$(k).value=c[k];
-  writeReward(c,keepPrecision)
+function appliedCount(s){return s.checkpoint.count??s.checkpoint.batch_count??s.count??s.defaults.count}
+function syncGroups(s){
+  const cp=s.checkpoint,c=cp.config,legacy=!Array.isArray(c.ante_rewards),count=appliedCount(s);
+  if(!dirtyGroups.has('model')){
+    writeSpec(s.defaults.model_spec);$('model-preset').value=matchingPreset(s.defaults.model_spec);
+  }
+  if(!dirtyGroups.has('training')){
+    const training={...c,count};
+    for(const [k,id] of Object.entries(trainingFields))setNumber(id,training[k]);
+    $('opening-assist').checked=c.opening_assist===true;
+  }
+  if(!dirtyGroups.has('reward'))writeReward(legacy?s.defaults.config:c);
+  if(!dirtyGroups.has('validation'))for(const [k,id] of Object.entries(validationFields))setNumber(id,c[k]);
+  put('model-saved',(s.revision==null?'尚无已保存模型。':'当前存档结构 '+specKey(cp.model_spec)+' · '+fmt(s.parameters)+' 个可训练参数。')+' 工作台已应用的新模型默认：'+specKey(s.defaults.model_spec)+'。');
+  put('training-saved','当前生效 · 学习率 '+c.rate+' · '+rlSummary(c)+' · 每批 '+count+' 局 · 首盲辅助 '+(c.opening_assist?'开':'关')+' / '+c.opening_samples+' 手');
+  put('validation-saved','当前生效 · '+(c.every?'每 '+c.every+' 训练局验证':'仅手动验证')+' · '+c.size+' 个种子');
+  $('reward-legacy').hidden=!legacy;
+  put('reward-legacy',legacy?'当前仍按旧配方运行（小盲 '+c.small+'，大盲 '+c.big+'，Boss '+c.boss+'，进度 '+c.blind_progress+'，弃牌扣分 '+c.loss_discard_penalty+'）。下方以工作台默认配方填入待迁移值，仅在应用奖励组（或明确全量保存）后生效；保留权重与历史，从新阶段统计奖励。':'');
+}
+function rlSummary(c){
+  return rlKeys.map((k,i)=>['折现','熵系数','安全上限','梯度采样'][i]+' '+(k==='sample_steps'&&c[k]===0?'全步':c[k]??'—')).join(' · ');
 }
 function buildRewardTable(){
   const options=[];
@@ -384,25 +449,21 @@ async function refreshExp(force=false){
     const bc=cp.behavior_clone;
     put('opening-pretrain-status',bc?'行为克隆已完成 '+fmt(bc.epochs)+' 轮 · '+fmt(bc.updates)+' 次更新':'此模型尚无完整轨迹行为克隆记录。');
   }
-  if(force||expKey!==key||!editing){
-    const pref=s.defaults;writeCfg(pref.config,formRevision===pref.revision);writeSpec(pref.model_spec);
-    $('batch-size').value=pref.count;$('train-batch').textContent='训练 '+pref.count+' 局';
-    formRevision=pref.revision;editing=false
+  if(expKey!==key){
+    dirtyGroups.clear();$('use-default-shape').checked=false;
+    ++inputVersion;showInput('',[]);try{localStorage.setItem('balatro:last-slot',JSON.stringify({back:cp.back,stake:cp.stake,slot:cp.slot}))}catch{}
   }
-  if(expKey!==key||force)$('use-default-shape').checked=false;
-  if(expKey!==key){++inputVersion;showInput('',[]);try{localStorage.setItem('balatro:last-slot',JSON.stringify({back:cp.back,stake:cp.stake,slot:cp.slot}))}catch{}}
   expKey=key;
+  syncGroups(s);
   const src=cp.origin;
   $('slot-label').textContent='当前存档：'+titleOf(cp.back,cp.stake)+' / '+cp.slot+(src?'　·　起始权重来自 '+titleOf(src.back,src.stake)+' / '+src.slot+'（第 '+fmt(src.games)+' 局）':'');
   $('save-path').textContent='当前存档：runs/interactive-lab/'+s.space+'/'+cp.back+'/stake-'+cp.stake+'/exp-'+cp.slot+'/latest.json · 每局覆盖保存'+(cp.stage_start!=null?' · 当前配置从第 '+(cp.stage_start+1)+' 局开始':'');
   $('slots').replaceChildren(...s.slots.map(k=>new Option(k,k)));
-  $('best').disabled=!s.best;
   if(s.error){workerNotice=s.error;msg(s.error)}
   else if(workerNotice){if($('notice').textContent===workerNotice)msg('');workerNotice=''};
-  updateModelForm();
-  $('train-pause').disabled=!s.active||s.pausing;
   put('train-total',fmt(cp.games)+' 局 · '+fmt(cp.wins)+' 胜');
   if(seq===liveSeq||!liveStatus)renderLive(s);else renderLive(liveStatus);
+  updateForms();updateModelPreview();
   const mark=[key,cp.stage||0,cp.games,cp.config.every,cp.validation.length,cp.valid_samples?.[0]?.id].join('|');
   if(!force&&mark===plotKey)return;
   plotKey=mark;
@@ -453,24 +514,46 @@ async function updateSamples(cp,key){
   trace=r;$('trace-info').textContent=r.seed+' · '+(r.win?'通关':'落败')+' · 过盲 '+r.clears+' · 筹码 '+fmt(r.chips)+' · 总奖 '+Number(r.reward.toFixed(4))+' · 已保留 '+r.tape.length+'/'+r.steps+' 步';
   $('sim-replay').hidden=!r.tape.length;$('sim-seek').max=Math.max(0,r.tape.length-1);$('sim-seek').value=0;simFrame()
 }
-async function experiment(action,extra={}){
-  if(action!=='pause'){
-    if(!exp||expKey!==expQuery())throw Error('请等待所选实验加载完成');
-    const rate=$('rate').valueAsNumber;
-    if(!Number.isFinite(rate)||rate<=0)throw Error('学习率须为有限正数');
-    const problem=previewBill();if(problem)throw Error(problem);
-  }
-  const cp=exp?.checkpoint,preferred=readSpec(),spec=exp?.model_locked&&!$('use-default-shape').checked?cp.model_spec:preferred;
-  if(!['pause','fork','new_prior'].includes(action)&&exp?.model_locked&&specKey(spec)!==specKey(cp.model_spec)){
-    if(!confirm('重置当前实验 '+titleOf(cp.back,cp.stake)+' / '+cp.slot+'？\n模型结构从 '+specKey(cp.model_spec)+' 改为 '+specKey(spec)+'，无法沿用权重。原模型、验证最佳和曲线将被覆盖，'+fmt(cp.games)+' 局计数归零。取消可保留原实验。'))return;
-    extra={...extra,confirm_reset:{back:cp.back,stake:cp.stake,slot:cp.slot,games:cp.games,stage:cp.stage||0,old:cp.model_spec,new:spec}}
-  }
-  let saved=false;expBusy=true;updateModelForm();
+const selection=()=>({back:$('exp-deck').value,stake:+$('exp-stake').value,slot:$('exp-slot').value});
+async function postExperiment(payload,onSaved){
+  expBusy=true;updateForms();
   try{
-    const v=await api('/api/experiment',{back:$('exp-deck').value,stake:+$('exp-stake').value,slot:$('exp-slot').value,action,
-      count:$('batch-size').valueAsNumber,config:readCfg(),model_spec:spec,default_model_spec:preferred,defaults_revision:formRevision,...extra});
-    editing=false;saved=true;msg(v.message);
-  }finally{expBusy=false;await refreshExp(saved)}
+    const v=await api('/api/experiment',payload);
+    onSaved?.();msg(v.message);
+  }finally{
+    try{await refreshExp(true)}catch(e){msg(e.message)}
+    expBusy=false;updateForms();
+  }
+}
+async function startExperiment(action){
+  if(action==='pause')return postExperiment({action,...selection()});
+  if(!currentExp())throw Error('请等待所选实验加载完成');
+  return postExperiment({action,use_saved:true,...selection(),revision:exp.revision,defaults_revision:exp.defaults.revision});
+}
+async function applyGroup(group){
+  if(!currentExp())throw Error('请等待所选实验加载完成');
+  const problem=groupProblem(group);if(problem)throw Error(problem);
+  await postExperiment({action:'apply_group',group,...selection(),revision:exp.revision,
+    defaults_revision:exp.defaults.revision,values:groupValues(group)},()=>{
+    dirtyGroups.delete(group);if(group==='model')$('use-default-shape').checked=false;
+  });
+}
+async function legacyExperiment(action,extra={}){
+  if(!currentExp())throw Error('请等待所选实验加载完成');
+  for(const group of Object.keys(groupNames)){const problem=groupProblem(group);if(problem)throw Error(groupNames[group]+'：'+problem)}
+  const cp=exp.checkpoint,preferred=readSpec(),spec=exp.model_locked&&!$('use-default-shape').checked?cp.model_spec:preferred;
+  if(action==='config'){
+    if(exp.model_locked&&specKey(spec)!==specKey(cp.model_spec)){
+      if(!confirm('重置当前实验 '+titleOf(cp.back,cp.stake)+' / '+cp.slot+'？\n结构从 '+specKey(cp.model_spec)+' 改为 '+specKey(spec)+'，无法沿用权重。原模型、验证最佳和曲线将被覆盖，'+fmt(cp.games)+' 局计数归零。此操作还会全量保存四组表单。'))return;
+      extra={...extra,confirm_reset:{...selection(),games:cp.games,stage:cp.stage||0,old:cp.model_spec,new:spec}};
+    }else if(!confirm('全量保存（旧流程）？这会同时提交四组表单（包括未应用的草稿），并更新工作台默认。'))return;
+  }
+  const {count,...training}=readTraining();
+  await postExperiment({action,...selection(),count,config:{...training,...readReward(),...readFields(validationFields)},
+    model_spec:spec,default_model_spec:preferred,defaults_revision:exp.defaults.revision,...extra},()=>{
+    if(action==='config'){dirtyGroups.clear();$('use-default-shape').checked=false}
+    else $('exp-slot').value=extra.dest;
+  });
 }
 const words={select:'进入盲注',skip:'跳过盲注',reroll_boss:'重掷首领',play:'出牌',discard:'弃牌',use:'使用消耗牌',sell_joker:'出售小丑',sell_consumable:'出售消耗牌',buy:'购买',buy_use:'买入并使用',redeem:'兑换优惠券',open:'开卡包',reroll:'刷新商店',end_shop:'离开商店',cash_out:'结算',pick:'选择卡牌',skip_pack:'跳过卡包',move_joker:'调整小丑顺序',sort:'整理手牌',move_hand:'调整手牌顺序'};
 function actionName(a){
@@ -517,14 +600,23 @@ function chooseReplay(key){$('replay-select').value=key;go('replay');loadReplay(
 function shift(id,delta,fn){const s=$(id);s.value=Math.max(0,Math.min(+s.max,+s.value+delta));fn()}
 async function campaign(action){msg((await api('/api/campaign',{action})).message);await refresh()}
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{go(b.dataset.page);window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 $('deck-filter').onchange=matrix;bind('close',()=>$('detail').close());
-bind('detail-exp',()=>{const d=deck(detailDeck);$('detail').close();$('exp-deck').value=d.id;$('exp-stake').value=Math.min(8,d.wins.reduce((n,x,i)=>x?i+1:n,0)+1);editing=false;go('experiment')});
+bind('detail-exp',()=>{const d=deck(detailDeck);$('detail').close();if(!expBusy){$('exp-deck').value=d.id;$('exp-stake').value=Math.min(8,d.wins.reduce((n,x,i)=>x?i+1:n,0)+1);updateForms()}go('experiment')});
 bind('see-runs',()=>go('replay'));bind('manual',()=>campaign('manual'));bind('resume-campaign',()=>campaign('resume'));bind('pause-campaign',()=>campaign('pause'));
-for(const id of ['exp-deck','exp-stake','exp-slot'])$(id).onchange=()=>{editing=false;refreshExp(true).catch(e=>msg(e.message))};
+for(const id of ['exp-deck','exp-stake','exp-slot'])$(id).onchange=()=>{updateForms();updateModelPreview();refreshExp(true).catch(e=>msg(e.message))};
+$('exp-slot').oninput=updateForms;
 buildRewardTable();
 document.querySelectorAll('#reward-fields input[step="any"], #rate').forEach(installDecimalControls);
-for(const k of modelKeys)$('model-'+k).oninput=()=>{editing=true;updateModelForm()};
-$('use-default-shape').onchange=()=>{editing=true;updateModelForm()};
+function editGroup(group){dirtyGroups.add(group);updateForms();if(group==='model')updateModelPreview()}
+for(const k of modelKeys)$('model-'+k).oninput=()=>{$('model-preset').value='custom';$('use-default-shape').checked=false;editGroup('model')};
+$('model-preset').onchange=()=>{
+  const spec=modelPresets[$('model-preset').value];
+  if(spec){writeSpec(spec);$('use-default-shape').checked=false}
+  editGroup('model');
+};
+$('use-default-shape').onchange=updateForms;
+for(const group of Object.keys(groupNames))bind('apply-'+group,()=>applyGroup(group));
 for(const id of ['cpu-threads','cpu-workers','minibatch-size'])$(id).oninput=()=>{threadsDirty=true;updateThreadsForm()};
 bind('save-threads',async()=>{
   if($('save-threads').disabled)return;
@@ -542,46 +634,37 @@ bind('save-threads',async()=>{
     threadsDirty=false;msg(v.message);
   }finally{threadsBusy=false;updateThreadsForm()}
 });
-bind('save-model',()=>experiment('config'));
+bind('save-model',()=>legacyExperiment('config'));
 bind('new-prior',async()=>{
-  if(expBusy||exp?.active||liveStatus?.active||expKey!==expQuery()||!exp?.supports_public_prior)throw Error('请先暂停并等待实验加载');
-  const dest=prompt('新先验实验名（使用上方结构与配方，从零开始；不覆盖原实验或启动训练）');
-  if(!dest?.trim())return;
-  await experiment('new_prior',{dest:dest.trim(),model_spec:readSpec()});$('exp-slot').value=dest.trim();await refreshExp(true)
+  const dest=prompt('新先验实验名（使用完整表单，从零开始；不覆盖原实验或启动训练）')?.trim();
+  if(dest)await legacyExperiment('new_prior',{dest,model_spec:readSpec()});
 });
 bind('upgrade-split',async()=>{
-  if(expBusy||exp?.active||liveStatus?.active||expKey!==expQuery()||!exp?.can_upgrade_split)throw Error('请等待实验加载或任务暂停');
-  const {back,stake,slot}=exp.checkpoint,ident={back,stake,slot};
-  if(!confirm('升级「'+slot+'」？保留编码器、出牌和其他动作权重、累计局数及预训练游标；弃牌、类别选择和动作内顺序从中性开始。原检查点会备份，验证开启新阶段。'))return;
-  expBusy=true;updateModelForm();
-  try{const v=await api('/api/experiment',{action:'upgrade_split',...ident,confirm_upgrade:{...ident,revision:exp.revision}});msg(v.message);editing=false}
-  finally{expBusy=false;await refreshExp(true)}
+  const ident=selection();
+  if(!confirm('升级「'+ident.slot+'」？保留编码器、出牌和其他动作权重、累计局数及预训练游标；弃牌、类别选择和动作内顺序从中性开始。原检查点会备份，验证开启新阶段。'))return;
+  await postExperiment({action:'upgrade_split',...ident,confirm_upgrade:{...ident,revision:exp.revision}});
 });
 bind('reinitialize',async()=>{
-  if(expBusy||exp?.active||liveStatus?.active)throw Error('请先局后暂停，等待当前任务结束');
-  if(!exp||expKey!==expQuery())throw Error('请等待当前实验加载完成');
-  const cp=exp.checkpoint,ident={back:cp.back,stake:cp.stake,slot:cp.slot},revision=exp.revision;
+  const cp=exp.checkpoint,ident=selection(),revision=exp.revision;
   if(!confirm('重新随机初始化「'+titleOf(cp.back,cp.stake)+' / '+cp.slot+'」？\n将覆盖当前模型，清除 '+fmt(cp.games)+' 局的进度、最佳检查点和轨迹。保留层数、头数、宽度和配方；动作头使用当前版本。不应用未保存的编辑。若需保留权重，请先导出。'))return;
-  expBusy=true;updateModelForm();
-  try{
-    const v=await api('/api/experiment',{action:'reinitialize',...ident,confirm_reinit:{...ident,revision}});
-    editing=false;msg(v.message)
-  }finally{expBusy=false;await refreshExp(true)}
+  await postExperiment({action:'reinitialize',...ident,confirm_reinit:{...ident,revision}},()=>{$('use-default-shape').checked=false});
 });
-$('opening-assist').onchange=()=>{editing=true;updateModelForm()};
-$('opening-samples').oninput=()=>{editing=true;updateModelForm()};
-for(const k of cfgKeys)$(k).oninput=()=>{editing=true};
-$('reward-fields').oninput=()=>{editing=true;updateModelForm()};
+$('training-fields').oninput=()=>editGroup('training');
+$('validation-fields').oninput=()=>editGroup('validation');
+$('reward-fields').oninput=()=>editGroup('reward');
 $('reward-example').onchange=previewBill;
-$('batch-size').oninput=()=>{editing=true;$('train-batch').textContent='训练 '+($('batch-size').value||'—')+' 局'};
-bind('default-cfg',()=>{if(exp?.factory_config){writeReward(exp.factory_config);editing=true;updateModelForm()}});
-bind('train-batch',()=>experiment('batch'));bind('train-run',()=>experiment('continuous'));bind('train-pause',()=>experiment('pause'));bind('evaluate',()=>experiment('validate'));
+bind('default-cfg',()=>{if(exp?.factory_config){writeReward(exp.factory_config);editGroup('reward')}});
+bind('train-batch',()=>startExperiment('batch'));bind('train-run',()=>startExperiment('continuous'));bind('train-pause',()=>startExperiment('pause'));bind('evaluate',()=>startExperiment('validate'));
 bind('export',()=>{const a=el('a');a.href='/api/export'+expQuery();a.download='';a.click()});bind('import',()=>$('file').click());
-$('file').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>(exp?.max_import_bytes??8*1024*1024))throw Error('检查点大于 8 MiB');const cp=JSON.parse(await f.text());
-  const v=await api('/api/experiment',{action:'import',back:$('exp-deck').value,stake:+$('exp-stake').value,slot:$('exp-slot').value,checkpoint:cp});editing=false;msg(v.message);await refreshExp(true);
+$('file').onchange=async e=>{try{
+  const f=e.target.files[0],key=expQuery();if(!f)return;
+  if(f.size>(exp?.max_import_bytes??8*1024*1024))throw Error('检查点大于 8 MiB');
+  const checkpoint=JSON.parse(await f.text());
+  if(key!==expQuery()||$('import').disabled)throw Error('实验选择或运行状态已变化，请重新选择检查点');
+  await postExperiment({action:'import',...selection(),checkpoint},()=>{dirtyGroups.clear();$('use-default-shape').checked=false});
 }catch(err){msg(err.message)}finally{e.target.value=''}};
 $('replay-select').onchange=()=>loadReplay().catch(e=>msg(e.message));$('seek').oninput=()=>{stopNative();frame()};
-bind('follow-job',async()=>{if(liveStatus?.active){selectJob(liveStatus.job);await refreshExp(true)}});
+bind('follow-job',async()=>{if(!expBusy&&liveStatus?.active){selectJob(liveStatus.job);updateForms();await refreshExp(true)}});
 bind('prev',()=>{stopNative();shift('seek',-1,frame)});bind('next',()=>{stopNative();shift('seek',1,frame)});
 bind('play',()=>{if(playTimer)return stopNative();if(+$('seek').value===+$('seek').max)$('seek').value=0;frame();$('play').textContent='Ⅱ 暂停';playTimer=setInterval(()=>{if(+$('seek').value>=+$('seek').max)return stopNative();shift('seek',1,frame)},550)});
 for(const id of ['trace-source','sim-seed'])$(id).onchange=()=>{if(exp)updateSamples(exp.checkpoint,expQuery()).catch(e=>msg(e.message))};
@@ -608,34 +691,261 @@ async function tickLive(){
   }
 }
 async function poll(){
-  if(polling||document.hidden)return;polling=true;
+  if(polling||document.hidden||isPretrain(page))return;polling=true;
   try{
     if(!state||performance.now()>=overviewAt){await refresh();overviewAt=performance.now()+5000}
     if(page==='experiment')await refreshExp();
     if(page==='replay'&&!frames.length&&state.receipts.length)await loadReplay()
-  }catch(e){msg(e.message)}finally{
-    polling=false;if(!document.hidden)pollTimer=setTimeout(poll,page==='experiment'&&liveStatus?.active?1600:3500)
+  }catch(e){if(!isPretrain(page))msg(e.message)}finally{
+    polling=false;if(!document.hidden&&!isPretrain(page))pollTimer=setTimeout(poll,page==='experiment'&&liveStatus?.active?1600:3500)
   }
 }
-document.addEventListener('visibilitychange',()=>{clearTimeout(pollTimer);clearTimeout(liveTimer);if(!document.hidden){poll();wakeLive()}});
+document.addEventListener('visibilitychange',()=>{
+  clearTimeout(pollTimer);clearTimeout(liveTimer);clearTimeout(pretrainTimer);
+  if(!document.hidden){poll();wakeLive();wakePretrain()}
+});
+
+const pretrainSlotOK=slot=>/^[a-z0-9_\u3400-\u4dbf\u4e00-\u9fff-]{1,32}$/.test(slot);
+const pretrainSlotHint='存档名限 1–32 个汉字、小写英文字母、数字、短横线或下划线';
+const pretrainStatus={idle:'就绪',queued:'等待启动',starting:'启动中',running:'运行中',paused:'已暂停',done:'已完成',failed:'任务出错',error:'任务出错',interrupted:'已中断'};
+const pretrainPhase={scan:'读取对局',train:'训练',validate:'验证',validation:'验证',done:'完成'};
+const pretrainViews={};
+let pretrainTimer=0,pretrainFetching=false,pretrainRev=0,pretrainAgain=false;
+const pretrainQuery=(kind,slot)=>'?'+new URLSearchParams({kind,slot});
+const pretrainNumber=n=>Number.isFinite(n)?n.toLocaleString('zh-CN',{maximumSignificantDigits:5}):'—';
+const pretrainPercent=n=>Number.isFinite(n)?(100*n).toFixed(1)+'%':'—';
+function pretrainChoices(select,items,preferred,placeholder){
+  const selected=select.value;
+  const pending=selected&&!items.some(x=>x.id===selected);
+  const options=pending?[...items,{id:selected,name:'已不可用：'+selected}]:items;
+  const key=JSON.stringify(options);
+  if(select.dataset.choices===key)return;
+  select.dataset.choices=key;
+  select.replaceChildren(...(options.length?options.map(({id,name})=>new Option(name,id)):[new Option(placeholder,'')]));
+  if(selected)select.value=selected;
+  else if(preferred&&items.some(x=>x.id===preferred))select.value=preferred;
+}
+function renderPretrainInheritance(kind,data){
+  const saved=data?.settings,preview=data?.inherited,box=$(kind+'-inherited'),body=$(kind+'-inherited-values');
+  box.hidden=!saved&&!preview;
+  if(box.hidden)return;
+  const snapshot=saved||preview,legacyShape=!!saved&&!saved.model_spec,legacyRecipe=kind==='fixed'&&!!saved&&!saved.config;
+  const spec=snapshot.model_spec||(legacyShape?legacyPretrainSpec:null),cfg=snapshot.config||(legacyRecipe?factoryReward:null);
+  const key=JSON.stringify([!!saved,legacyShape,legacyRecipe,spec,cfg]);
+  if(body.dataset.snapshot===key)return;
+  body.dataset.snapshot=key;
+  put(kind+'-inherited-title',saved?'任务快照 · 续跑沿用':'新任务将继承 · 启动时读取');
+  body.replaceChildren(el('p','foot','模型结构（层数 / 头数 / 宽度）：'+(spec?specKey(spec):'—')+(legacyShape?'（旧版固定结构）':'')));
+  if(kind==='bc'){
+    body.append(el('p','foot','RL 配置：不继承（监督学习）。'));return;
+  }
+  if(!cfg)return;
+  if(legacyRecipe)body.append(el('p','foot','旧任务未保存 RL 配置快照，使用出厂奖励及旧版训练选项。'));
+  else{
+    body.append(el('p','foot','训练更新 · '+rlSummary(cfg)+' · 首盲辅助 '+(cfg.opening_assist?'开':'关')),
+      el('p','foot','配方中的正式训练字段 · 首盲预算 '+(cfg.opening_samples??'—')+' 手 · '+(cfg.every?'每 '+cfg.every+' 局验证':'仅手动验证')+' · '+(cfg.size??'—')+' 个种子（此任务不用这组排程）'));
+  }
+  if(!Array.isArray(cfg.ante_rewards))return;
+  const reward=el('details');
+  reward.append(el('summary','','奖励配方'+(legacyRecipe?'（出厂）':'')+' · 通关总奖 '+cfg.win_total+' · 筹码引导 '+shiftDecimal(cfg.chip_share,2)+'% · 剩余弃牌每次扣 '+(cfg.loss_discard_penalty??0)),
+    ...cfg.ante_rewards.map((row,i)=>el('p','foot','底注 '+(i+1)+' · '+row.map((v,j)=>rewardKinds[j]+' '+v).join(' / '))));
+  body.append(reward);
+}
+function bcValidationCells(result){
+  return [fmt(result.games),fmt(result.wins)+' / '+fmt(result.n),pretrainPercent(result.n>0?result.wins/result.n:NaN),
+    pretrainNumber(result.mean_ante),pretrainNumber(result.mean_reward)];
+}
+function renderBCValidation(view,p,v2){
+  $('bc-validation').hidden=!v2;
+  if(!v2)return;
+  const best=p?.best;
+  if(best){
+    const [games,score,rate,ante,reward]=bcValidationCells(best);
+    put('bc-best','最佳基座 · 累计训练 '+games+' 局 · 胜率 '+rate+'（'+score+'） · 平均底注 '+ante+' · 平均奖励 '+reward);
+  }else put('bc-best','尚无最佳基座的验证成绩');
+  const rows=p?.validations||[],key=JSON.stringify(rows);
+  if(view.validationKey===key)return;
+  view.validationKey=key;
+  const body=$('bc-validations');
+  body.replaceChildren(...rows.slice().reverse().map(result=>{
+    const tr=el('tr');tr.append(...bcValidationCells(result).map(value=>el('td','',value)));return tr;
+  }));
+  if(!rows.length){const row=body.insertRow(),cell=row.insertCell();cell.colSpan=5;cell.textContent='暂无固定实战验证记录';}
+}
+function renderPretrain(kind){
+  const view=pretrainViews[kind],get=id=>$(kind+'-'+id),slot=get('slot').value,data=view.data;
+  const p=data?.progress,active=data?.active,own=active?.kind===kind&&active?.slot===slot;
+  const saved=data?.settings,exists=!!saved||data?.slots?.includes(slot)||own;
+  const bc=kind==='bc',v2=bc&&saved?.schedule==='games-v2',legacy=bc&&!!saved&&!v2;
+  const dep=data?.[bc?'sources':'decks']||[],select=get('settings').querySelector('select');
+  if(data){
+    const names=data.slots||[],list=get('slots'),key=JSON.stringify(names);
+    if(list.dataset.names!==key){list.dataset.names=key;list.replaceChildren(...names.map(s=>new Option(s,s)))}
+    pretrainChoices(select,dep,kind==='fixed'?'b_red':null,kind==='fixed'?'暂无牌组':'暂无数据源');
+  }
+  if(bc){
+    put('bc-speed',Number.isFinite(p?.steps_s)?p.steps_s.toFixed(1):'—');
+    get('source-help').hidden=!data||dep.length>0;
+    get('legacy-note').hidden=!legacy;
+    get('best-rule').hidden=legacy;
+    get('legacy-loss').hidden=get('legacy-accuracy').hidden=!legacy;
+    put('bc-pause',legacy?'轮末暂停':'局后暂停');
+  }
+  get('settings').hidden=!!saved;
+  get('settings').disabled=!data||!!exists||(bc&&view.busy);
+  get('saved').hidden=!saved;
+  if(saved){
+    const fields=[...get('settings').querySelectorAll('[name]')];
+    const values=fields.filter(f=>!legacy||Object.hasOwn(saved,f.name)).map(f=>{
+      const value=saved[f.name];
+      const label=legacy&&f.name==='episodes'?'总对局数（含留出）':f.labels[0].firstChild.textContent.trim();
+      const display=f===select?dep.find(x=>x.id===value)?.name:f.name==='stake'?f.options[value-1]?.text:null;
+      const off=v2&&value===0?(f.name==='verify_every'?'（仅手动）':f.name==='save_every'?'（关闭定期保存）':''):'';
+      return label+'：'+(display??value??'—')+off;
+    });
+    put(kind+'-saved','已保存的配置（续跑时不变） · '+values.join('　·　'));
+  }
+  renderPretrainInheritance(kind,data);
+  const locked=!!view.busy||!!view.requestError||!data;
+  get('start').disabled=locked||!!active||!!exists||!dep.some(x=>x.id===select.value);
+  get('resume').disabled=locked||!!active||!data?.can_resume;
+  get('pause').disabled=locked||!own||!!data?.pausing;
+  get('base').disabled=locked||!data?.has_best;
+  if(bc){
+    const manualLocked=locked||!own||!v2||!!data.pausing||!!data.saving||!!data.verifying||
+      !!data.error||p?.status==='done';
+    get('save').disabled=get('verify').disabled=manualLocked;
+    get('latest').disabled=locked||!data?.has_latest;
+  }
+  const err=view.requestError||data?.error||'';
+  put(kind+'-error',err);get('error').hidden=!err;
+  const status=view.busy?'正在提交':view.requestError?'读取失败':!pretrainSlotOK(slot)?'存档名无效':!data?'正在读取':own&&data.pausing?'等待暂停':err?'任务出错':own&&(!p?.status||p.status==='paused')?'运行中':pretrainStatus[p?.status]||p?.status||(exists?'已有存档':'就绪');
+  put(kind+'-status',status);
+  if(page===kind){
+    const label=view.requestError?'预训练连接中断':data?'预训练服务已连接':'连接预训练服务';
+    if($('live').textContent!==label)$('live').replaceChildren(el('i'),document.createTextNode(label));
+  }
+  const details=[];
+  if(active&&!own)details.push('预训练任务占用中：'+(pageNames[active.kind]||active.kind)+' / '+active.slot);
+  if(own&&data.pausing)details.push(legacy?'将在本轮结束后保存并暂停':'将在本局结束后保存并暂停');
+  if(v2){
+    if(own&&data.saving)details.push('latest 保存请求处理中');
+    if(own&&data.verifying)details.push('固定实战验证请求处理中');
+    if(p?.performance)details.push('当前批大小 '+fmt(p.performance.batch_size)+' · 并行 '+fmt(p.performance.lanes)+' 路');
+    details.push('累计训练 '+fmt(p?.games)+' / '+fmt(p?.total_games)+' 局');
+    details.push(p?.latest_games==null?'尚无 latest 保存进度':'latest 已保存至 '+fmt(p.latest_games)+' 局');
+  }
+  if(p?.phase)details.push('阶段：'+(pretrainPhase[p.phase]||p.phase));
+  if(p?.round!=null||p?.rounds!=null)details.push((kind==='fixed'?'已完成轮次 ':'轮次 ')+fmt(p.round)+' / '+fmt(p.rounds));
+  if(kind==='fixed'){
+    if(p?.games!=null||p?.total_games!=null)details.push('训练 '+fmt(p.games)+' / '+fmt(p.total_games)+' 局');
+    if(p?.validated!=null&&p?.valid_size!=null&&['validate','validation'].includes(p.phase))details.push('本轮验证 '+fmt(p.validated)+' / '+fmt(p.valid_size)+' 局');
+    put('fixed-best',p?.best?.valid_reward!=null?'最佳验证：第 '+fmt(p.best.round)+' 轮 · '+pretrainNumber(p.best.valid_reward):'');
+  }else if(bc&&p){
+    if(p.decisions!=null)details.push('决策数 '+fmt(p.decisions));
+    if(p.loss!=null)details.push('损失 '+pretrainNumber(p.loss));
+    if(p.accuracy!=null)details.push('准确率 '+pretrainPercent(p.accuracy));
+  }
+  put(kind+'-progress',details.join('　·　')||(!pretrainSlotOK(slot)?pretrainSlotHint:!data?'等待状态…':exists?'尚未上报进度':'此名称暂无存档，可新建任务。'));
+  if(bc)renderBCValidation(view,p,v2);
+  const rows=p?.history||[],historyKey=JSON.stringify([legacy,rows]);
+  if(view.historyKey!==historyKey){
+    view.historyKey=historyKey;
+    const body=get('history');
+    body.replaceChildren(...rows.slice().reverse().map(row=>{
+      const tr=el('tr');
+      const cells=kind==='fixed'?[pretrainNumber(row.train_reward),pretrainNumber(row.valid_reward)]:[
+        pretrainNumber(row.train?.loss),pretrainPercent(row.train?.accuracy)];
+      if(legacy)cells.push(pretrainNumber(row.validation?.loss),pretrainPercent(row.validation?.accuracy));
+      tr.append(...[fmt(row.round),...cells].map(value=>el('td','',value)));return tr;
+    }));
+    if(!rows.length){const row=body.insertRow(),cell=row.insertCell();cell.colSpan=legacy?5:3;cell.textContent='暂无完整轮次';}
+  }
+}
+function wakePretrain(delay=0){
+  clearTimeout(pretrainTimer);
+  if(!isPretrain(page)||document.hidden)return;
+  if(pretrainFetching){pretrainAgain=true;return}
+  pretrainTimer=setTimeout(tickPretrain,delay);
+}
+async function tickPretrain(){
+  if(pretrainFetching||!isPretrain(page)||document.hidden)return;
+  const kind=page,view=pretrainViews[kind],slot=$(kind+'-slot').value,rev=pretrainRev;
+  renderPretrain(kind);
+  if(!pretrainSlotOK(slot)||view.busy)return;
+  pretrainFetching=true;
+  const current=()=>page===kind&&rev===pretrainRev&&$(kind+'-slot').value===slot;
+  try{
+    const data=await api('/api/pretrain'+pretrainQuery(kind,slot));
+    if(current()){view.data=data;view.requestError='';renderPretrain(kind)}
+  }catch(e){if(current()){view.requestError=e.message;renderPretrain(kind)}}
+  finally{
+    pretrainFetching=false;
+    const sooner=pretrainAgain||!current();pretrainAgain=false;
+    wakePretrain(sooner?0:view.data?.active?1500:3500);
+  }
+}
+async function pretrainAction(kind,action){
+  if($(kind+'-'+action).disabled)return;
+  const view=pretrainViews[kind],slot=$(kind+'-slot').value,payload={kind,slot,action};
+  if(action==='start'){
+    const settings={};
+    for(const field of $(kind+'-settings').querySelectorAll('[name]')){
+      const value=field.type==='number'?field.valueAsNumber:field.name==='stake'?+field.value:field.value;
+      if(!field.reportValidity())return;
+      if(field.type==='number'&&!Number.isFinite(value))throw Error('请输入有效数字');
+      if(field.name==='rate'&&value<=0)throw Error('学习率须为有限正数');
+      if(field.name==='seed'&&!Number.isSafeInteger(value))throw Error('种子须为安全整数');
+      settings[field.name]=value;
+    }
+    payload.settings=settings;
+  }
+  view.busy=true;++pretrainRev;renderPretrain(kind);
+  try{msg((await api('/api/pretrain',payload)).message)}
+  finally{view.busy=false;view.data=null;renderPretrain(kind);wakePretrain()}
+}
+for(const kind of ['bc','fixed']){
+  const input=$(kind+'-slot'),key='balatro:pretrain:'+kind+':slot';
+  const view=pretrainViews[kind]={data:null,busy:false,requestError:'',historyKey:null};
+  try{const slot=localStorage.getItem(key);if(slot&&pretrainSlotOK(slot))input.value=slot}catch{}
+  input.oninput=()=>{
+    const slot=input.value;
+    if(pretrainSlotOK(slot)){try{localStorage.setItem(key,slot)}catch{}}
+    ++pretrainRev;view.data=null;view.requestError='';renderPretrain(kind);wakePretrain(250);
+  };
+  $(kind+'-settings').querySelector('select').onchange=()=>renderPretrain(kind);
+  const actions=kind==='bc'?['start','resume','pause','save','verify']:['start','resume','pause'];
+  for(const action of actions)bind(kind+'-'+action,()=>pretrainAction(kind,action));
+  bind(kind+'-base',()=>{
+    if($(kind+'-base').disabled)return;
+    const link=el('a');link.href='/api/pretrain/base'+pretrainQuery(kind,input.value);link.download='';link.click();
+  });
+  if(kind==='bc')bind('bc-latest',()=>{
+    if($('bc-latest').disabled)return;
+    const link=el('a');link.href='/api/pretrain/base'+pretrainQuery('bc',input.value)+'&version=latest';link.download='';link.click();
+  });
+}
 
 bind('transfer',async()=>{
   if(!exp||expKey!==expQuery()||!exp.has_network)throw Error('请先选择已有权重的来源实验');
   const cp=exp.checkpoint,source={back:cp.back,stake:cp.stake,slot:cp.slot},key=expKey;
   const target={back:$('transfer-back').value,stake:+$('transfer-stake').value,slot:$('transfer-slot').value},version=$('transfer-version').value;
   if(source.back===target.back&&source.stake===target.stake&&source.slot===target.slot)throw Error('请选择不同的目标存档');
-  expBusy=true;updateModelForm();
+  expBusy=true;updateForms();
   try{
     const info=await api('/api/experiment?'+new URLSearchParams(target));if(key!==expQuery())return;
     const replace_target=info.revision==null?null:{...target,revision:info.revision};
     const desc=titleOf(target.back,target.stake)+' / '+target.slot;
     if(replace_target&&!confirm('覆盖 '+desc+' 已有的模型（'+fmt(info.checkpoint.games)+' 局）、最佳和记录？来源模型不会修改。取消可改用新实验名。'))return;
-    if(!replace_target&&editing&&!confirm('将使用已保存的来源模型和配方，未保存的编辑不会带入目标。继续？'))return;
+    if(!replace_target&&dirtyGroups.size&&!confirm('将使用已保存的来源模型和配方，未保存的编辑不会带入目标。继续？'))return;
     const v=await api('/api/experiment',{action:'transfer',...source,target,version,replace_target});
     selectJob(target);msg(v.message);
-  }finally{expBusy=false;await refreshExp(false)}
+  }finally{expBusy=false;updateForms();await refreshExp()}
 });
 bind('best',()=>{location.href='/api/export'+expQuery()+'&version=best'});
-bind('fork',async()=>{const dest=prompt((specKey(readSpec())!==specKey(exp.checkpoint.model_spec)&&(!exp.model_locked||$('use-default-shape').checked)?'新结构从零开始，不复制原模型权重。':'同结构分支将继承当前权重。')+'请输入未使用的实验名（汉字、小写英文、数字、短横线或下划线）');if(!dest)return;
- await experiment('fork',{dest});$('exp-slot').value=dest;await refreshExp(true)});
+bind('fork',async()=>{
+  const newShape=specKey(readSpec())!==specKey(exp.checkpoint.model_spec)&&(!exp.model_locked||$('use-default-shape').checked);
+  const dest=prompt((newShape?'新结构从零开始，不复制原模型权重。':'同结构分支将继承当前权重。')+'完整表单将成为工作台默认。请输入未使用的实验名。')?.trim();
+  if(dest)await legacyExperiment('fork',{dest});
+});
 go(location.hash.slice(1));poll();wakeLive();

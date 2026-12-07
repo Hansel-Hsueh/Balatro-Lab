@@ -21,6 +21,7 @@ import webbrowser
 import zipfile
 
 import lab_experiment as lab
+import lab_pretrain_jobs as pretrain
 from ladder_store import _table
 from lab_files import read_json
 
@@ -248,6 +249,7 @@ def transfer(cp,d,obj):
         raise ValueError("目标已存在或已更改，请重新确认替换，或选择新的实验名")
     new=lab.blank_checkpoint(back,stake,slot,source['config'],lab.checkpoint_spec(source))
     new.update(network=source['network'],origin={k:source[k] for k in ('back','stake','slot','games')}|dict(version=version))
+    if 'count' in source:new['count']=source['count']
     if 'opening_mastery' in source:new['opening_mastery']=source['opening_mastery']  # generic course; paired with these weights
     if 'behavior_clone' in source:new['behavior_clone']=source['behavior_clone']
     lab.save(out/'latest.json',new)
@@ -289,8 +291,50 @@ def new_clone(back,stake,slot,cfg,spec):
     return cp
 
 
-def experiment_action(action,obj):
+def apply_config_group(obj, cp, d, *, prior, clone):
+    """Merge only explicitly applied fields into two distinct configurations."""
+    prefs=lab.workbench_defaults()
+    if obj['revision']!=slot_revision(d) or obj['defaults_revision']!=prefs['revision']:
+        raise ValueError('存档或默认配置已更改，请刷新后重新确认')
+    group=obj['group'];values=obj['values']
+    shape=lab.AttentionSpec.parse(prefs['model_spec'])
+    if group=='model':
+        shape=lab.AttentionSpec.parse(values)
+        lab.remember_defaults(prefs['config'],shape,prefs['count'])
+        return '已应用新模型的默认结构；已有存档未改动'
+    groups={'training':set(lab.TRAIN_DEFAULT)-{'every','size'}|{'count'},
+            'validation':{'every','size'}, 'reward':lab.REWARD_KEYS|{'loss_discard_penalty'}}
+    if group not in groups or not isinstance(values,dict) or values.keys()!=groups[group]:
+        raise ValueError('配置分组或字段不符')
+    values=values.copy()
+    count=lab.batch_count(values.pop('count',prefs['count']))
+    def merged(old):
+        # Only an explicit reward edit migrates a legacy flat recipe.
+        if group=='reward':old={k:old[k] for k in lab.TRAIN_DEFAULT}
+        return lab.config(old|values)
+    cfg=merged(cp['config']);default_cfg=merged(prefs['config'])
+    if clone and cfg['opening_assist']:raise ValueError('行为克隆模型不能启用首盲老师')
+    stage=cp.get('stage',0)
+    lab.change_recipe(cp,cfg,mastery=prior)
+    cp['count']=count if group=='training' else cp.get('count',prefs['count'])
+    lab.save(d/'latest.json',cp)
+    if stage!=cp.get('stage',0):
+        for name in ('best.json','validation.json'):(d/name).unlink(missing_ok=True)
+    lab.remember_defaults(default_cfg,shape,count)
+    return '本组配置已应用，其他组未更改，未启动任务'
+
+
+def launch_experiment(back,stake,slot,action,count,cp,prefs):
     global EXP,EXP_INFO
+    (lab.DATA/"pause").unlink(missing_ok=True)
+    run_id=secrets.token_hex(12);threads=prefs['threads'];workers=prefs['workers'];minibatch=prefs['minibatch']
+    env=dict(os.environ,BALATRO_LAB_TORCH_THREADS=str(threads),BALATRO_LAB_WORKERS=str(workers),BALATRO_LAB_MINIBATCH=str(minibatch))
+    with (lab.DATA/"worker.log").open("wb") as log:
+        EXP=subprocess.Popen([sys.executable,"-B","-u",str(ROOT/"lab_experiment.py"),back,str(stake),slot,action,str(count),run_id],cwd=ROOT,stdout=log,stderr=log,creationflags=subprocess.CREATE_NO_WINDOW,env=env)
+    EXP_INFO=dict(run=run_id,back=back,stake=stake,slot=slot,mode=action,count=count,threads=threads,workers=workers,minibatch=minibatch,start_games=cp["games"]);lab.save(lab.DATA/"active.json",EXP_INFO)
+
+
+def experiment_action(action,obj):
     if action=='threads':
         lab.remember_threads(obj['threads'],obj.get('workers'),obj.get('minibatch'))
         return '运行性能设置已保存，下次启动训练或验证时生效'
@@ -301,6 +345,16 @@ def experiment_action(action,obj):
     cp=lab.checkpoint(back,stake,slot)
     from player_attention import checkpoint_head,PRIOR_HEAD,BC_HEAD
     kind=checkpoint_head(cp['network'],lab.checkpoint_spec(cp));prior=kind==PRIOR_HEAD;clone=kind==BC_HEAD
+    if action=='apply_group':return apply_config_group(obj,cp,d,prior=prior,clone=clone)
+    if action in ('batch','continuous','validate') and obj.get('use_saved') is True:
+        prefs=lab.workbench_defaults()
+        if obj['revision']!=slot_revision(d) or (obj['revision'] is None and obj.get('defaults_revision',prefs['revision'])!=prefs['revision']):
+            raise ValueError('存档或默认配置已更改，请刷新后重试')
+        count=lab.batch_count(cp.get('count',prefs['count']))
+        if 'count' not in cp or not (d/'latest.json').is_file():
+            cp['count']=count;lab.save(d/'latest.json',cp)
+        launch_experiment(back,stake,slot,action,count,cp,prefs)
+        return '已按生效配置启动，未应用表单草稿'
     if action=='upgrade_split':
         ident=dict(back=back,stake=stake,slot=slot,revision=slot_revision(d))
         if obj.get('confirm_upgrade')!=ident:raise ValueError('存档已变化或未确认升级，请刷新后重试')
@@ -324,6 +378,7 @@ def experiment_action(action,obj):
         else:
             seed=secrets.randbits(53);fresh=lab.blank_checkpoint(back,stake,slot,cp['config'],spec)
             fresh.update(network=dump(fresh_model(spec,seed=seed)),init_seed=seed)
+        if 'count' in cp:fresh['count']=cp['count']
         fresh['stage']=cp.get('stage',0)+1
         lab.save(d/'latest.json',fresh)
         for f in [d/'best.json',d/'validation.json',*(d/f'train-trace-{i}.json' for i in range(lab.KEEP_TRAIN))]:
@@ -369,6 +424,7 @@ def experiment_action(action,obj):
         cp=blank(back,stake,slot,cfg,requested)
         cp['stage']=old_stage+1
     else:lab.change_recipe(cp,cfg,mastery=prior)
+    cp['count']=count
     # Commit latest first. Never unlink or overwrite it as part of cleanup.
     lab.save(d/"latest.json",cp)
     if cp.get('stage',0)!=old_stage:
@@ -378,12 +434,7 @@ def experiment_action(action,obj):
     if action=="config":
         lab.remember_defaults(cfg,preferred,count)
         return "已保存默认配置并重置当前模型（0 局）" if reset else "已保存为工作台默认配置，保留当前模型和局数"
-    (lab.DATA/"pause").unlink(missing_ok=True)
-    run_id=secrets.token_hex(12);threads=prefs['threads'];workers=prefs['workers'];minibatch=prefs['minibatch']
-    env=dict(os.environ,BALATRO_LAB_TORCH_THREADS=str(threads),BALATRO_LAB_WORKERS=str(workers),BALATRO_LAB_MINIBATCH=str(minibatch))
-    with (lab.DATA/"worker.log").open("wb") as log:
-        EXP=subprocess.Popen([sys.executable,"-B","-u",str(ROOT/"lab_experiment.py"),back,str(stake),slot,action,str(count),run_id],cwd=ROOT,stdout=log,stderr=log,creationflags=subprocess.CREATE_NO_WINDOW,env=env)
-    EXP_INFO=dict(run=run_id,back=back,stake=stake,slot=slot,mode=action,count=count,threads=threads,workers=workers,minibatch=minibatch,start_games=cp["games"]);lab.save(lab.DATA/"active.json",EXP_INFO)
+    launch_experiment(back,stake,slot,action,count,cp,prefs)
     lab.remember_defaults(cfg,preferred,count)
     return "本地模拟任务已启动，设置已保存为工作台默认值"
 
@@ -414,6 +465,19 @@ class Handler(BaseHTTPRequestHandler):
             if u.path.startswith("/art/") and u.path[5:] in SPRITES:return self.respond(art(u.path[5:]),"image/png")
             if u.path=="/api/identity":return self.json(dict(app="Balatro Lab",root=str(ROOT)))
 
+            if u.path in ("/api/pretrain","/api/pretrain/base"):
+                kind=q['kind'][0];slot=q['slot'][0]
+                if u.path.endswith('/base'):
+                    version=q.get('version',['best'])[0]
+                    path=pretrain.base_path(kind,slot,version)
+                    if not path.is_file():raise ValueError('尚无可下载的 '+version+' 基座')
+                    name=quote(f'{kind}-{slot}-{version}.json',safe='')
+                    base=read_json(path)
+                    base.pop('bc_cursor',None)  # export weights/provenance; Adam and the cursor stay in the job
+                    return self.json(base,headers={'Content-Disposition':
+                        f"attachment; filename=\"{kind}-{version}.json\"; filename*=UTF-8''{name}"})
+                with STATE_LOCK:info=pretrain.state(kind,slot,busy)
+                return self.json(dict(info,decks=[dict(id=k,name=v) for k,v in NAMES.items()]))
             if u.path=="/api/live":
                 with STATE_LOCK:return self.json(experiment_live())
             if u.path=="/api/model-size":
@@ -474,6 +538,7 @@ class Handler(BaseHTTPRequestHandler):
             obj=json.loads(self.rfile.read(n));action=obj["action"]
             with STATE_LOCK:
                 if self.path=="/api/experiment":message=experiment_action(action,obj)
+                elif self.path=="/api/pretrain":message=pretrain.action(obj,busy)
                 elif self.path=="/api/campaign":
                     if action=="pause":
                         (STATE/"stop-after-current-game").touch();message="当前原生对局结束后暂停挑战，模拟训练继续"

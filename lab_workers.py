@@ -5,37 +5,16 @@ import os
 import numpy as np
 import torch
 from torch import nn
+from lab_cpu import prefer_performance, worker_limit
 
 _STATE = {}
 
 
-def _disable_eco_qos():
-    if os.name != 'nt':
-        return
-    try:
-        import ctypes
-        from ctypes import wintypes
-        k32 = ctypes.WinDLL('kernel32', use_last_error=True)
-        k32.GetCurrentProcess.restype = wintypes.HANDLE
-        k32.GetCurrentThread.restype = wintypes.HANDLE
-        k32.SetProcessInformation.argtypes = (wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD)
-        k32.SetProcessInformation.restype = wintypes.BOOL
-        k32.SetThreadInformation.argtypes = (wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD)
-        k32.SetThreadInformation.restype = wintypes.BOOL
-        class _PowerThrottle(ctypes.Structure):
-            _fields_ = [('Version', ctypes.c_uint32), ('ControlMask', ctypes.c_uint32), ('StateMask', ctypes.c_uint32)]
-        opt = _PowerThrottle(1, 1, 0)
-        k32.SetProcessInformation(k32.GetCurrentProcess(), 4, ctypes.byref(opt), ctypes.sizeof(opt))
-        k32.SetThreadInformation(k32.GetCurrentThread(), 3, ctypes.byref(opt), ctypes.sizeof(opt))
-    except Exception:
-        pass
-
-
-def _init_worker(shm_name, n_params, spec_dict, head_kind, cfg, back, stake, opening_shm_name):
+def _init_worker(shm_name, n_params, spec_dict, head_kind, cfg, back, stake, opening_shm_name, valid_options):
     os.environ['OMP_NUM_THREADS'] = '1'
     os.environ['MKL_NUM_THREADS'] = '1'
     os.environ['OPENBLAS_NUM_THREADS'] = '1'
-    _disable_eco_qos()
+    prefer_performance(pool_worker=True)
     torch.set_num_threads(1)
     from attention_spec import AttentionSpec
     from player_attention import fresh_model
@@ -43,7 +22,7 @@ def _init_worker(shm_name, n_params, spec_dict, head_kind, cfg, back, stake, ope
     model = fresh_model(AttentionSpec.parse(spec_dict), head_kind=head_kind)
     opening_shm = SharedMemory(name=opening_shm_name) if opening_shm_name else None
     _STATE.update(shm=shm, n_params=n_params, model=model, cfg=cfg, back=back, stake=stake,
-                  opening_shm=opening_shm, version=-1)
+                  opening_shm=opening_shm, valid_options=valid_options, version=-1)
 
 
 def _sync_weights(version):
@@ -55,8 +34,8 @@ def _sync_weights(version):
 
 
 def _run_train_episode(task):
-    version, game_idx, seed, record_trace = task
-    from lab_experiment import Bill
+    version, name, slot, game_idx, seed, record_trace = task
+    from lab_experiment import Bill, rl_options
     from lab_trace import Tape
     from player_runner import episode
     _sync_weights(version)
@@ -66,29 +45,38 @@ def _run_train_episode(task):
     r, updates = episode(
         _STATE['model'], seed, np.random.default_rng(67128 + game_idx),
         training=True,
-        bill=bill, observe=tape, back=_STATE['back'], stake=_STATE['stake'],
+        bill=bill, observe=tape, back=_STATE['back'], stake=_STATE['stake'], **rl_options(cfg),
     )
+    memory = _STATE.get('grad_shm')
+    if memory is None or memory.name != name:
+        if memory is not None:
+            memory.close()
+        memory = _STATE['grad_shm'] = SharedMemory(name=name)
+    size = _STATE['n_params']
     with torch.no_grad():
-        grad = nn.utils.parameters_to_vector(updates).cpu().numpy().astype('<f4', copy=False).tobytes()
+        dst = np.ndarray((size,), dtype='<f4', buffer=memory.buf, offset=slot * size * 4)
+        dst[:] = nn.utils.parameters_to_vector(updates).numpy()
     trace_data = (list(tape.frames), tape.steps, tape.last_input) if tape is not None else None
     bill_data = dict(progress=bill.progress, first_small=bill.first_small,
                      counts=bill.counts, clears=bill.clears, chips=bill.chips, loss_discards=bill.loss_discards, parts=bill.parts)
-    return game_idx, seed, r, bill_data, trace_data, grad
+    return game_idx, seed, r, bill_data, trace_data
 
 
 def _run_valid_episode(task):
-    version, idx, seed, record_trace = task
-    from lab_experiment import Bill
+    version, idx, seed, record_trace, rng_seed = task
+    from lab_experiment import Bill, rl_options
     from lab_trace import Tape
     from player_runner import episode
     _sync_weights(version)
     cfg = _STATE['cfg']
     bill = Bill(cfg)
     tape = Tape() if record_trace else None
-    r, _ = episode(
-        _STATE['model'], seed, np.random.default_rng(idx),
-        training=False, bill=bill, observe=tape, back=_STATE['back'], stake=_STATE['stake'],
-    )
+    with torch.inference_mode():
+        r, _ = episode(
+            _STATE['model'], seed, np.random.default_rng(rng_seed), training=False,
+            bill=bill, observe=tape, back=_STATE['back'], stake=_STATE['stake'],
+            **(rl_options(cfg) | _STATE['valid_options']),
+        )
     trace_data = (list(tape.frames), tape.steps, tape.last_input) if tape is not None else None
     bill_data = dict(first_small=bill.first_small, clears=bill.clears, chips=bill.chips, loss_discards=bill.loss_discards, parts=bill.parts)
     return idx, seed, r, bill_data, trace_data
@@ -116,15 +104,15 @@ def _run_opening_probe(task):
 class EpisodePool:
     """Reusable spawned worker pool sharing a float32 parameter buffer."""
 
-    def __init__(self, workers, model, cfg, back, stake, *, opening=False):
-        self.workers = workers
+    def __init__(self, workers, model, cfg, back, stake, *, opening=False, valid_options=None):
+        workers = self.workers = worker_limit(workers)
         self.params = list(model.parameters())
         self.n_params = sum(p.numel() for p in self.params)
         self.opening_params=list(model.teacher_module().parameters()) if opening else []
         self.opening_size=sum(p.numel() for p in self.opening_params)
         self.shm = SharedMemory(create=True, size=max(4, self.n_params * 4))
         self.version = 0
-        self.opening_shm = None
+        self.opening_shm = self.grad_shm = None
         try:
             self._publish(model)
             if opening:
@@ -133,7 +121,7 @@ class EpisodePool:
                 processes=workers,
                 initializer=_init_worker,
                 initargs=(self.shm.name, self.n_params, model.spec.to_dict(), model.head_kind, cfg, back, stake,
-                          self.opening_shm.name if opening else None),
+                          self.opening_shm.name if opening else None, valid_options or {}),
             )
         except BaseException:
             self._close_memory()
@@ -146,21 +134,47 @@ class EpisodePool:
         dst = np.ndarray((self.n_params,), dtype='<f4', buffer=self.shm.buf)
         dst[:] = vec
 
+    def _gradient_buffer(self, count):
+        row = self.n_params * 4
+        current = self.grad_shm.size // row if self.grad_shm is not None else 0
+        if current >= count:
+            return count
+        if os.name == 'posix' and os.path.isdir('/dev/shm'):
+            # Docker often gives POSIX shared memory only 64 MiB. Allocate
+            # fewer slots there rather than faulting when a worker writes them.
+            space = os.statvfs('/dev/shm')
+            count = min(count, space.f_bavail * space.f_frsize // row)
+        if count <= current:
+            if current == 0:
+                raise OSError('not enough shared memory for one episode gradient')
+            return current
+        self._release(self.grad_shm)
+        self.grad_shm = None
+        self.grad_shm = SharedMemory(create=True, size=count * row)
+        return count
+
     def train_batch(self, model, items):
         """Run `items` = [(game_idx, seed, record_trace), ...] on one model snapshot.
 
         Returns (results_in_order, mean_updates) where gradients are averaged in fixed index order.
         """
+        items = list(items)
+        if not items:
+            raise ValueError('episode batch must not be empty')
+        capacity = self._gradient_buffer(len(items))
         self._publish(model)
-        v = self.version
-        tasks = [(v, g, seed, trace) for g, seed, trace in items]
-        raw = self.pool.map(_run_train_episode, tasks, chunksize=1)
+        # Each task owns a row, not a process. Dynamic dispatch can give a
+        # fast worker several games without sending gradient vectors by pipe.
+        rows = np.ndarray((capacity, self.n_params), dtype='<f4', buffer=self.grad_shm.buf)
         acc = np.zeros(self.n_params, dtype=np.float64)
         results = []
-        for g, seed, r, bill_data, trace_data, grad_bytes in raw:
-            acc += np.frombuffer(grad_bytes, dtype='<f4')
-            results.append((g, seed, r, bill_data, trace_data))
-        mean_vec = torch.from_numpy((acc / len(raw)).astype(np.float32))
+        for i in range(0, len(items), capacity):
+            tasks = [(self.version, self.grad_shm.name, slot, *item)
+                     for slot, item in enumerate(items[i:i+capacity])]
+            results.extend(self.pool.map(_run_train_episode, tasks, chunksize=1))
+            for row in rows[:len(tasks)]:
+                acc += row  # fixed order and precision, including across waves
+        mean_vec = torch.from_numpy((acc / len(items)).astype(np.float32))
         updates = []
         off = 0
         for p in self.params:
@@ -192,16 +206,22 @@ class EpisodePool:
             if not paused:out.append(score)
         return None if paused else out
 
-    def validate(self, model, items, on_done=None, should_stop=None):
-        """Run validation `items` = [(idx, seed, record_trace), ...] in parallel."""
+    def validate(self, model, items, on_done=None, should_stop=None, *, on_result=None):
+        """Validate (idx, seed, trace[, tie_seed]) in order; default tie seed is idx.
+
+        A stopped validation returns None. The caller must close the pool after
+        stopping; running read-only games may still use the published snapshot.
+        """
         self._publish(model)
-        v = self.version
-        tasks = [(v, idx, seed, trace) for idx, seed, trace in items]
+        tasks = [(self.version, idx, seed, trace, tie[0] if tie else idx)
+                 for idx, seed, trace, *tie in items]
         out = []
         for res in self.pool.imap(_run_valid_episode, tasks, chunksize=1):
             if should_stop is not None and should_stop():
                 return None
             out.append(res)
+            if on_result is not None:
+                on_result(res)
             if on_done is not None:
                 on_done()
         return out
@@ -213,13 +233,17 @@ class EpisodePool:
         finally:
             self._close_memory()
 
-    def _close_memory(self):
-        for shm in (self.opening_shm,self.shm):
-            if shm is None:continue
+    @staticmethod
+    def _release(shm):
+        if shm is not None:
             try:shm.close()
             finally:
                 try:shm.unlink()
                 except FileNotFoundError:pass
+
+    def _close_memory(self):
+        for shm in (self.opening_shm, self.grad_shm, self.shm):
+            self._release(shm)
 
     def __enter__(self):
         return self

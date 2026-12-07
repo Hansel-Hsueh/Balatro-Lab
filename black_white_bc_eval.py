@@ -19,6 +19,7 @@ import numpy as np
 import torch
 
 from bc_data import digest_file, fingerprint, check_evaluation_seeds as checked_seeds
+from lab_cpu import prefer_performance, worker_limit
 from lab_files import read_json, save_json
 from outcome import final_proof
 from player_attention import BC_HEAD, restore
@@ -34,8 +35,8 @@ def panel_seeds(panel, count, start=0):
             for i in range(start, start + count)]
 
 
-def _init_evaluation(network, back, stake, threads):
-    torch.set_num_threads(threads)
+def _init_evaluation(network, back, stake, threads, pool_worker=False):
+    torch.set_num_threads(prefer_performance(threads, pool_worker=pool_worker))
     model = restore(network)
     if model.head_kind != BC_HEAD:
         raise ValueError('evaluation requires a behavior-clone checkpoint')
@@ -94,11 +95,11 @@ def evaluate(args):
     seeds = checked_seeds(seeds, progress)
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    workers = min(args.workers, len(seeds))
-    threads = 1 if workers > 1 else args.threads
+    workers = worker_limit(min(args.workers, len(seeds)))
+    threads = 1 if workers > 1 else prefer_performance(args.threads)
     plan = dict(schema='balatro-bc-eval/1', checkpoint_sha256=digest_file(args.checkpoint),
                 network_sha256=fingerprint(checkpoint['network']),
-                architecture=checkpoint['network']['architecture'],
+                architecture=checkpoint['network']['architecture'], model_spec=model.spec.to_dict(),
                 parameters=sum(p.numel() for p in model.parameters()),
                 back=checkpoint['back'], stake=checkpoint['stake'], seeds=seeds,
                 panel=None if args.seed_file else args.panel,
@@ -106,7 +107,7 @@ def evaluate(args):
                 action_contract=model.action_contract, decoder='category-first-greedy',
                 bc_manifest_sha256=progress['manifest_sha256'] if progress else None)
     save_json(output/'plan.json', plan)
-    init = (checkpoint['network'], checkpoint['back'], checkpoint['stake'], threads)
+    init = (checkpoint['network'], checkpoint['back'], checkpoint['stake'], threads, workers > 1)
     rows = []
     started = time.perf_counter()
 

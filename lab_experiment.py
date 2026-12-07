@@ -1,5 +1,6 @@
 """Workbench: player-visible entity attention. No upstream models or weights."""
 import os, re, secrets, time
+from lab_cpu import prefer_performance as _prefer_performance_cores, worker_limit
 from lab_files import read_json, save_json as save
 from lab_reward import Bill, REWARD_KEYS, budget_config, first_ante_rewards
 from lab_speed import TrainingPulse
@@ -12,7 +13,9 @@ ROOT=Path(__file__).resolve().parent
 DATA=Path(os.environ.get('BALATRO_LAB_EXPERIMENT_HOME',ROOT/'runs/interactive-lab'))
 BACKS=['b_'+x for x in 'red blue yellow green black magic nebula ghost abandoned checkered zodiac painted anaglyph plasma erratic'.split()]
 STAKES='WHITE RED GREEN BLACK BLUE PURPLE ORANGE GOLD'.split()
-TRAIN_DEFAULT=dict(rate=.035,every=500,size=8,opening_assist=False,opening_samples=DEFAULT_SAMPLES)
+RL_DEFAULTS=dict(gamma=1.,entropy_coef=0.,step_cap=1200,sample_steps=0)
+RL_LIMITS=dict(gamma=(0,1),entropy_coef=(0,1),step_cap=(1,10000),sample_steps=(0,128))
+TRAIN_DEFAULT=dict(rate=.035,every=500,size=8,opening_assist=False,opening_samples=DEFAULT_SAMPLES)|RL_DEFAULTS
 LEGACY_REWARD_DEFAULT=dict(small=1.,big=1.,boss=1.,blind_progress=.3,loss_discard_penalty=0.)
 DEFAULT=TRAIN_DEFAULT|first_ante_rewards()
 SPACE='player-attn-v1'
@@ -25,9 +28,19 @@ def selection(back,stake,slot='main'):
     if not isinstance(slot,str) or not re.fullmatch(r'[a-z0-9_\u3400-\u4dbf\u4e00-\u9fff-]{1,32}',slot):raise ValueError('实验名限 1–32 个汉字、小写英文字母、数字、短横线或下划线')
     return DATA/SPACE/back/f'stake-{stake}'/('exp-'+slot)
 
+def rl_options(cfg):
+    """Episode kwargs shared by persisted recipes, workers and direct callers."""
+    options={k:cfg.get(k,v) for k,v in RL_DEFAULTS.items()}
+    for k,(lo,hi) in RL_LIMITS.items():
+        value=options[k]
+        types=(int,) if k in ('step_cap','sample_steps') else (int,float)
+        if type(value) not in types or not lo<=value<=hi:raise ValueError('参数超出范围：'+k)
+    return options
+
+
 def config(c):
     if not isinstance(c,dict):raise ValueError('奖励配方不完整')
-    c={'opening_assist':False,'opening_samples':DEFAULT_SAMPLES,'loss_discard_penalty':0.,**c}
+    c={'opening_assist':False,'opening_samples':DEFAULT_SAMPLES,'loss_discard_penalty':0.,**c,**rl_options(c)}
     limits=LIMITS
     if REWARD_KEYS & c.keys():
         expected=DEFAULT.keys()
@@ -63,6 +76,7 @@ def batch_count(value):
 
 DEFAULT_WORKERS=8
 DEFAULT_MINIBATCH=8
+CHECKPOINT_INTERVAL=5.
 
 def thread_count(value):
     if type(value)!=int or not 1<=value<=16:raise ValueError('CPU 线程数须为 1–16 的整数')
@@ -108,6 +122,8 @@ def initialize_defaults():
     path=DATA/'workbench-defaults.json'
     if path.exists():
         saved=read_json(path)
+        # Missing RL keys alone are filled in memory; only the existing reward
+        # migration can require a rewrite at startup.
         if not {'ante_rewards','loss_discard_penalty'} <= saved['config'].keys():
             save(path,saved|dict(config=default_config(saved['config']),revision=secrets.token_hex(12)))
         return
@@ -194,6 +210,7 @@ def clean_checkpoint(cp):
         from opening_pretrain import clean_progress
         if cp['network'] is None:raise ValueError('预训练进度缺少权重')
         result['opening_pretrain']=clean_progress(cp['opening_pretrain'])
+    if 'count' in cp:result['count']=batch_count(cp['count'])
     if 'init_seed' in cp:
         if type(cp['init_seed'])!=int or not 0<=cp['init_seed']<2**53:raise ValueError('无效的模型初始化种子')
         result['init_seed']=cp['init_seed']
@@ -219,57 +236,10 @@ def minibatch_episodes():
         raise ValueError('BALATRO_LAB_MINIBATCH 须为 1–64 的整数')
     return int(raw)
 
-def _prefer_performance_cores(threads=1):
-    # Prevent Windows 11 from throttling a headless CREATE_NO_WINDOW worker into
-    # EcoQoS or migrating single-thread training onto low-power LP-E cores.
-    if os.name!='nt':return
-    try:
-        import ctypes,struct
-        from ctypes import wintypes
-        k32=ctypes.WinDLL('kernel32',use_last_error=True)
-        k32.GetCurrentProcess.restype=wintypes.HANDLE
-        k32.GetCurrentThread.restype=wintypes.HANDLE
-        k32.SetProcessInformation.argtypes=(wintypes.HANDLE,ctypes.c_int,ctypes.c_void_p,wintypes.DWORD)
-        k32.SetProcessInformation.restype=wintypes.BOOL
-        k32.SetThreadInformation.argtypes=(wintypes.HANDLE,ctypes.c_int,ctypes.c_void_p,wintypes.DWORD)
-        k32.SetThreadInformation.restype=wintypes.BOOL
-        class _PowerThrottle(ctypes.Structure):
-            _fields_=[('Version',ctypes.c_uint32),('ControlMask',ctypes.c_uint32),('StateMask',ctypes.c_uint32)]
-        proc=k32.GetCurrentProcess();th=k32.GetCurrentThread()
-        opt=_PowerThrottle(1,1,0)  # PROCESS/THREAD_POWER_THROTTLING_EXECUTION_SPEED = off
-        k32.SetProcessInformation(proc,4,ctypes.byref(opt),ctypes.sizeof(opt))
-        k32.SetThreadInformation(th,3,ctypes.byref(opt),ctypes.sizeof(opt))
-        k32.GetSystemCpuSetInformation.argtypes=(ctypes.c_void_p,wintypes.ULONG,ctypes.POINTER(wintypes.ULONG),wintypes.HANDLE,wintypes.ULONG)
-        k32.GetSystemCpuSetInformation.restype=wintypes.BOOL
-        sz=wintypes.ULONG(0)
-        k32.GetSystemCpuSetInformation(None,0,ctypes.byref(sz),0,0)
-        if not sz.value:return
-        buf=ctypes.create_string_buffer(sz.value)
-        if not k32.GetSystemCpuSetInformation(buf,sz.value,ctypes.byref(sz),0,0):return
-        off=0;cpus=[]
-        while off+20<=sz.value:
-            rec_sz,rec_type,cid,_grp,_lp,_core,_llc,_numa,eff=struct.unpack_from('<IIIHBBBBB',buf,off)
-            if rec_sz==0:break
-            if rec_type==0:cpus.append((cid,eff))
-            off+=rec_sz
-        classes={eff for _,eff in cpus}
-        if len(classes)<=1:return
-        top=max(classes);fast=[cid for cid,eff in cpus if eff==top]
-        if len(fast)<threads:return
-        arr=(wintypes.ULONG*len(fast))(*fast)
-        k32.SetProcessDefaultCpuSets.argtypes=(wintypes.HANDLE,ctypes.POINTER(wintypes.ULONG),wintypes.ULONG)
-        k32.SetProcessDefaultCpuSets.restype=wintypes.BOOL
-        k32.SetThreadSelectedCpuSets.argtypes=(wintypes.HANDLE,ctypes.POINTER(wintypes.ULONG),wintypes.ULONG)
-        k32.SetThreadSelectedCpuSets.restype=wintypes.BOOL
-        k32.SetProcessDefaultCpuSets(proc,arr,len(fast))
-        k32.SetThreadSelectedCpuSets(th,arr,len(fast))
-    except Exception:
-        pass
-
 def run(back,stake,slot,mode,count,run_id=None):
     from train import seed_for
     from player_attention import restore,dump,checkpoint_head,PRIOR_HEAD,BC_HEAD
-    from player_runner import episode,apply_update
+    from player_runner import EpisodeStepLimit, episode,apply_update
     import numpy as np
     import torch
     prefs=workbench_defaults() if (DATA/'workbench-defaults.json').exists() else None
@@ -277,8 +247,10 @@ def run(back,stake,slot,mode,count,run_id=None):
     workers=worker_processes() if 'BALATRO_LAB_WORKERS' in os.environ or prefs is None else prefs['workers']
     minibatch=minibatch_episodes() if 'BALATRO_LAB_MINIBATCH' in os.environ or prefs is None else prefs['minibatch']
     d=selection(back,stake,slot);cp=checkpoint(back,stake,slot);cfg=cp['config']
+    workers=worker_limit(workers)
+    to_valid=cfg['every']-cp['games']%cfg['every'] if cfg['every'] else None
     need_train_pool=workers>1 and minibatch>1 and (mode=='continuous' or (mode=='batch' and count>=4))
-    need_valid_pool=workers>1 and cfg['size']>=4 and (mode=='validate' or mode=='continuous' or (cfg['every'] and count>=cfg['every']))
+    need_valid_pool=workers>1 and cfg['size']>=4 and (mode=='validate' or mode=='continuous' or (to_valid is not None and count>=to_valid))
     from opening_pretrain import needs_warmup,warmup
     progress=cp.get('opening_pretrain');budget=cfg['opening_samples']
     kind=checkpoint_head(cp['network'],checkpoint_spec(cp));prior=kind==PRIOR_HEAD
@@ -287,12 +259,8 @@ def run(back,stake,slot,mode,count,run_id=None):
     do_opening=kind not in (PRIOR_HEAD,BC_HEAD) and mode!='validate' and cfg['opening_assist'] and needs_warmup(back,progress,budget)
     need_opening_pool=do_opening and workers>1 and minibatch>1
     use_pool=need_train_pool or need_valid_pool or need_opening_pool
-    if use_pool:
-        torch.set_num_threads(1)
-    else:
-        _prefer_performance_cores(threads)
-        torch.set_num_threads(threads)
-    model=restore(cp['network'],checkpoint_spec(cp));kw=dict(back=back,stake=stake);pause=DATA/'pause'
+    torch.set_num_threads(_prefer_performance_cores(1 if use_pool else threads))
+    model=restore(cp['network'],checkpoint_spec(cp));kw=dict(back=back,stake=stake,**rl_options(cfg));pause=DATA/'pause'
     def heartbeat(data):
         # A locked optional telemetry file must never halt a training job.
         try:save(DATA/'live.json',data,timeout=.05)
@@ -364,7 +332,8 @@ def run(back,stake,slot,mode,count,run_id=None):
                 for i in range(cfg['size']):
                     if pause.exists():return
                     seed=seeds[i];t=Tape() if i<KEEP_VALID else None;bill=Bill(cfg)
-                    r,_=episode(model,seed,np.random.default_rng(i),bill=bill,observe=pulse.observer(t),**kw)
+                    with torch.inference_mode():
+                        r,_=episode(model,seed,np.random.default_rng(i),bill=bill,observe=pulse.observer(t),**kw)
                     rows.append(dict(games=cp['games'],first_small=bill.first_small,seed=seed,win=r['win'],ante=r['ante'],clears=bill.clears,chips=bill.chips,loss_discards=bill.loss_discards,reward=sum(bill.parts),id='v'+stamp+'-'+str(i)))
                     if t is not None:samples.append(t.record(rows[-1]))
                     pulse.validated()
@@ -374,58 +343,62 @@ def run(back,stake,slot,mode,count,run_id=None):
             best=d/'best.json';old=read_json(best)['validation'][-1] if best.exists() else None
             if old is None or old.get('stage',0)!=row['stage'] or (row['wins']/row['n'],row['ante'])>(old['wins']/old['n'],old['ante']):save(best,cp)
         if mode=='validate':valid();return
-        done=0
+        done=0;pending_traces={};due=time.monotonic()+CHECKPOINT_INTERVAL
+        committed=cp['games']
+
+        def flush():
+            nonlocal due,committed
+            if committed==cp['games']:return
+            cp['network']=dump(model)
+            for i,(row,tape) in pending_traces.items():
+                save(d/f'train-trace-{i}.json',tape.record(row))
+            save(d/'latest.json',cp)
+            committed=cp['games'];pending_traces.clear()
+            due=time.monotonic()+CHECKPOINT_INTERVAL
+
         while not pause.exists() and (mode=='continuous' or done<count):
             rem=count-done if mode=='batch' else minibatch
             b=min(minibatch,rem)
-            if cfg['every']:
-                to_valid=cfg['every']-(cp['games']%cfg['every'])
-                b=min(b,to_valid)
+            if cfg['every']:b=min(b,cfg['every']-(cp['games']%cfg['every']))
             pulse.begin('train');started=time.perf_counter()
-            if b==1:
-                g=cp['games'];seed=seed_for('TRAIN',g);bill=Bill(cfg);t=Tape()
-                r,updates=episode(model,seed,np.random.default_rng(67128+g),training=True,bill=bill,observe=pulse.observer(t),**kw)
-                apply_update(model,updates,cfg['rate'])
-                cp.update(network=dump(model),games=g+1,wins=cp['wins']+r['win'],last=dict(seed=seed,progress=bill.progress,first_small=bill.first_small,counts=bill.counts,clears=bill.clears,chips=bill.chips,loss_discards=bill.loss_discards,parts=bill.parts,reward=sum(bill.parts),ante=r['ante'],win=r['win']))
-                row=dict(stage=cp.get('stage',0),games=g+1,id='t'+str(g+1),**cp['last'])
-                save(d/f'train-trace-{(g+1)%KEEP_TRAIN}.json',t.record(row))
-                cp['history']=(cp['history']+[row])[-120:];append_block(cp,g+1,row['reward'],row['ante'])
-                save(d/'latest.json',cp);done+=1
-                pulse.trained(r['steps'],time.perf_counter()-started,cp['games'],cp['wins']);pulse.publish()
-            else:
-                g0=cp['games']
-                if need_train_pool:
-                    items=[(g0+k,seed_for('TRAIN',g0+k),True) for k in range(b)]
+            g0=cp['games'];trace_start=max(0,b-KEEP_TRAIN)
+            items=[(g0+k,seed_for('TRAIN',g0+k),k>=trace_start) for k in range(b)]
+            try:
+                if need_train_pool and b>1:
                     results,updates=pool.train_batch(model,items)
                 else:
                     results=[];acc=None
-                    for k in range(b):
-                        gk=g0+k;seed=seed_for('TRAIN',gk);bill=Bill(cfg);t=Tape()
-                        r,u=episode(model,seed,np.random.default_rng(67128+gk),training=True,bill=bill,observe=pulse.observer(t),**kw)
-                        if acc is None:acc=[x.to(torch.float64) for x in u]
-                        else:
-                            for a,x in zip(acc,u):a.add_(x)
-                        bd=dict(progress=bill.progress,first_small=bill.first_small,counts=bill.counts,clears=bill.clears,chips=bill.chips,loss_discards=bill.loss_discards,parts=bill.parts)
-                        results.append((gk,seed,r,bd,(list(t.frames),t.steps,t.last_input)))
-                    updates=[(a/b).to(torch.float32) for a in acc]
-                apply_update(model,updates,cfg['rate'])
-                net=dump(model);stage=cp.get('stage',0)
-                trace_start=max(0,b-KEEP_TRAIN)
-                for idx,(gk,seed,r,bd,td) in enumerate(results):
-                    last=dict(seed=seed,progress=bd['progress'],first_small=bd['first_small'],counts=bd['counts'],clears=bd['clears'],chips=bd['chips'],loss_discards=bd['loss_discards'],parts=bd['parts'],reward=sum(bd['parts']),ante=r['ante'],win=r['win'])
-                    cp.update(games=gk+1,wins=cp['wins']+r['win'],last=last)
-                    row=dict(stage=stage,games=gk+1,id='t'+str(gk+1),**last)
+                    for gk,seed,trace in items:
+                        bill=Bill(cfg);t=Tape() if trace else None
+                        r,u=episode(model,seed,np.random.default_rng(67128+gk),training=True,
+                                    bill=bill,observe=pulse.observer(t),**kw)
+                        if b>1:
+                            if acc is None:acc=[x.to(torch.float64) for x in u]
+                            else:
+                                for a,x in zip(acc,u):a.add_(x)
+                        bd=dict(progress=bill.progress,first_small=bill.first_small,counts=bill.counts,
+                                clears=bill.clears,chips=bill.chips,loss_discards=bill.loss_discards,parts=bill.parts)
+                        results.append((gk,seed,r,bd,(list(t.frames),t.steps,t.last_input) if t else None))
+                    updates=u if b==1 else [(a/b).to(torch.float32) for a in acc]
+            except EpisodeStepLimit:
+                flush()  # keep successful prior minibatches, never the failed one
+                raise
+            apply_update(model,updates,cfg['rate'])
+            per_game=(time.perf_counter()-started)/b;stage=cp.get('stage',0)
+            for gk,seed,r,bd,td in results:
+                last=dict(seed=seed,**bd,reward=sum(bd['parts']),ante=r['ante'],win=r['win'])
+                cp.update(games=gk+1,wins=cp['wins']+r['win'],last=last)
+                row=dict(stage=stage,games=gk+1,id='t'+str(gk+1),**last)
+                if td is not None:
                     t=Tape();t.frames.extend(td[0]);t.steps=td[1];t.last_input=td[2]
-                    rec=t.record(row)
-                    if idx>=trace_start:save(d/f'train-trace-{(gk+1)%KEEP_TRAIN}.json',rec)
-                    cp['history']=(cp['history']+[row])[-120:];append_block(cp,gk+1,row['reward'],row['ante'])
-                cp['network']=net
-                save(d/'latest.json',cp);done+=b
-                per_game=(time.perf_counter()-started)/b
-                for gk,_,r,_,_ in results:
-                    pulse.trained(r['steps'],per_game,gk+1,cp['wins'])
-                pulse.publish()
-            if cfg['every'] and cp['games']%cfg['every']==0:valid()
+                    pending_traces[(gk+1)%KEEP_TRAIN]=row,t
+                cp['history']=(cp['history']+[row])[-120:];append_block(cp,gk+1,row['reward'],row['ante'])
+                pulse.trained(r['steps'],per_game,gk+1,cp['wins'])
+            done+=b;pulse.publish()
+            if cfg['every'] and cp['games']%cfg['every']==0:
+                flush();valid()
+            elif time.monotonic()>=due:flush()
+        flush()  # manual pause and normal completion are durable
     finally:
         if pool is not None:pool.close()
 

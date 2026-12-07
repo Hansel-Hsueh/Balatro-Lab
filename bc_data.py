@@ -7,10 +7,11 @@ resolved again from the executed engine action in the current public candidates.
 from dataclasses import dataclass
 import gzip
 import hashlib
+from io import BytesIO, TextIOWrapper
 import json
-import math
 from pathlib import Path
 import random
+from sys import float_info
 
 from player_actions import behavior_choices
 from player_observation import SCHEMA
@@ -67,6 +68,7 @@ class Episode:
     sha256: str
     back: str
     stake: int
+    cache: object = None  # private session-local feature index; never part of the manifest
 
     def identity(self):
         # Relocating identical tapes does not change the train/validation split.
@@ -82,11 +84,22 @@ def decision(row):
     if not actions:
         raise ValueError('a recorded decision has no public candidate actions')
     target = canonical_action(row.get('action'))
-    indices = [i for i, action in enumerate(actions)
-               if canonical_action(action.engine()) == target]
+    op = target[0] if isinstance(target, tuple) and target else None
+    if op in ('PlayHand', 'Discard') and len(target) == 2 and isinstance(target[1], tuple):
+        # The hand action is already a tuple of public slots. Avoid building
+        # and recursively canonicalizing hundreds of identical engine wrappers.
+        slots = tuple(('hand', index) for index in target[1])
+        indices = [i for i, a in enumerate(actions) if a.op == op and a.targets == slots]
+    else:
+        indices = [i for i, a in enumerate(actions)
+                   if a.op == op and canonical_action(a.engine()) == target]
     if len(indices) != 1:
         raise ValueError('executed action must match exactly one public candidate')
     return Decision(view, actions, indices[0])
+
+
+def _nonnegative_score(value):
+    return type(value) in (int, float) and 0 <= value <= float_info.max
 
 
 def _terminal_proof(end, last):
@@ -98,38 +111,56 @@ def _terminal_proof(end, last):
             or proof['clear'] != end['win']):
         raise ValueError('terminal win and final-transition proof disagree')
     view = last['view']
-    if (type(proof['before_ante']) is not int or proof['before_ante'] != view.get('ante_num')
+    uncredited = end.get('uncredited', False)
+    if (type(uncredited) is not bool or (end['win'] and uncredited)
+            or type(proof['before_ante']) is not int or type(view.get('ante_num')) is not int
+            or proof['before_ante'] != view['ante_num']
+            or ('ante' in end and (type(end['ante']) is not int or end['ante'] != proof['before_ante']))
             or type(proof['after_ante']) is not int or proof['after_ante'] < 1
             or type(proof['raw_won']) is not bool or type(proof['mr_bones']) is not bool
-            or type(proof['score']) not in (int, float) or not math.isfinite(proof['score'])):
+            or not _nonnegative_score(proof['score'])):
         raise ValueError('terminal proof does not match the last public state')
-    if not end['win']:
-        if proof['state'] != 'GAME_OVER':
-            raise ValueError('a losing episode must end at GAME_OVER')
+    if not end['win'] and not uncredited:
+        if proof['state'] != 'GAME_OVER' or proof['after_ante'] > 8:
+            raise ValueError('a losing episode must end at GAME_OVER unless marked uncredited')
         return
-    boss = next((b for b in view.get('blinds', {}).values()
-                 if b.get('type') == 'BOSS' and b.get('status') == 'CURRENT'), {})
-    target = proof['target']
+
+    current = [b for b in view.get('blinds', {}).values() if b.get('status') == 'CURRENT']
+    boss = current[0] if len(current) == 1 and current[0].get('type') == 'BOSS' else {}
+    target, score = proof['target'], proof['score']
+    before_score = view.get('round', {}).get('chips')
     action = canonical_action(last.get('action'))
-    paid = (type(target) in (int, float) and math.isfinite(target) and target > 0
-            and target == boss.get('score')
-            and (proof['score'] >= target or (proof['mr_bones'] and proof['score'] >= .25*target
-                 and any(j.get('key') == 'j_mr_bones' for j in view.get('jokers', [])))))
-    if not (action and action[0] == 'PlayHand' and view.get('state') == 'SELECTING_HAND'
-            and proof['before_ante'] == 8 and proof['after_ante'] > 8
-            and proof['state'] == 'ROUND_EVAL' and proof['boss_status'] == 'DEFEATED'
-            and proof['raw_won'] and paid):
-        raise ValueError('winning episode lacks a completed Ante 8 Boss transition')
+    if not (isinstance(action, tuple) and action and action[0] == 'PlayHand'
+            and view.get('state') == 'SELECTING_HAND' and proof['before_ante'] == 8
+            and proof['after_ante'] == 9 and proof['state'] == 'ROUND_EVAL'
+            and proof['boss_status'] == 'DEFEATED' and proof['raw_won'] and boss
+            and ('blind' not in proof or proof['blind'] == boss.get('name'))
+            and _nonnegative_score(target) and target > 0 and _nonnegative_score(boss.get('score'))
+            and target == boss['score'] and _nonnegative_score(before_score)
+            and before_score < target and score >= before_score):
+        raise ValueError('invalid completed Ante 8 Boss transition')
+    bones = (proof['mr_bones'] and score >= .25*target
+             and any(j.get('key') == 'j_mr_bones' for j in view.get('jokers', [])))
+    if (proof['mr_bones'] and not bones) or end['win'] != (score >= target or bones):
+        raise ValueError('terminal credit disagrees with the score and Mr. Bones proof')
+    # The referee counts a completed but unpaid transition as a loss, even if
+    # the engine sets raw_won. Its last play must be a real public candidate.
+    decision(last)
 
 
-def read_episode(path):
+def read_episode(path, *, raw=None):
     """Validate one entire file before exposing any of its decisions to training."""
     path = Path(path)
-    opener = gzip.open if path.name.endswith('.gz') else open
+    compressed = path.name.endswith('.gz')
+    if raw is None:
+        stream = (gzip.open if compressed else open)(path, 'rt', encoding='utf8')
+    else:
+        source = BytesIO(raw)
+        stream = TextIOWrapper(gzip.GzipFile(fileobj=source) if compressed else source, encoding='utf8')
     rows = []
     end = None
     condition = None
-    with opener(path, 'rt', encoding='utf8') as f:
+    with stream as f:
         for lineno, line in enumerate(f, 1):
             if not line.strip():
                 continue
@@ -179,13 +210,28 @@ def discover(inputs):
     return paths
 
 
-def scan(inputs):
+def scan(inputs, *, expected_digests=None, on_episode=None, feature_cache=None):
+    paths = discover(inputs)
+
+    def raw_episodes():
+        for path in paths:
+            digest = digest_file(path)
+            if expected_digests is not None and digest != expected_digests.get(path):
+                raise ValueError(f'{path}: trajectory changed after source selection')
+            rows, end, (back, stake) = read_episode(path)
+            for row in rows:
+                decision(row)  # Fail before training if the label is unrepresentable.
+            yield Episode(path, end['seed'].upper(), len(rows), digest, back, stake)
+
+    stream = raw_episodes() if feature_cache is None else feature_cache.prepare(paths, expected_digests)
     episodes = []
-    for path in discover(inputs):
-        rows, end, (back, stake) = read_episode(path)
-        for row in rows:
-            decision(row)  # Fail before training if the executed action is unrepresentable.
-        episodes.append(Episode(path, end['seed'].upper(), len(rows), digest_file(path), back, stake))
+    try:
+        for episode in stream:
+            episodes.append(episode)
+            if on_episode is not None:
+                on_episode(episode)
+    finally:
+        stream.close()
     return episodes
 
 
@@ -227,22 +273,28 @@ def batches(episodes, batch_size, *, seed=None, buffer_size=128):
         rng.shuffle(order)
     pending = []
     for episode in order:
-        if digest_file(episode.path) != episode.sha256:
-            raise ValueError(f'{episode.path}: trajectory changed after manifest validation')
-        rows, _, _ = read_episode(episode.path)
+        if episode.cache is None:
+            if digest_file(episode.path) != episode.sha256:
+                raise ValueError(f'{episode.path}: trajectory changed after manifest validation')
+            rows, _, _ = read_episode(episode.path)
+            resolve = decision
+        else:
+            rows = list(episode.cache.offsets)
+            resolve = episode.cache.reader(episode.path)
         if seed is not None:
             rng.shuffle(rows)
         for row in rows:
-            sample = decision(row)
-            if len(sample.actions) == 1:
-                continue  # No choice means identically zero hard-label CE.
+            sample = resolve(row)
+            if sample is None or (episode.cache is None and len(sample.actions) == 1):
+                continue  # Preserve forced steps in the shuffle, but not in the loss.
             pending.append(sample)
             if len(pending) >= buffer_size:
                 if seed is not None:
                     rng.shuffle(pending)
-                while len(pending) >= batch_size:
-                    yield pending[:batch_size]
-                    del pending[:batch_size]
+                whole = len(pending)//batch_size*batch_size
+                for i in range(0, whole, batch_size):
+                    yield pending[i:i+batch_size]
+                del pending[:whole]
     if seed is not None:
         rng.shuffle(pending)
     for i in range(0, len(pending), batch_size):

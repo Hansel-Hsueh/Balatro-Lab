@@ -4,7 +4,7 @@ Only the forecast is fit to chip labels. The strategic residual, decision to pla
 item use, discards and shop actions continue to learn from episode returns.
 """
 from dataclasses import dataclass
-from functools import cached_property, lru_cache
+from functools import cached_property
 from math import log, log1p
 from typing import NamedTuple
 
@@ -12,18 +12,14 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from player_attention import PlayerAttention, PRIOR_HEAD, TARGET_SLOTS, AREAS, encode, vocab
-from player_choice import families, draw
+from player_attention import PlayerAttention, PRIOR_HEAD, TARGET_SLOTS, AREAS, candidate_affine, encode, play_symbol_ids
+from player_choice import families, draw, merge_families
+from player_kernels import cross_attention, hand_slots, selected_sum
 from player_observation import tokens
-from player_preview import PublicHints, DRAW_FEATURES, PLAY_KINDS, hand_selection
+from player_preview import PublicHints, DRAW_FEATURES, hand_selection
 
 _HAND = AREAS.index('hand')
 _HAND_MEMORY = frozenset(('board','round','blind','hand','jokers'))
-
-
-@lru_cache(1)
-def _play_symbols():
-    return tuple(vocab().get(kind,1) if kind else 0 for kind in PLAY_KINDS)
 
 
 @dataclass
@@ -101,9 +97,8 @@ class CandidateReader(nn.Module):
         return self.read_query(self.query(x),memory)
 
     def read_query(self,query,memory):
-        q=query.tanh().unsqueeze(0);mem=memory.unsqueeze(0)
-        z=self.attn(q,mem,mem,need_weights=False)[0]
-        return self.norm((q+z)[0])
+        q=query.tanh()
+        return self.norm(q+cross_attention(self.attn,q,memory))
 
 
 class LocalRead(nn.Module):
@@ -172,6 +167,13 @@ class PublicPrior(PlayerAttention):
         inputs=self._entity_inputs(cat,num);table,board=self._attend_entities(inputs)
         return Context(table,board,self._area_starts(refs),view,tuple(z for z,_ in rows),inputs.detach())
 
+    def board_context_batch(self,views):
+        views=list(views);rows=[tokens(v) for v in views]
+        cats,nums,refs=zip(*(encode(v,r) for v,r in zip(views,rows)))
+        states,inputs=self._encoded_batch(zip(cats,nums))
+        return [Context(*self._table(z),self._area_starts(ref),v,tuple(k for k,_ in r),x.detach())
+                for z,x,ref,v,r in zip(states,inputs,refs,views,rows)]
+
     @torch.no_grad()
     def reordered_context(self,ctx,layout):
         # The hand's public slot numbers change, so attention must still run
@@ -186,17 +188,14 @@ class PublicPrior(PlayerAttention):
 
     def _play_features(self,ctx,actions):
         hand=ctx.hand;d=self.spec.width
-        layout=hand_selection(actions,len(hand));slots=torch.as_tensor(layout.slots,device=hand.device)
-        k=slots.size(1)
+        layout=hand_selection(actions,len(hand));k=layout.slots.shape[1]
         kinds,panel=ctx.hints.play_panel(layout)
         panel=torch.as_tensor(panel,dtype=hand.dtype,device=hand.device)
         lin=self.play.query;w=lin.weight
         # Same affine layer as [board, slot_1, ..., slot_5, symbol, panel],
         # but project the board, hand slots and symbols before gathering.
-        slot_w=w[:,d:(1+k)*d].reshape(d,k,d).transpose(0,1).reshape(k*d,d)
-        slot_z=F.pad(F.linear(hand,slot_w),(0,0,1,0)).view(len(hand)+1,k,d)
-        selected=slot_z[slots,torch.arange(k,device=hand.device)].sum(1)
-        symbols=self.symbol(torch.tensor(_play_symbols(),device=hand.device))
+        selected=hand_slots(hand,layout,w[:,d:(1+k)*d])
+        symbols=self.symbol(play_symbol_ids().to(hand.device))
         s=(TARGET_SLOTS+1)*d
         kind_z=F.linear(symbols,w[:,s:s+d])[torch.as_tensor(kinds,device=hand.device)]
         q=F.linear(ctx.board,w[:,:d],lin.bias)+selected+kind_z+F.linear(panel,w[:,-5:])
@@ -225,12 +224,7 @@ class PublicPrior(PlayerAttention):
         # the selected projections and subtract them from the held-role total.
         role_w=w[:,d:3*d].reshape(d,2,d).transpose(0,1).reshape(2*d,d)
         projected=F.linear(hand,role_w)
-        if layout.membership is not None:
-            membership=torch.as_tensor(layout.membership,dtype=hand.dtype,device=hand.device)
-            picked=membership @ projected
-        else:
-            slots=torch.as_tensor(layout.slots,device=hand.device)
-            picked=F.embedding(slots,F.pad(projected,(0,0,1,0))).sum(1)
+        picked=selected_sum(projected,layout)
         chosen,removed=picked.chunk(2,dim=1)
         q=(F.linear(ctx.board,w[:,:d],lin.bias)+chosen/count
            +(projected[:,d:].sum(0)-removed)/(n-count).clamp_min(1)+F.linear(odds,w[:,3*d:]))
@@ -238,13 +232,13 @@ class PublicPrior(PlayerAttention):
 
     def _control_features(self,ctx,actions):
         ids,p,_,size=self.action_layout(ctx.starts,actions)
-        selected=F.pad(ctx.table[p],(0,0,0,TARGET_SLOTS-p.size(1))).flatten(1)
-        x=torch.cat((ctx.board.expand(len(ids),-1),self.ops(ids),selected,size),1)
-        q=self.head[1](self.head[0](x)).unsqueeze(0);all_tokens=ctx.table[1:].unsqueeze(0)
-        return self.control_norm(q[0]+self.control_attn(q,all_tokens,all_tokens,need_weights=False)[0][0])
+        table=ctx.table
+        q=self.head[1](candidate_affine(table,ctx.board,ids.to(table.device),p.to(table.device),size.to(table),
+                                        self.head[0],self.ops.weight,-1))
+        return self.control_norm(q+cross_attention(self.control_attn,q,table[1:]))
 
-    def decision_scores(self,ctx,actions,selecting,*,batches=None):
-        groups=families(actions,separate_items=True);scores=[];indices=[]
+    def decision_scores(self,ctx,actions,selecting,*,batches=None,flat=True):
+        groups=families(actions,separate_items=True);scores=[]
         compare=selecting and len(groups)>1;best=draw_best=ctx.board.new_zeros(1)
         proposals=[torch.zeros_like(ctx.board[0])]*4
         for family,ix in groups:
@@ -266,11 +260,10 @@ class PublicPrior(PlayerAttention):
                 # Compare one proposal per family, not the total mass of its many
                 # subsets. Gate gradients don't teach a branch to game its summary.
                 proposals[family]=vals.detach().softmax(0) @ batch.hidden.detach()
-            indices.extend(ix);scores.append(vals)
+            scores.append(vals)
         if len(groups)==1:return scores[0],None,groups
-        flat=torch.cat(scores);raw=torch.empty_like(flat).index_copy(0,torch.tensor(indices,device=best.device),flat)
         gate=self.family_gate(torch.cat((ctx.board[0],*proposals,best,draw_best,best.new_tensor(ctx.resources)))) if compare else None
-        return raw,gate,groups
+        return merge_families(scores,groups) if flat or not compare else None,gate,groups
 
     def teacher_module(self):return self.forecast.calibrate
 
@@ -287,7 +280,7 @@ class PublicPrior(PlayerAttention):
     def order_candidate(self,ctx,move):
         return self._play_batch(ctx,[move]) if move.op=='PlayHand' else CandidateBatch(self._control_features(ctx,[move]))
 
-    def decide_order(self,ctx,alternative,move,layout,training,rng,*,before=None,after=None):
+    def order_logits(self,ctx,alternative,move,layout,*,before=None,after=None):
         # Compare one proposed physical order to keeping the original. Both are
         # public input permutations, not game rollouts. Items have no chip label.
         with torch.no_grad():
@@ -297,7 +290,10 @@ class PublicPrior(PlayerAttention):
             moved=sum(i!=j for i,j in enumerate(layout))/len(layout)
             evidence=torch.cat((ctx.board[0],(after.hidden-before.hidden)[0],delta,delta.new_tensor([moved])))
         attempt=self.order_switch(evidence)
-        choice,lp=draw(torch.cat((torch.zeros_like(attempt),attempt)),training,rng)
+        return torch.cat((torch.zeros_like(attempt),attempt))
+
+    def decide_order(self,ctx,alternative,move,layout,training,rng,*,before=None,after=None):
+        choice,lp=draw(self.order_logits(ctx,alternative,move,layout,before=before,after=after),training,rng)
         return bool(choice),lp
 
     def order_priority(self,ctx,move,n):return super().order_priority((ctx.table,ctx.board,ctx.starts),move,n)

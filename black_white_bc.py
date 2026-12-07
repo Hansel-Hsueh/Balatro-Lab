@@ -19,12 +19,12 @@ import tempfile
 
 import numpy as np
 import torch
-from torch.nn import functional as F
-
 from bc_data import batches, digest_file, fingerprint, manifest, scan, split_episodes
+from bc_features import FeatureCache, load_batch
+from lab_cpu import prefer_performance, worker_limit
 from lab_files import publish_temp, read_json, save_json
 from player_attention import BC_HEAD, dump, fresh_model, restore
-from player_choice import families
+from player_choice import joint_family_logits, merge_families
 
 SCHEMA = 'balatro-behavior-clone/1'
 _HASH = re.compile(r'[0-9a-f]{64}')
@@ -35,6 +35,9 @@ def clean_progress(value):
     """Validate portable provenance when a workbench checkpoint is imported."""
     if not isinstance(value, dict):
         raise ValueError('invalid behavior-cloning progress')
+    if value.get('schema') == 'balatro-behavior-clone/games-2':
+        from bc_game_schedule import provenance
+        return provenance(value)
     value = json.loads(json.dumps(value, allow_nan=False))
     if (value.get('schema') != SCHEMA or value.get('objective') != 'executed-action-ce'
             or value.get('action_contract') != 'public-view-choice/1'):
@@ -89,37 +92,57 @@ def clean_progress(value):
     return value
 
 
-def _greedy_index(logits, sample):
-    # Match the runner's category-first greedy decoder, using the joint logits.
-    groups = families(sample.actions)
-    if sample.view['state'] == 'SELECTING_HAND' and len(groups) > 1:
-        mass = torch.stack([logits[rows].logsumexp(0) for _, rows in groups])
-        rows = groups[int(mass.argmax())][1]
-        return rows[int(logits[rows].argmax())]
-    return int(logits.argmax())
+def _hard_ce(model, batch, *, want_logits=False):
+    samples = load_batch(batch)
+    scores = model.encoded_scores(samples)
+    losses, logits = [], []
+    hits = 0
+    for sample, (vals, gate, groups) in zip(samples, scores):
+        if not 0 <= sample.target < sum(len(v) for v in vals):
+            raise IndexError('BC executed-action index is out of range')
+        if gate is None:
+            raw = merge_families(vals, groups)
+            losses.append(-raw.log_softmax(0)[sample.target])
+            if not want_logits:
+                hits += int(raw.detach().argmax()) == sample.target
+        else:
+            at, within = next((i, rows.index(sample.target)) for i, (_, rows) in enumerate(groups)
+                              if sample.target in rows)
+            present = gate[[f for f, _ in groups]]
+            losses.append(-present.log_softmax(0)[at] - vals[at].log_softmax(0)[within])
+            if not want_logits:
+                # Decode category first, without reconstructing a flat tensor.
+                f = int(present.detach().argmax())
+                hits += groups[f][1][int(vals[f].detach().argmax())] == sample.target
+        if want_logits:
+            logits.append(joint_family_logits(vals, gate, groups))
+    return torch.stack(losses).mean(), logits if want_logits else hits
 
 
 def hard_action_loss(model, batch):
-    """Only actual action indices supervise the student's own joint distribution."""
-    logits = model.forward_batch([s.view for s in batch], [s.actions for s in batch])
-    losses = [F.cross_entropy(x[None], torch.tensor([s.target], device=x.device))
-              for x, s in zip(logits, batch)]
-    return torch.stack(losses).mean(), logits
+    """Hard-label CE and diagnostic joint logits in original candidate order."""
+    return _hard_ce(model, batch, want_logits=True)
+
+
+@torch.inference_mode()
+def evaluate_batch(model, batch):
+    loss, hits = _hard_ce(model, batch)
+    return float(loss), hits
 
 
 def train_batch(model, optimizer, batch, *, clip_grad=1.):
     model.train()
     optimizer.zero_grad(set_to_none=True)
-    loss, logits = hard_action_loss(model, batch)
+    loss, hits = _hard_ce(model, batch)
     if not torch.isfinite(loss):
         raise RuntimeError('non-finite BC loss; no optimizer update applied')
     loss.backward()
     torch.nn.utils.clip_grad_norm_(model.parameters(), clip_grad, error_if_nonfinite=True)
     optimizer.step()
-    return float(loss.detach()), sum(_greedy_index(x.detach(), s) == s.target for x, s in zip(logits, batch))
+    return float(loss.detach()), hits
 
 
-def run_epoch(model, episodes, settings, *, epoch=0, optimizer=None):
+def run_epoch(model, episodes, settings, *, epoch=0, optimizer=None, on_batch=None, lanes=None):
     train = optimizer is not None
     model.train(train)
     total = correct = updates = 0
@@ -127,18 +150,19 @@ def run_epoch(model, episodes, settings, *, epoch=0, optimizer=None):
     stream = batches(episodes, settings['batch_size'],
                      seed=settings['seed']+epoch if train else None,
                      buffer_size=settings['buffer_size'])
+    step = lanes.train_batch if lanes is not None else train_batch
+    evaluate = lanes.evaluate_batch if lanes is not None else evaluate_batch
     for batch in stream:
         if train:
-            loss, hits = train_batch(model, optimizer, batch, clip_grad=settings['clip_grad'])
+            loss, hits = step(model, optimizer, batch, clip_grad=settings['clip_grad'])
             updates += 1
         else:
-            with torch.no_grad():
-                loss_tensor, logits = hard_action_loss(model, batch)
-                loss = float(loss_tensor)
-                hits = sum(_greedy_index(x, s) == s.target for x, s in zip(logits, batch))
+            loss, hits = evaluate(model, batch)
         total += len(batch)
         correct += hits
         loss_sum += loss * len(batch)
+        if on_batch is not None:
+            on_batch(dict(loss=loss_sum/total, accuracy=correct/total, decisions=total))
     if not total:
         raise ValueError('dataset contains no decisions with more than one candidate')
     return dict(loss=loss_sum/total, accuracy=correct/total, decisions=total), updates
@@ -210,9 +234,6 @@ def load_optimizer(optimizer, path, expected_digest):
 
 
 def train(args):
-    from bc_policy import BC_SPEC
-    import lab_experiment as lab
-
     output = args.output.resolve()
     if output.exists() and not args.resume:
         raise ValueError('output already exists; use a new directory or --resume')
@@ -225,63 +246,123 @@ def train(args):
             or not all(math.isfinite(x) for x in (args.rate, args.weight_decay, args.clip_grad))
             or args.rate <= 0 or args.weight_decay < 0 or args.clip_grad <= 0):
         raise ValueError('invalid BC training settings')
-    torch.set_num_threads(args.threads)
-    training = scan(args.train)
-    validation = scan(args.validation) if args.validation else None
-    training, validation = split_episodes(training, validation, fraction=args.validation_fraction, seed=args.seed)
+    from lab_experiment import worker_processes
+    workers = getattr(args, 'workers', None)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    prefer_performance(settings['threads'])
+    with FeatureCache(output.parent, workers or worker_processes()) as cache:
+        training = scan(args.train, feature_cache=cache)
+        validation = scan(args.validation, feature_cache=cache) if args.validation else None
+        training, validation = split_episodes(training, validation, fraction=args.validation_fraction, seed=args.seed)
+        return fit(training, validation, output, settings, epochs=args.epochs, resume=args.resume, workers=workers)
+
+
+def fit(training, validation, output, settings, *, epochs, resume, spec=None,
+        on_progress=None, after_epoch=None, workers=None):
+    """Train an already validated split. A truthy after_epoch stops after commit.
+
+    on_progress(epoch, phase, metrics) reports at phase start (metrics=None)
+    and after each minibatch. latest.json owns the committed epoch and history.
+    spec changes only the BC model shape; when omitted, use the CLI/legacy shape.
+    """
+    from bc_lanes import BCLanes
+    from bc_policy import BC_SPEC
+    import lab_experiment as lab
+
+    spec = BC_SPEC if spec is None else spec
+    if workers is None:
+        workers = min(lab.worker_processes(), max(1, settings['batch_size']//4),
+                      max(1, sum(e.steps for e in training)//256))
+    workers = worker_limit(workers)
+    threads = prefer_performance(settings['threads'] if workers == 1 else 1)
+    torch.set_num_threads(threads)
     data = manifest(training, validation)
     identity = fingerprint(data)
+    manifest_path = output/'manifest.json'
+    best_path = output/'best-bc.json'
     prior = None
-    if args.resume:
+    if resume:
         checkpoint = read_json(output/'latest.json')
         prior = clean_progress(checkpoint.get('behavior_clone'))
-        if (prior['manifest_sha256'] != identity or fingerprint(read_json(output/'manifest.json')) != identity
+        if (prior['manifest_sha256'] != identity or fingerprint(read_json(manifest_path)) != identity
                 or prior['settings'] != settings):
             raise ValueError('resume requires exactly the same data split and training settings')
         if (checkpoint.get('games') != 0 or fingerprint(checkpoint.get('network')) != prior['network_sha256']
                 or (checkpoint.get('back'), checkpoint.get('stake')) != (training[0].back, training[0].stake)):
             raise ValueError('checkpoint changed outside BC; its optimizer can no longer be resumed')
-        model = restore(checkpoint['network'], BC_SPEC)
+        if 'model_spec' in checkpoint and checkpoint['model_spec'] != spec.to_dict():
+            raise ValueError('resume requires the original BC model shape')
+        model = restore(checkpoint['network'], spec)
         if model.head_kind != BC_HEAD:
             raise ValueError('resume checkpoint is not architecture C')
     else:
-        model = fresh_model(BC_SPEC, seed=args.seed, head_kind=BC_HEAD)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=args.rate, weight_decay=args.weight_decay)
+        model = fresh_model(spec, seed=settings['seed'], head_kind=BC_HEAD)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=settings['rate'], weight_decay=settings['weight_decay'])
     if prior:
         load_optimizer(optimizer, output/prior['optimizer_file'], prior['optimizer_sha256'])
     else:
-        output.mkdir(parents=True, exist_ok=False)
-        save_json(output/'manifest.json', data)
+        output.mkdir(parents=True, exist_ok=True)
+        if manifest_path.exists():
+            if fingerprint(read_json(manifest_path)) != identity:
+                raise ValueError('uncommitted BC run has a different data manifest')
+        else:
+            save_json(manifest_path, data)
     completed = prior['epochs'] if prior else 0
     updates = prior['updates'] if prior else 0
     best = prior['best_validation_loss'] if prior else float('inf')
+    history = checkpoint.get('bc_history', []) if prior else []
+    best_epoch = prior.get('best_epoch') if prior else None
+    if prior and (best_epoch == completed or
+                  (best_epoch is None and not best_path.is_file()
+                   and prior['last_metrics']['validation']['loss'] == best)):
+        # Repair the export if the process stopped between latest and best.
+        saved_best = read_json(best_path) if best_path.is_file() else {}
+        if saved_best.get('behavior_clone') != prior:
+            save_json(best_path, checkpoint)
+    train_seeds = [e.seed for e in training]
+    validation_seeds = [e.seed for e in validation]
     print(json.dumps(dict(event='bc_start', parameters=sum(p.numel() for p in model.parameters()),
                           train_episodes=len(training), validation_episodes=len(validation),
-                          completed_epochs=completed, target_epochs=args.epochs)), flush=True)
-    for epoch in range(completed+1, args.epochs+1):
-        train_metrics, count = run_epoch(model, training, settings, epoch=epoch, optimizer=optimizer)
-        validation_metrics, _ = run_epoch(model, validation, settings)
-        updates += count
-        improved = validation_metrics['loss'] < best
-        best = min(best, validation_metrics['loss'])
-        optimizer_file, optimizer_hash = save_optimizer(optimizer, output, epoch)
-        network = dump(model)
-        train_seeds = [e.seed for e in training]
-        validation_seeds = [e.seed for e in validation]
-        progress = clean_progress(dict(schema=SCHEMA, objective='executed-action-ce', action_contract='public-view-choice/1',
-                         epochs=epoch, updates=updates, train_seeds=train_seeds, validation_seeds=validation_seeds,
-                         train_seed_sha256=fingerprint(train_seeds), validation_seed_sha256=fingerprint(validation_seeds),
-                         manifest_sha256=identity, settings=settings, optimizer_file=optimizer_file,
-                         optimizer_sha256=optimizer_hash, network_sha256=fingerprint(network),
-                         last_metrics=dict(train=train_metrics, validation=validation_metrics), best_validation_loss=best))
-        cp = lab.blank_checkpoint(training[0].back, training[0].stake, 'bc-c',
-                                  dict(lab.DEFAULT, opening_assist=False), BC_SPEC)
-        cp.update(network=network, init_seed=args.seed, behavior_clone=progress)
-        save_json(output/'latest.json', cp)
-        if improved:
-            save_json(output/'best-bc.json', cp)
-        print(json.dumps(dict(event='bc_epoch', epoch=epoch, updates=updates,
-                              train=train_metrics, validation=validation_metrics)), flush=True)
+                          completed_epochs=completed, target_epochs=epochs, workers=workers)), flush=True)
+
+    def observer(epoch, phase):
+        if on_progress is None:
+            return None
+        on_progress(epoch, phase, None)
+        return lambda metrics: on_progress(epoch, phase, metrics)
+
+    with BCLanes(workers, threads) as lanes:
+        for epoch in range(completed+1, epochs+1):
+            train_metrics, count = run_epoch(model, training, settings, epoch=epoch, optimizer=optimizer,
+                                             on_batch=observer(epoch, 'train'), lanes=lanes)
+            validation_metrics, _ = run_epoch(model, validation, settings, on_batch=observer(epoch, 'validation'),
+                                               lanes=lanes)
+            updates += count
+            improved = validation_metrics['loss'] < best
+            if improved:
+                best, best_epoch = validation_metrics['loss'], epoch
+            optimizer_file, optimizer_hash = save_optimizer(optimizer, output, epoch)
+            network = dump(model)
+            progress = clean_progress(dict(schema=SCHEMA, objective='executed-action-ce', action_contract='public-view-choice/1',
+                             epochs=epoch, updates=updates, train_seeds=train_seeds, validation_seeds=validation_seeds,
+                             train_seed_sha256=fingerprint(train_seeds), validation_seed_sha256=fingerprint(validation_seeds),
+                             manifest_sha256=identity, settings=settings, optimizer_file=optimizer_file,
+                             optimizer_sha256=optimizer_hash, network_sha256=fingerprint(network),
+                             last_metrics=dict(train=train_metrics, validation=validation_metrics),
+                             best_validation_loss=best, best_epoch=best_epoch))
+            row = dict(round=epoch, **{phase: dict(loss=m['loss'], accuracy=m['accuracy'])
+                                      for phase, m in progress['last_metrics'].items()})
+            history.append(row)
+            cp = lab.blank_checkpoint(training[0].back, training[0].stake, 'bc-c',
+                                      dict(lab.DEFAULT, opening_assist=False), spec)
+            cp.update(network=network, init_seed=settings['seed'], behavior_clone=progress, bc_history=history)
+            save_json(output/'latest.json', cp)
+            if improved:
+                save_json(best_path, cp)
+            print(json.dumps(dict(event='bc_epoch', epoch=epoch, updates=updates,
+                                  train=train_metrics, validation=validation_metrics)), flush=True)
+            if after_epoch is not None and after_epoch(row, validation_metrics):
+                break
     return output/'latest.json'
 
 
@@ -299,6 +380,7 @@ def parser():
     p.add_argument('--clip-grad', type=float, default=1.)
     p.add_argument('--seed', type=int, default=67128)
     p.add_argument('--threads', type=int, default=1)
+    p.add_argument('--workers', type=int, choices=range(1, 17), help='CPU lanes (auto by default; not part of the resume contract)')
     p.add_argument('--resume', action='store_true')
     return p
 

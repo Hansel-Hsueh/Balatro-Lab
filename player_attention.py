@@ -6,9 +6,12 @@ import numpy as np
 import torch
 from torch import nn
 import torch.nn.functional as F
+from torch.nn.utils.rnn import pad_sequence
 from jackdaw.engine.data import load
 from player_observation import AREAS, tokens
-from player_choice import families, joint_logits
+from player_choice import families, joint_logits, merge_families
+from player_kernels import entity_layer, hand_slots, ordered_slots
+from player_preview import PLAY_KINDS, hand_selection
 from attention_spec import AttentionSpec, DEFAULT_SPEC
 
 OPS='SelectBlind SkipBlind RerollBoss PlayHand Discard CashOut NextRound Reroll BuyCard BuyAndUse RedeemVoucher OpenBooster PickPackCard SkipPack SellCard UseConsumable SwapHandRight SwapJokersRight'.split()
@@ -24,6 +27,11 @@ def vocab():
     for c in load('cards').values():vals.update((c['value'],c['suit']))
     vals.update('SELECTING_HAND BLIND_SELECT ROUND_EVAL SHOP PACK_OPENING GAME_OVER Small Big Boss SMALL BIG BOSS SELECT CURRENT UPCOMING DEFEATED SKIPPED foil holo polychrome negative Arcana Spectral Standard Buffoon Celestial'.split())
     return {s:i+2 for i,s in enumerate(sorted(vals))}  # 0=absent; 1=unknown public symbol
+
+@lru_cache(1)
+@torch.inference_mode(False)
+def play_symbol_ids():
+    return torch.tensor([vocab().get(kind,1) if kind else 0 for kind in PLAY_KINDS],device='cpu')
 
 PRIOR_HEAD='public-prior/1'
 BC_HEAD='behavior-clone/1'
@@ -41,7 +49,7 @@ def architecture(spec=DEFAULT_SPEC,head_kind=SPLIT_HEAD):
     if head_kind in (PRIOR_HEAD,BC_HEAD,SPLIT_HEAD,ORDERED_HEAD):layout+=('candidate-head',head_kind,TARGET_SLOTS)
     elif head_kind!=LEGACY_HEAD:raise ValueError('未知的候选动作头')
     if head_kind==BC_HEAD:
-        from player_preview import DRAW_FEATURES, PLAY_KINDS
+        from player_preview import DRAW_FEATURES
         layout+=('pre-ln-gelu-final-ln/1','held-mean-count/1',PLAY_KINDS,DRAW_FEATURES,
                  'proposal-gate/1','public-view-choice/1','no-hand-order')
     return hashlib.sha256(repr(layout).encode()).hexdigest()
@@ -81,22 +89,35 @@ def encode(v,rows=None):
     return torch.from_numpy(cat),torch.from_numpy(num),refs
 
 _OP_INDEX={op:i for i,op in enumerate(OPS)}
+_ZONE_INDEX={z:i+1 for i,z in enumerate(AREAS)}  # zone 0 is padding
+_HAND=AREAS.index('hand')
 
 @torch.inference_mode(False)
-def _action_layout(actions,starts):
-    # A layout first seen during inference must still be usable in backward.
-    # encode() emits each area's slot tokens contiguously. Zero is padding.
-    base=dict(zip(AREAS,starts));ids=[];pointers=[]
+def _relative_layout(actions):
+    # Cache the public slot layout, not board positions (which shift with the
+    # catalogue, history, etc.). Cached tensors must also work in backward.
+    ids=[];zones=[];slots=[]
+    width=max(1,max(len(a.targets)+a.op.startswith('Swap') for a in actions))
     for a in actions:
-        ids.append(_OP_INDEX[a.op]);ix=[base[z]+i for z,i in a.targets]
-        if a.op.startswith('Swap'):ix.append(ix[0]+1)
-        pointers.append(ix)
-    width=max(1,max(map(len,pointers)))
-    p=torch.tensor([row+[0]*(width-len(row)) for row in pointers],dtype=torch.long)
-    n=(p!=0).sum(1,keepdim=True)
-    return torch.tensor(ids,dtype=torch.long),p,n.clamp(min=1),n/5
+        ids.append(_OP_INDEX[a.op]);targets=a.targets
+        if a.op.startswith('Swap'):
+            z,i=targets[0];targets=(*targets,(z,i+1))
+        pad=[0]*(width-len(targets))
+        zones.append([_ZONE_INDEX[z] for z,_ in targets]+pad)
+        slots.append([i for _,i in targets]+pad)
+    zones=torch.tensor(zones,dtype=torch.long)
+    counts=zones.count_nonzero(dim=1).unsqueeze(1)
+    return (torch.tensor(ids,dtype=torch.long),zones,torch.tensor(slots,dtype=torch.long),
+            counts.clamp_min(1),counts/5)
 
-_cached_layout=lru_cache(512)(_action_layout)
+_cached_layout=lru_cache(512)(_relative_layout)
+
+
+def candidate_affine(table, board, ids, pointers, size, layer, ops, size_col):
+    d=table.size(1);k=pointers.size(1);w=layer.weight
+    if k>TARGET_SLOTS:raise ValueError('候选动作目标数超过有序输入槽位')
+    return (F.linear(board,w[:,:d],layer.bias)+F.embedding(ids,F.linear(ops,w[:,d:2*d]))
+            +ordered_slots(table,pointers,w[:,2*d:(2+k)*d])+size*w[:,size_col])
 
 class PlayerAttention(nn.Module):
     def __init__(self,spec=DEFAULT_SPEC,head_kind=SPLIT_HEAD):
@@ -138,11 +159,43 @@ class PlayerAttention(nn.Module):
         return self._encoded_context(*encode(view))
 
     def _entity_inputs(self,cat,num):
-        return self.norm((self.symbol(cat)*self.field).sum(1)+self.num(num))
+        cat=cat.to(device=self.field.device,dtype=torch.long);num=num.to(self.num.weight)
+        base=self.num(num)
+        # Imported weights can have a nonzero padding row. The dense fallback
+        # preserves that row's forward/field contribution and embedding semantics.
+        if cat.device.type!='cpu' or self.symbol.weight[0].detach().count_nonzero().item():
+            return self.norm(base+(self.symbol(cat)*self.field).sum(1))
+        row,col=cat.nonzero(as_tuple=True)
+        return self.norm(base.index_add(0,row,self.symbol(cat[row,col])*self.field[col]))
+
+    def _encode_batch(self,inputs,mask):
+        for layer in self.attn:inputs=entity_layer(layer,inputs,mask)
+        return inputs
 
     def _attend_entities(self,x):
-        z=self.attn(x[None])[0]
-        return torch.cat((z.new_zeros(1,self.spec.width),z)),z[:1]
+        return self._table(self._encode_batch(x[None],None)[0])
+
+    @staticmethod
+    def _table(z):
+        return torch.cat((z.new_zeros(1,z.size(1)),z)),z[:1]
+
+    def _encoded_batch(self,encoded):
+        cats,nums=zip(*encoded);lengths=[len(cat) for cat in cats]
+        # Do not embed padding tokens; only the attention layer needs padding.
+        x=self._entity_inputs(torch.cat(cats),torch.cat(nums)) if len(cats)>1 else self._entity_inputs(cats[0],nums[0])
+        chunks=x.split(lengths)
+        if min(lengths)==max(lengths):
+            states=self._encode_batch(x.view(len(lengths),lengths[0],self.spec.width),None)
+        else:
+            padded=pad_sequence(chunks,batch_first=True)
+            keep=torch.arange(padded.size(1),device=x.device)[None,:]<torch.tensor(lengths,device=x.device)[:,None]
+            states=self._encode_batch(padded,keep[:,None,None,:])
+        return [z[:n] for z,n in zip(states,lengths)],chunks
+
+    def board_context_batch(self,views):
+        cats,nums,refs=zip(*(encode(v) for v in views))
+        states,_=self._encoded_batch(zip(cats,nums))
+        return [(*self._table(z),self._area_starts(r)) for z,r in zip(states,refs)]
 
     @staticmethod
     def _area_starts(refs):
@@ -154,24 +207,33 @@ class PlayerAttention(nn.Module):
 
     @staticmethod
     def action_layout(starts,actions):
-        return _cached_layout(tuple(actions),starts) if len(actions)<=1024 else _action_layout(actions,starts)
+        ids,zones,slots,counts,size=(_cached_layout(tuple(actions)) if len(actions)<=1024 else _relative_layout(actions))
+        return ids,slots+torch.tensor((0,*starts),dtype=torch.long)[zones],counts,size
 
     def _score_choices(self,ctx,actions,head,*,teacher=False):
         table,z0,starts=ctx
         return self._head(table,z0,*self.action_layout(starts,actions),head=head,op_weights=self.ops.weight.detach() if teacher else self.ops.weight)
 
+    def score_family(self,ctx,actions,family,*,hand_count=None):
+        head=(self.head,self.discard_head,self.other_head)[family]
+        if family>=2 or hand_count is None:return self._score_choices(ctx,actions,head)
+        table,z0,starts=ctx;d=self.spec.width;layer=head[0];w=layer.weight
+        hand=table[starts[_HAND]:starts[_HAND]+hand_count]
+        selection=hand_selection(actions,hand_count);k=selection.slots.shape[1]
+        if k>TARGET_SLOTS:raise ValueError('候选动作目标数超过有序输入槽位')
+        op=self.ops.weight[_OP_INDEX['PlayHand' if family==0 else 'Discard']]
+        size=torch.as_tensor(selection.sizes,device=table.device).unsqueeze(1).div(5).to(table.dtype)
+        h=(F.linear(z0,w[:,:d],layer.bias)+F.linear(op,w[:,d:2*d])
+           +hand_slots(hand,selection,w[:,2*d:(2+k)*d])+size*w[:,-1])
+        return head[2](head[1](h)).squeeze(-1)
+
     def decision_scores(self,ctx,actions,selecting):
         if self.head_kind!=SPLIT_HEAD:
             return self._score_choices(ctx,actions,self.head),None,None
         groups=families(actions)
-        heads=(self.head,self.discard_head,self.other_head)
-        if len(groups)==1:
-            return self._score_choices(ctx,actions,heads[groups[0][0]]),None,groups
-        scores=[];rows=[]
-        for family,ix in groups:
-            scores.append(self._score_choices(ctx,[actions[i] for i in ix],heads[family]));rows.extend(ix)
-        raw=torch.empty(len(actions),device=ctx[0].device,dtype=ctx[0].dtype).index_copy(0,torch.tensor(rows,device=ctx[0].device),torch.cat(scores))
-        return raw,self.family_gate(ctx[1])[0] if selecting else None,groups
+        scores=[self.score_family(ctx,actions if len(groups)==1 else [actions[i] for i in ix],f)
+                for f,ix in groups]
+        return merge_families(scores,groups),self.family_gate(ctx[1])[0] if selecting and len(groups)>1 else None,groups
 
     def forward(self,view,actions):
         raw,gate,groups=self.decision_scores(self.board_context(view),actions,view['state']=='SELECTING_HAND')
@@ -201,16 +263,11 @@ class PlayerAttention(nn.Module):
         head=self.head if head is None else head
         ops=self.ops.weight if op_weights is None else op_weights
         D=self.spec.width;lin=head[0];W=lin.weight
+        ids=ids.to(table.device);p=p.to(table.device);size=size.to(table)
         if self.head_kind!=LEGACY_HEAD:
-            K=p.size(1)
-            if K>TARGET_SLOTS:raise ValueError('候选动作目标数超过有序输入槽位')
-            T1=table.size(0)
-            w_slots=W[:,2*D:(2+K)*D].view(D,K,D).transpose(0,1).reshape(K*D,D)
-            slots=F.linear(table,w_slots).view(T1,K,D).transpose(0,1).reshape(K*T1,D)
-            shifted=p+torch.arange(K,device=p.device,dtype=torch.long)*T1
-            h=(F.linear(z0,W[:,:D],lin.bias)+F.embedding(ids,F.linear(ops,W[:,D:2*D]))
-               +F.embedding(shifted,slots).sum(1)+size*W[:,-1])
+            h=candidate_affine(table,z0,ids,p,size,lin,ops,-1)
             return head[2](head[1](h)).squeeze(-1)
+        counts=counts.to(table.device)
         # Exact legacy layout for existing checkpoints only.
         first=F.linear(table,W[:,2*D:3*D]);rest=F.linear(table,W[:,3*D:4*D])
         h=(F.linear(z0,W[:,:D],lin.bias)+F.embedding(ids,F.linear(ops,W[:,D:2*D]))

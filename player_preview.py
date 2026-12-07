@@ -32,17 +32,39 @@ class HandSelection(NamedTuple):
     sizes: np.ndarray
     masks: np.ndarray | None
     membership: np.ndarray | None
+    position: np.ndarray | None  # ordered slot/card indicator for the small-hand GEMM
 
 
-def _selection(targets,n):
-    sizes=np.fromiter(map(len,targets),dtype=np.intp,count=len(targets))
-    width=max(1,max(map(len,targets),default=0))
-    slots=np.array([[i+1 for _,i in row]+[0]*(width-len(row)) for row in targets],dtype=np.intp).reshape(len(targets),width)
-    masks=membership=None
+def _selection_arrays(slots,n):
+    sizes=np.count_nonzero(slots,axis=1)
+    masks=membership=position=None
     if n<=_MAX_MASK_HAND:
         masks=np.bitwise_or.reduce(_SLOT_BITS[slots],axis=1)
         membership=((masks[:,None]&_SLOT_BITS[1:n+1])!=0).astype(np.float32)
-    return HandSelection(slots,sizes,masks,membership)
+        if 16<=len(slots)<=1024:
+            position=np.zeros((len(slots),slots.shape[1]*n),dtype=np.float32)
+            row,col=np.nonzero(slots)
+            position[row,col*n+slots[row,col]-1]=1
+    return HandSelection(slots,sizes,masks,membership,position)
+
+
+def _selection(targets,n):
+    width=max(1,max(map(len,targets),default=0))
+    slots=np.array([[i+1 for _,i in row]+[0]*(width-len(row)) for row in targets],dtype=np.intp).reshape(len(targets),width)
+    return _selection_arrays(slots,n)
+
+
+@lru_cache(128)
+def _binary_selection(data, width, n):
+    # Own writable storage for torch.as_tensor; bytes are the compact cache key.
+    slots=np.frombuffer(data,dtype='<u2').astype(np.intp).reshape(-1,width)
+    return _selection_arrays(slots,n)
+
+
+def selection_from_slots(slots,n):
+    if n<=_MAX_MASK_HAND and len(slots)<=1024:
+        return _binary_selection(slots.astype('<u2',copy=False).tobytes(),slots.shape[1],n)
+    return _selection_arrays(slots.astype(np.intp,copy=False),n)
 
 
 # Cache only public slot combinatorics, shared by plays and discards.

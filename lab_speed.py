@@ -3,6 +3,19 @@ from collections import deque
 import time
 
 
+class BatchRate:
+    """BC decisions per wall second, weighted over the last 20 completed batches."""
+    def __init__(self):
+        self.samples=deque(maxlen=20)
+
+    def record(self,steps,seconds):
+        if steps>0 and seconds>0:self.samples.append((steps,seconds))
+
+    def steps_s(self):
+        if not self.samples:return None
+        return sum(n for n,_ in self.samples)/sum(s for _,s in self.samples)
+
+
 class TrainingPulse:
     INTERVAL=.25
     def __init__(self,run,start_games,wins,emit,clock=time.perf_counter):

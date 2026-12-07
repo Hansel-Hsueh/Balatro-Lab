@@ -163,7 +163,10 @@ class BehaviorClonePolicyTests(unittest.TestCase):
                        teacher_logits=[1e9], end={'win': True},
                        future_draw_order=['H_A'] * 52)
         with torch.no_grad():
-            original, modified = model.forward_batch([self.view, changed], [actions, actions])
+            # Compare the same batch lane: different lanes may use different
+            # vectorized tails even when their input tensors are identical.
+            _, original = model.forward_batch([self.view, self.view], [actions, actions])
+            _, modified = model.forward_batch([self.view, changed], [actions, actions])
         torch.testing.assert_close(original, modified, rtol=0, atol=0)
 
     def test_batch_contract_rejects_misaligned_or_empty_candidates(self):
