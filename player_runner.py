@@ -4,8 +4,8 @@ import secrets
 import torch
 from jackdaw.core import Game, IllegalActionError
 from outcome import true_win
-from player_actions import moves
-from player_attention import PRIOR_HEAD, SPLIT_HEAD, ORDERED_HEAD, LEGACY_HEAD
+from player_actions import moves, behavior_choices
+from player_attention import PRIOR_HEAD, SPLIT_HEAD, ORDERED_HEAD, LEGACY_HEAD, BC_HEAD
 from player_choice import choose, families, explain_choice
 from player_order import order_groups, choose_order, submit_ordered
 from player_observation import project
@@ -16,7 +16,8 @@ def episode(model,seed,rng,*,back,stake,bill,training=False,observe=None):
     # Key is independent of panel seed/RNG. Opaque handles are discarded by project().
     key=secrets.randbits(64);view=project(game.player_view(key));history=deque(maxlen=8)
     if (view['deck'],view['stake'])!=(back,stake):raise RuntimeError('开局牌组或注色不符')
-    kind=getattr(model,'head_kind',None);prior=kind==PRIOR_HEAD;split=prior or kind==SPLIT_HEAD
+    kind=getattr(model,'head_kind',None);prior=kind==PRIOR_HEAD;clone=kind==BC_HEAD
+    split=prior or clone or kind==SPLIT_HEAD
     params=list(model.parameters()) if training else []
     updates=[torch.zeros_like(p) for p in params]
     actor_params=params;actor_updates=updates
@@ -40,7 +41,7 @@ def episode(model,seed,rng,*,back,stake,bill,training=False,observe=None):
         # Split models only have standalone joker reorders. Hand permutations
         # terminate inside a committed plan; they do not advance policy time.
         limit=sum(len(view[z])*(len(view[z])-1)//2 for z in zones)
-        choices=moves(view,allow_swap=swaps<limit,**opts)
+        choices=behavior_choices(view) if clone else moves(view,allow_swap=swaps<limit,**opts)
         if not choices:raise RuntimeError('当前决策没有动作：'+view['state'])
         ctx=gate=groups=None;batches=[]
         with torch.set_grad_enabled(training):
@@ -53,9 +54,10 @@ def episode(model,seed,rng,*,back,stake,bill,training=False,observe=None):
         while available is None or available:
             with torch.set_grad_enabled(training):
                 local_gate=gate
-                if prior and available is not None:
+                if (prior or clone) and available is not None:
                     batches=[]
-                    raw,local_gate,bags=model.decision_scores(ctx,[choices[i] for i in available],view['state']=='SELECTING_HAND',batches=batches)
+                    kw={'batches':batches} if prior else {}
+                    raw,local_gate,bags=model.decision_scores(ctx,[choices[i] for i in available],view['state']=='SELECTING_HAND',**kw)
                 else:
                     raw=logits if available is None else logits[available]
                     bags=groups if available is None or gate is None else families([choices[i] for i in available])
@@ -63,7 +65,7 @@ def episode(model,seed,rng,*,back,stake,bill,training=False,observe=None):
                 j,logp=choose(raw,local_gate,bags,training,rng,family_logits=family_logits)
                 move=choices[j if available is None else available[j]]
                 layout=();alternative=after=None
-                order=order_groups(view,move,verified_neutral=prior) if split else ()
+                order=order_groups(view,move,verified_neutral=prior) if split and not clone else ()
                 collect=order or (move.op in ('PlayHand','Discard') and (learning is not None or observe is not None))
                 candidate=chosen_candidate(batches,j) if prior and collect else None
                 if order and ctx is None:ctx=model.board_context(view)

@@ -1,5 +1,7 @@
 # 黑色牌组白注：轨迹老师
 
+学生训练入口现已提供：[C 架构完整轨迹行为克隆](BEHAVIOR_CLONE.md)，260,166 参数、无排序头，只监督实际 `action`。下面的成绩仍是各版老师的成绩，不是新学生的胜率。
+
 **目前已达标的是迁移老师（不是下面的 v2）：370/512 = 72.27%，全量重放通过。** 策略入口 `bw60_transfer.py`，验收和轨迹见 `runs/black-white-goal60/certified-transfer-02/`；复验方法及两次中断说明见 `runs/black-white-goal60/progress.md`。该老师使用上游 namecallfilter/antezero v0.2.0 的公开权重；上游源码与 MIT 许可证位于 `.runtime/antezero/antezero-0.2.0/`。
 
 ## v2：商店应急采购与弃牌比较

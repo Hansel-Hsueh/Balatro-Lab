@@ -169,21 +169,22 @@ async function updateModelForm(){
   const reset=lockedMismatch&&$('use-default-shape').checked;
   const invalid=modelKeys.find(k=>!Number.isInteger(s[k])||!$('model-'+k).validity.valid);
   const budget=$('opening-samples'),budgetSupported=Number.isInteger(exp.defaults?.config?.opening_samples);
-  const prior=exp.action_head==='public-prior/1';
-  $('legacy-opening').hidden=prior;$('mastery-note').hidden=!prior;
-  const invalidBudget=!prior&&budgetSupported&&$('opening-assist').checked&&!budget.validity.valid;
+  const prior=exp.action_head==='public-prior/1',clone=exp.action_head==='behavior-clone/1';
+  $('legacy-opening').hidden=prior||clone;$('mastery-note').hidden=!prior;
+  $('clone-note').hidden=!clone;
+  const invalidBudget=!prior&&!clone&&budgetSupported&&$('opening-assist').checked&&!budget.validity.valid;
   $('reward-fields').disabled=busy||!rewardSupported();
   const hasPenalty=lossPenaltySupported();
   $('loss-discard-field').disabled=!hasPenalty;
   put('loss-discard-note',hasPenalty?'仅出局时结算一次，不占预发额度。填 0 不扣分。':'请局后暂停并重启工作台，以启用此设置。');
   $('reward-legacy').hidden=!rewardSupported()||Array.isArray(exp.checkpoint.config.ante_rewards);
   const rewardError=previewBill();
-  budget.disabled=busy||!budgetSupported||prior;
+  budget.disabled=busy||!budgetSupported||prior||clone;
   const reason=invalid?'请输入范围内的整数：'+({layers:'层数',heads:'头数',width:'宽度'}[invalid])+'。':s.width%s.heads?'宽度必须能被头数整除。':'';
   const problem=reason||(invalidBudget?'预训练预算须为 1–100,000 手的整数。':rewardError);
   for(const k of modelKeys)$('model-'+k).disabled=busy;
   for(const k of ['train-batch','train-run','evaluate','save-model'])$(k).disabled=busy||!!problem;
-  $('opening-assist').disabled=busy||prior;
+  $('opening-assist').disabled=busy||prior||clone;
   $('new-prior').hidden=!exp.supports_public_prior;$('new-prior').disabled=busy||!!problem;
   $('reinitialize').disabled=busy;
   $('fork').disabled=busy||!!problem;$('import').disabled=busy;
@@ -194,13 +195,13 @@ async function updateModelForm(){
   $('model-note').textContent=problem||(busy?'有任务运行时不能覆盖设置；请先局后暂停。':reset?'已选择重置本模型，提交时会再次确认。':lockedMismatch?'当前模型 '+saved+' 与默认结构不同。继续或验证会沿用当前权重和结构；上方设置仍是新模型默认值。':'修改生效后，将作为其他实验和下次打开时的默认配置。');
   const kind=changed?(exp.default_action_head||'ordered-targets/1'):exp.action_head;
   $('upgrade-split').hidden=!exp.can_upgrade_split;$('upgrade-split').disabled=busy;
-  $('model-dims').textContent=reason?'':'每头 '+(s.width/s.heads)+' 维 · 前馈宽度 '+(2*s.width)+' · '+({'first-mean/1':'旧版首张/平均动作头','ordered-targets/1':'有序目标 · 共享动作头','split-play-discard/1':'出牌/弃牌独立评分 · 动作内手牌调序','public-prior/1':'公开牌型提示 · 局部估分监督 · 出弃牌专用注意力'}[kind]||'动作头');
+  $('model-dims').textContent=reason?'':'每头 '+(s.width/s.heads)+' 维 · 前馈宽度 '+(2*s.width)+' · '+({'first-mean/1':'旧版首张/平均动作头','ordered-targets/1':'有序目标 · 共享动作头','split-play-discard/1':'出牌/弃牌独立评分 · 动作内手牌调序','public-prior/1':'公开牌型提示 · 局部估分监督 · 出弃牌专用注意力','behavior-clone/1':'行为克隆 · 公开牌型与留手摘要 · 无手牌排序'}[kind]||'动作头');
   if(reason){$('model-size').textContent='无效结构';return}
   const sizeKey=kind+'/'+key;
   let count=changed?modelSizes.get(sizeKey):exp.parameters;
   if(count===undefined){
     $('model-size').textContent='计算参数量…';
-    try{count=(await api('/api/model-size?'+new URLSearchParams({...s,prior:kind==='public-prior/1'?'1':'0'}))).parameters;modelSizes.set(sizeKey,count)}
+    try{count=(await api('/api/model-size?'+new URLSearchParams({...s,head:kind,prior:kind==='public-prior/1'?'1':'0'}))).parameters;modelSizes.set(sizeKey,count)}
     catch(e){if(req===sizeVersion)$('model-size').textContent=e.message;return}
   }
   if(req===sizeVersion)$('model-size').textContent=fmt(count)+' 个可训练参数'
@@ -217,7 +218,7 @@ function readReward(){
 }
 function readCfg(){
   const budget=$('opening-samples'),saved=exp?.defaults?.config?.opening_samples;
-  return {...Object.fromEntries(cfgKeys.map(k=>[k,$(k).valueAsNumber])),...readReward(),opening_assist:$('opening-assist').checked,
+  return {...Object.fromEntries(cfgKeys.map(k=>[k,$(k).valueAsNumber])),...readReward(),opening_assist:exp?.action_head!=='behavior-clone/1'&&$('opening-assist').checked,
     ...(Number.isInteger(saved)?{opening_samples:budget.validity.valid?budget.valueAsNumber:saved}:{})};
 }
 function budgetTotals(amounts,total){
@@ -378,6 +379,10 @@ async function refreshExp(force=false){
     const status=!cert?'等待首次训练验收':cert.status==='done'?'固定课程已达标':cert.status==='limited'?'达到安全上限，未达标；实战训练未启动':'已暂停，可从完整批次续学';
     put('opening-pretrain-status',status+(cert?' · 已训练 '+cert.samples+' 例':''));
     $('mastery-rows').replaceChildren(...Object.entries(cert?.metrics||{}).map(([kind,orders])=>el('p','foot',kind+'：'+Object.entries(orders).map(([o,m])=>(o==='original'?'原序':'乱序')+' '+m.hits+'/'+m.n+'，估分对数误差 '+m.log_error.toFixed(3)).join('；'))));
+  }
+  if(s.action_head==='behavior-clone/1'){
+    const bc=cp.behavior_clone;
+    put('opening-pretrain-status',bc?'行为克隆已完成 '+fmt(bc.epochs)+' 轮 · '+fmt(bc.updates)+' 次更新':'此模型尚无完整轨迹行为克隆记录。');
   }
   if(force||expKey!==key||!editing){
     const pref=s.defaults;writeCfg(pref.config,formRevision===pref.revision);writeSpec(pref.model_spec);

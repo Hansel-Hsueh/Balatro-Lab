@@ -115,3 +115,12 @@ def moves(v,allow_swap=True,*,legacy_hand_swap=False):
         nj=len(v['jokers'])
         if nj>1:out.extend(_swap_moves('SwapJokersRight','jokers',nj-1))
     return out
+
+
+def behavior_choices(view):
+    """Public controls recorded by full-game demonstrations, in execution order.
+
+    A label identifies the executed Move.engine() action, not a teacher logit
+    or an index in a different candidate list. Hand ordering is not implicit.
+    """
+    return moves(view, allow_swap=view['state']=='SHOP')

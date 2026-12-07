@@ -175,16 +175,22 @@ def clean_checkpoint(cp):
     if not isinstance(cp,dict) or cp.get('format')!=FORMAT:raise ValueError('仅接受玩家视图注意力 v1 检查点，不载入旧模型')
     selection(cp['back'],cp['stake'],cp['slot']);cp={**cp,'config':config(cp['config'])}
     if type(cp['games'])!=int or type(cp['wins'])!=int or not 0<=cp['wins']<=cp['games']<=100000000:raise ValueError('无效局数')
-    from player_attention import restore,PRIOR_HEAD
+    from player_attention import restore,PRIOR_HEAD,BC_HEAD
     if cp['games'] and cp['network'] is None:raise ValueError('缺少已训练参数')
     spec=checkpoint_spec(cp);model=restore(cp['network'],spec);cp['model_spec']=spec.to_dict()
     result={k:cp[k] for k in ('format','back','stake','slot','games','wins','config','model_spec','network')}|dict(history=[],validation=[])
+    if model.head_kind==BC_HEAD and cp['config']['opening_assist']:
+        raise ValueError('行为克隆模型不使用首盲老师，请关闭开局预训练')
+    if 'behavior_clone' in cp:
+        from black_white_bc import clean_progress
+        if cp['network'] is None or model.head_kind!=BC_HEAD:raise ValueError('行为克隆记录和权重版本不相符')
+        result['behavior_clone']=clean_progress(cp['behavior_clone'])
     if 'opening_mastery' in cp:
         from opening_mastery import clean_progress
         if cp['network'] is None or model.head_kind!=PRIOR_HEAD:raise ValueError('课程进度和权重版本不相符')
         result['opening_mastery']=clean_progress(cp['opening_mastery'])
     if 'opening_pretrain' in cp:
-        if model.head_kind==PRIOR_HEAD:raise ValueError('旧预算记录不能代替新版课程验收')
+        if model.head_kind in (PRIOR_HEAD,BC_HEAD):raise ValueError('旧首盲预训练记录不适用于此模型')
         from opening_pretrain import clean_progress
         if cp['network'] is None:raise ValueError('预训练进度缺少权重')
         result['opening_pretrain']=clean_progress(cp['opening_pretrain'])
@@ -262,7 +268,7 @@ def _prefer_performance_cores(threads=1):
 
 def run(back,stake,slot,mode,count,run_id=None):
     from train import seed_for
-    from player_attention import restore,dump,checkpoint_head,PRIOR_HEAD
+    from player_attention import restore,dump,checkpoint_head,PRIOR_HEAD,BC_HEAD
     from player_runner import episode,apply_update
     import numpy as np
     import torch
@@ -275,8 +281,10 @@ def run(back,stake,slot,mode,count,run_id=None):
     need_valid_pool=workers>1 and cfg['size']>=4 and (mode=='validate' or mode=='continuous' or (cfg['every'] and count>=cfg['every']))
     from opening_pretrain import needs_warmup,warmup
     progress=cp.get('opening_pretrain');budget=cfg['opening_samples']
-    prior=checkpoint_head(cp['network'],checkpoint_spec(cp))==PRIOR_HEAD
-    do_opening=not prior and mode!='validate' and cfg['opening_assist'] and needs_warmup(back,progress,budget)
+    kind=checkpoint_head(cp['network'],checkpoint_spec(cp));prior=kind==PRIOR_HEAD
+    if kind==BC_HEAD and cfg['opening_assist']:
+        raise ValueError('行为克隆模型不使用首盲老师，请关闭开局预训练')
+    do_opening=kind not in (PRIOR_HEAD,BC_HEAD) and mode!='validate' and cfg['opening_assist'] and needs_warmup(back,progress,budget)
     need_opening_pool=do_opening and workers>1 and minibatch>1
     use_pool=need_train_pool or need_valid_pool or need_opening_pool
     if use_pool:
@@ -336,10 +344,14 @@ def run(back,stake,slot,mode,count,run_id=None):
                           on_progress=lambda state:pulse.pretraining(state,state['total'])):return
             if pause.exists():return
         def valid():
+            seeds=[seed_for('HOLDOUT',i) for i in range(cfg['size'])]
+            if kind==BC_HEAD:
+                from bc_data import check_evaluation_seeds
+                seeds=check_evaluation_seeds(seeds,cp.get('behavior_clone'))
             pulse.begin('validate',cfg['size'])
             rows=[];samples=[];stamp=str(time.time_ns())
             if pool is not None and cfg['size']>=4:
-                items=[(i,seed_for('HOLDOUT',i),i<KEEP_VALID) for i in range(cfg['size'])]
+                items=[(i,seeds[i],i<KEEP_VALID) for i in range(cfg['size'])]
                 results=pool.validate(model,items,on_done=pulse.validated,should_stop=pause.exists)
                 if results is None:return
                 for i,seed,r,bd,td in results:
@@ -351,7 +363,7 @@ def run(back,stake,slot,mode,count,run_id=None):
             else:
                 for i in range(cfg['size']):
                     if pause.exists():return
-                    seed=seed_for('HOLDOUT',i);t=Tape() if i<KEEP_VALID else None;bill=Bill(cfg)
+                    seed=seeds[i];t=Tape() if i<KEEP_VALID else None;bill=Bill(cfg)
                     r,_=episode(model,seed,np.random.default_rng(i),bill=bill,observe=pulse.observer(t),**kw)
                     rows.append(dict(games=cp['games'],first_small=bill.first_small,seed=seed,win=r['win'],ante=r['ante'],clears=bill.clears,chips=bill.chips,loss_discards=bill.loss_discards,reward=sum(bill.parts),id='v'+stamp+'-'+str(i)))
                     if t is not None:samples.append(t.record(rows[-1]))

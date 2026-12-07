@@ -7,14 +7,14 @@ from importlib.metadata import version
 from jackdaw.core import Game, IllegalActionError
 from black_white_teacher import decide
 from outcome import final_proof
-from player_actions import moves
+from player_actions import behavior_choices
 from player_observation import project
 
 ROOT=Path(__file__).resolve().parent
 
 def compact(x):return json.dumps(x,separators=(',',':'),ensure_ascii=False)
 def seed(tag,i):return hashlib.sha256(f'black-white-clone-1/{tag}/{i}'.encode()).hexdigest()[:8].upper()
-def choices(v):return moves(v,allow_swap=v['state']=='SHOP')
+def choices(v):return behavior_choices(v)
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def advance(g,v,a,key,hist):

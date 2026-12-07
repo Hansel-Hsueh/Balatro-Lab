@@ -26,6 +26,7 @@ def vocab():
     return {s:i+2 for i,s in enumerate(sorted(vals))}  # 0=absent; 1=unknown public symbol
 
 PRIOR_HEAD='public-prior/1'
+BC_HEAD='behavior-clone/1'
 SPLIT_HEAD='split-play-discard/1'
 ORDERED_HEAD='ordered-targets/1'
 LEGACY_HEAD='first-mean/1'
@@ -37,13 +38,17 @@ def architecture(spec=DEFAULT_SPEC,head_kind=SPLIT_HEAD):
     # model. Non-default head counts change semantics even when tensor sizes match.
     layout=(sorted(vocab()),CATS,NUMS,OPS,spec.width,'entity-attn/1')
     if spec!=DEFAULT_SPEC:layout+=('stack',spec.layers,spec.heads)
-    if head_kind in (PRIOR_HEAD,SPLIT_HEAD,ORDERED_HEAD):layout+=('candidate-head',head_kind,TARGET_SLOTS)
+    if head_kind in (PRIOR_HEAD,BC_HEAD,SPLIT_HEAD,ORDERED_HEAD):layout+=('candidate-head',head_kind,TARGET_SLOTS)
     elif head_kind!=LEGACY_HEAD:raise ValueError('未知的候选动作头')
+    if head_kind==BC_HEAD:
+        from player_preview import DRAW_FEATURES, PLAY_KINDS
+        layout+=('pre-ln-gelu-final-ln/1','held-mean-count/1',PLAY_KINDS,DRAW_FEATURES,
+                 'proposal-gate/1','public-view-choice/1','no-hand-order')
     return hashlib.sha256(repr(layout).encode()).hexdigest()
 
 def checkpoint_head(data,spec):
     if data is None:return SPLIT_HEAD
-    for kind in (PRIOR_HEAD,SPLIT_HEAD,ORDERED_HEAD,LEGACY_HEAD):
+    for kind in (PRIOR_HEAD,BC_HEAD,SPLIT_HEAD,ORDERED_HEAD,LEGACY_HEAD):
         if data.get('architecture')==architecture(spec,kind):return kind
     raise ValueError('权重架构不匹配')
 
@@ -213,6 +218,9 @@ class PlayerAttention(nn.Module):
         return head[2](head[1](h)).squeeze(-1)
 
 def _model(spec,head_kind):
+    if head_kind==BC_HEAD:
+        from bc_policy import BehaviorClone
+        return BehaviorClone(spec)
     if head_kind==PRIOR_HEAD:
         from prior_policy import PublicPrior
         return PublicPrior(spec)

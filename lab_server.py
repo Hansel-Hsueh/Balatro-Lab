@@ -249,6 +249,7 @@ def transfer(cp,d,obj):
     new=lab.blank_checkpoint(back,stake,slot,source['config'],lab.checkpoint_spec(source))
     new.update(network=source['network'],origin={k:source[k] for k in ('back','stake','slot','games')}|dict(version=version))
     if 'opening_mastery' in source:new['opening_mastery']=source['opening_mastery']  # generic course; paired with these weights
+    if 'behavior_clone' in source:new['behavior_clone']=source['behavior_clone']
     lab.save(out/'latest.json',new)
     for f in [out/'best.json',out/'validation.json',*(out/f'train-trace-{i}.json' for i in range(lab.KEEP_TRAIN))]:
         f.unlink(missing_ok=True)
@@ -256,7 +257,7 @@ def transfer(cp,d,obj):
 
 
 def experiment_state(back,stake,slot):
-    from player_attention import parameter_count,checkpoint_head,SPLIT_HEAD,ORDERED_HEAD,PRIOR_HEAD
+    from player_attention import parameter_count,checkpoint_head,SPLIT_HEAD,ORDERED_HEAD,PRIOR_HEAD,BC_HEAD
     cp=lab.checkpoint(back,stake,slot)
     state={k:v for k,v in cp.items() if k not in ('w','network')}
     status=experiment_live();info=status['job'];error=""
@@ -268,7 +269,7 @@ def experiment_state(back,stake,slot):
                    if 'PermissionError' in log and '.tmp' in log and ('latest.json' in log or 'best.json' in log) else log[-450:])
     d=lab.selection(back,stake,slot)
     spec=lab.checkpoint_spec(cp);kind=checkpoint_head(cp.get('network'),spec)
-    return dict(checkpoint=state,action_head=kind,default_action_head=PRIOR_HEAD if kind==PRIOR_HEAD else SPLIT_HEAD,supports_public_prior=True,can_upgrade_split=kind==ORDERED_HEAD,
+    return dict(checkpoint=state,action_head=kind,default_action_head=kind if kind in (PRIOR_HEAD,BC_HEAD) else SPLIT_HEAD,supports_public_prior=True,can_upgrade_split=kind==ORDERED_HEAD,
                 defaults=lab.workbench_defaults(),factory_config=lab.DEFAULT,revision=slot_revision(d),has_network=cp.get('network') is not None,space=lab.SPACE,parameters=parameter_count(spec,kind),
                 model_locked=model_locked(cp,d),max_import_bytes=lab.MAX_CHECKPOINT_BYTES,**status,error=error,slots=sorted(p.name[4:] for p in d.parent.glob("exp-*") if (p/"latest.json").exists()),best=lab.current_best(cp,d))
 
@@ -277,6 +278,14 @@ def new_prior(back,stake,slot,cfg,spec):
     from player_attention import dump,fresh_model,PRIOR_HEAD
     cp=lab.blank_checkpoint(back,stake,slot,cfg,spec);seed=secrets.randbits(53)
     cp.update(network=dump(fresh_model(spec,head_kind=PRIOR_HEAD,seed=seed)),init_seed=seed)
+    return cp
+
+
+def new_clone(back,stake,slot,cfg,spec):
+    from player_attention import dump,fresh_model,BC_HEAD
+    if cfg['opening_assist']:raise ValueError('行为克隆模型不使用首盲老师，请关闭开局预训练')
+    cp=lab.blank_checkpoint(back,stake,slot,cfg,spec);seed=secrets.randbits(53)
+    cp.update(network=dump(fresh_model(spec,head_kind=BC_HEAD,seed=seed)),init_seed=seed)
     return cp
 
 
@@ -290,8 +299,8 @@ def experiment_action(action,obj):
         (lab.DATA/"pause").touch();return "将在本局结束后暂停"
     if (EXP and EXP.poll() is None) or busy(lab.DATA/"worker.lock"):raise ValueError("请先等待当前任务结束")
     cp=lab.checkpoint(back,stake,slot)
-    from player_attention import checkpoint_head,PRIOR_HEAD
-    prior=checkpoint_head(cp['network'],lab.checkpoint_spec(cp))==PRIOR_HEAD
+    from player_attention import checkpoint_head,PRIOR_HEAD,BC_HEAD
+    kind=checkpoint_head(cp['network'],lab.checkpoint_spec(cp));prior=kind==PRIOR_HEAD;clone=kind==BC_HEAD
     if action=='upgrade_split':
         ident=dict(back=back,stake=stake,slot=slot,revision=slot_revision(d))
         if obj.get('confirm_upgrade')!=ident:raise ValueError('存档已变化或未确认升级，请刷新后重试')
@@ -311,6 +320,7 @@ def experiment_action(action,obj):
         from player_attention import fresh_model,dump
         spec=lab.checkpoint_spec(cp)
         if prior:fresh=new_prior(back,stake,slot,cp['config'],spec)
+        elif clone:fresh=new_clone(back,stake,slot,cp['config'],spec)
         else:
             seed=secrets.randbits(53);fresh=lab.blank_checkpoint(back,stake,slot,cp['config'],spec)
             fresh.update(network=dump(fresh_model(spec,seed=seed)),init_seed=seed)
@@ -334,12 +344,13 @@ def experiment_action(action,obj):
     raw=obj["config"]
     if isinstance(raw,dict) and not lab.REWARD_KEYS & raw.keys():raise ValueError("奖励规则已更新，请刷新工作台后再保存")
     cfg=lab.config(raw)
+    if clone and cfg['opening_assist']:raise ValueError('行为克隆模型不使用首盲老师，请关闭开局预训练')
     if action=='new_prior':
         dest=obj['dest'];out=lab.selection(back,stake,dest)
         if out.exists() or slot==dest:raise ValueError('请使用未使用过的独立实验名')
         lab.save(out/'latest.json',new_prior(back,stake,dest,cfg,requested))
         return '已新建独立先验模型；首次训练先按牌型验收，未更改来源或启动训练'
-    blank=new_prior if prior else lab.blank_checkpoint
+    blank=new_prior if prior else new_clone if clone else lab.blank_checkpoint
     if action=="fork":
         dest=obj["dest"];out=lab.selection(back,stake,dest)
         if dest==slot or out.exists():raise ValueError("请使用未使用过的分支名")
@@ -406,20 +417,23 @@ class Handler(BaseHTTPRequestHandler):
             if u.path=="/api/live":
                 with STATE_LOCK:return self.json(experiment_live())
             if u.path=="/api/model-size":
-                from player_attention import parameter_count,PRIOR_HEAD,SPLIT_HEAD
+                from player_attention import parameter_count,PRIOR_HEAD,SPLIT_HEAD,BC_HEAD
                 spec=lab.AttentionSpec.parse({k:int(q[k][0]) for k in ("layers","heads","width")})
-                return self.json(dict(parameters=parameter_count(spec,PRIOR_HEAD if q.get('prior')==['1'] else SPLIT_HEAD)))
+                head=q.get('head',[PRIOR_HEAD if q.get('prior')==['1'] else SPLIT_HEAD])[0]
+                if head not in (PRIOR_HEAD,SPLIT_HEAD,BC_HEAD):raise ValueError('未知的候选动作头')
+                return self.json(dict(parameters=parameter_count(spec,head)))
             if u.path=="/api/player-input":
                 from jackdaw.core import Game
                 from jackdaw.engine.actions import SelectBlind
                 from player_observation import project,tokens
-                from player_actions import moves
-                from player_attention import checkpoint_head,SPLIT_HEAD,PRIOR_HEAD
+                from player_actions import moves,behavior_choices
+                from player_attention import checkpoint_head,SPLIT_HEAD,PRIOR_HEAD,BC_HEAD
                 back=q["back"][0];stake=int(q["stake"][0]);lab.selection(back,stake)
                 g=Game.new(back=back,stake=stake,seed='LABVIEW1');g.step(SelectBlind())
                 v=project(g.player_view(secrets.randbits(64)))
                 cp=lab.checkpoint(back,stake,q.get('slot',['main'])[0]);kind=checkpoint_head(cp['network'],lab.checkpoint_spec(cp))
-                return self.json(dict(schema=v["schema"],rows=tokens(v),actions=len(moves(v,legacy_hand_swap=kind not in (SPLIT_HEAD,PRIOR_HEAD)))))
+                actions=behavior_choices(v) if kind==BC_HEAD else moves(v,legacy_hand_swap=kind not in (SPLIT_HEAD,PRIOR_HEAD))
+                return self.json(dict(schema=v["schema"],rows=tokens(v),actions=len(actions)))
             if u.path=="/api/state":
                 with STATE_LOCK:return self.json(main_state())
             if u.path=="/api/replay":return self.json(native_replay(q["key"][0]))
